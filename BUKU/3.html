@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 3 · Ilmu Qira'at | Ilmu Tafsir MA Kelas XI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f4d35e;
+    --gold-dark: #b8941f;
+    --navy: #0a1628;
+    --navy-light: #1a2942;
+    --cream: #f5e6c8;
+    --white: #fefefe;
+    --accent-red: #c94a4a;
+    --accent-green: #5a9d6f;
+    --accent-blue: #4a90c9;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Top Navigation */
+  .top-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 18px 50px;
+    background: rgba(10, 22, 40, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .nav-brand .divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(212, 175, 55, 0.4);
+  }
+  
+  .nav-brand .chapter-label {
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+  
+  .nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .nav-btn {
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+  }
+  
+  .nav-btn.outline {
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: transparent;
+  }
+  
+  .nav-btn.outline:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  /* Progress Bar */
+  .progress-bar {
+    position: fixed;
+    top: 70px;
+    left: 0; right: 0;
+    height: 3px;
+    background: rgba(212, 175, 55, 0.1);
+    z-index: 999;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  }
+  
+  /* Hero Section */
+  .chapter-hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 50px 80px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hero-content {
+    max-width: 1100px;
+    text-align: center;
+  }
+  
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 25px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  
+  .chapter-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  
+  .chapter-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .chapter-hero .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    color: var(--cream);
+    margin-bottom: 25px;
+    direction: rtl;
+    opacity: 0.9;
+  }
+  
+  .chapter-hero .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+  
+  .chapter-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-top: 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  .meta-item {
+    text-align: center;
+  }
+  
+  .meta-item .label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .meta-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Meetings Navigation */
+  .meetings-nav {
+    position: sticky;
+    top: 73px;
+    background: rgba(10, 22, 40, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    padding: 20px 50px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  
+  .meetings-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .meeting-tab {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px 20px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  
+  .meeting-tab:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  
+  .meeting-tab.active {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+  }
+  
+  .meeting-tab .tab-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  
+  .meeting-tab.exam .tab-num {
+    background: linear-gradient(135deg, #ff9999, var(--accent-red));
+  }
+  
+  .meeting-tab .tab-text {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+  
+  .meeting-tab .tab-text .small {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  
+  /* Content Sections */
+  .content-section {
+    padding: 90px 50px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .content-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .section-header {
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  
+  .section-number::before, .section-number::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  
+  .section-header .section-desc {
+    color: rgba(255, 255, 255, 0.65);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+  }
+  
+  /* Content Blocks */
+  .content-block {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.4), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .content-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .content-block h3 .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  
+  .content-block p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+  
+  .content-block ul, .content-block ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+  }
+  
+  .content-block li {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 10px;
+    padding-left: 5px;
+  }
+  
+  .content-block li::marker {
+    color: var(--gold);
+  }
+  
+  .content-block strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Arabic Quote */
+  .arabic-quote {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.03));
+    border-left: 3px solid var(--gold);
+    padding: 25px 30px;
+    margin: 25px 0;
+    border-radius: 0 12px 12px 0;
+    text-align: center;
+  }
+  
+  .arabic-quote .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    direction: rtl;
+    line-height: 2;
+    margin-bottom: 12px;
+  }
+  
+  .arabic-quote .translation {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.05rem;
+  }
+  
+  .arabic-quote .source {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+  
+  /* Comparison Table */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .comparison-table th {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+    color: var(--gold-light);
+    padding: 18px 20px;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  
+  .comparison-table td {
+    padding: 16px 20px;
+    color: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    vertical-align: top;
+  }
+  
+  .comparison-table tr:last-child td { border-bottom: none; }
+  
+  .comparison-table tr:hover {
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  /* Highlight Box */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin: 25px 0;
+    position: relative;
+  }
+  
+  .highlight-box::before {
+    content: '✦';
+    position: absolute;
+    top: -12px;
+    left: 25px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0 10px;
+    font-size: 1.2rem;
+  }
+  
+  .highlight-box .title {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  
+  .highlight-box p, .highlight-box li {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+  }
+  
+  /* Imam Card Grid */
+  .imam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+  }
+  
+  .imam-card {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.5), rgba(10, 22, 40, 0.7));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    padding: 22px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .imam-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .imam-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+  }
+  
+  .imam-card .imam-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 900;
+    opacity: 0.4;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+  }
+  
+  .imam-card .imam-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  
+  .imam-card .imam-city {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  
+  .imam-card .imam-students {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    padding-top: 10px;
+    border-top: 1px dashed rgba(212, 175, 55, 0.2);
+  }
+  
+  .imam-card .imam-students strong {
+    color: var(--gold);
+  }
+  
+  /* Quiz Section - Enhanced */
+  .quiz-section {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.05), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(201, 74, 74, 0.2);
+  }
+  
+  .quiz-header {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.15), rgba(201, 74, 74, 0.05));
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .quiz-header .quiz-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9999, var(--accent-red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  
+  .quiz-header .quiz-info {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .quiz-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #ff9999;
+    margin-bottom: 5px;
+  }
+  
+  .quiz-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+  
+  .quiz-timer {
+    padding: 12px 20px;
+    background: rgba(10, 22, 40, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    min-width: 140px;
+    justify-content: center;
+  }
+  
+  .quiz-timer.warning {
+    border-color: var(--accent-red);
+    color: #ff9999;
+    animation: pulse 1s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  
+  .quiz-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  
+  .stat-card {
+    padding: 18px 20px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-align: center;
+  }
+  
+  .stat-card .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .stat-card .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  
+  .stat-card.correct .stat-value { color: #8fd19f; }
+  .stat-card.wrong .stat-value { color: #ff9999; }
+  .stat-card.progress .stat-value { color: var(--accent-blue); }
+  
+  .question-card {
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  
+  .question-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .question-card.correct {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.1);
+  }
+  
+  .question-card.wrong {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.1);
+  }
+  
+  .question-card .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .question-card .q-num {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  
+  .question-card .q-score {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-left: auto;
+  }
+  
+  .question-card .q-score.correct {
+    background: rgba(90, 157, 111, 0.2);
+    color: #8fd19f;
+  }
+  
+  .question-card .q-score.wrong {
+    background: rgba(201, 74, 74, 0.2);
+    color: #ff9999;
+  }
+  
+  .question-card .q-type {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(90, 157, 111, 0.15);
+    color: #8fd19f;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+  
+  .question-card .q-type.essay {
+    background: rgba(100, 149, 237, 0.15);
+    color: #a8c5ff;
+  }
+  
+  .question-card .question {
+    color: var(--cream);
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .option {
+    padding: 14px 18px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  
+  .option:hover:not(.disabled) {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  .option.selected {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold-light);
+  }
+  
+  .option.correct-answer {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.15);
+    color: #8fd19f;
+  }
+  
+  .option.wrong-answer {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.15);
+    color: #ff9999;
+    text-decoration: line-through;
+  }
+  
+  .option.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  
+  .option .letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  
+  .option.correct-answer .letter {
+    background: var(--accent-green);
+    color: var(--white);
+  }
+  
+  .option.wrong-answer .letter {
+    background: var(--accent-red);
+    color: var(--white);
+  }
+  
+  .feedback {
+    margin-top: 15px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .feedback.correct {
+    background: rgba(90, 157, 111, 0.1);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    color: #8fd19f;
+    display: block;
+  }
+  
+  .feedback.wrong {
+    background: rgba(201, 74, 74, 0.1);
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    color: #ff9999;
+    display: block;
+  }
+  
+  .feedback strong {
+    color: inherit;
+  }
+  
+  /* Essay Input */
+  .essay-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px 18px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: all 0.3s;
+  }
+  
+  .essay-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(10, 22, 40, 0.7);
+  }
+  
+  .essay-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .word-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 5px;
+  }
+  
+  /* Action Buttons */
+  .quiz-actions {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  
+  .btn-action {
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  .btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5);
+  }
+  
+  .btn-reset {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  
+  .btn-reset:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .btn-toggle-answer {
+    background: rgba(100, 149, 237, 0.15);
+    color: #a8c5ff;
+    border: 1px solid rgba(100, 149, 237, 0.3);
+  }
+  
+  .btn-toggle-answer:hover {
+    background: rgba(100, 149, 237, 0.25);
+  }
+  
+  /* Result Panel */
+  .result-panel {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 35px;
+    margin: 30px 0;
+    text-align: center;
+    display: none;
+    animation: slideIn 0.5s ease;
+  }
+  
+  .result-panel.show {
+    display: block;
+  }
+  
+  .result-panel .result-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+  }
+  
+  .result-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  
+  .result-panel .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0;
+  }
+  
+  .result-panel .score-detail {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  
+  .result-panel .grade {
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    margin-top: 10px;
+  }
+  
+  .grade.excellent {
+    background: rgba(90, 157, 111, 0.2);
+    color: #8fd19f;
+    border: 1px solid var(--accent-green);
+  }
+  
+  .grade.good {
+    background: rgba(74, 144, 201, 0.2);
+    color: #a8c5ff;
+    border: 1px solid var(--accent-blue);
+  }
+  
+  .grade.pass {
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+  }
+  
+  .grade.fail {
+    background: rgba(201, 74, 74, 0.2);
+    color: #ff9999;
+    border: 1px solid var(--accent-red);
+  }
+  
+  /* Answer Key */
+  .answer-key {
+    margin-top: 40px;
+    padding: 25px 30px;
+    background: rgba(90, 157, 111, 0.08);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .answer-key.show {
+    display: block;
+  }
+  
+  .answer-key h4 {
+    color: #8fd19f;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .answer-key .answers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .answer-item {
+    padding: 10px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(90, 157, 111, 0.2);
+  }
+  
+  .answer-item .no {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 3px;
+  }
+  
+  .answer-item .val {
+    color: #8fd19f;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  
+  /* Essay Rubric */
+  .essay-rubric {
+    margin-top: 30px;
+    padding: 25px 30px;
+    background: rgba(100, 149, 237, 0.08);
+    border: 1px solid rgba(100, 149, 237, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .essay-rubric.show {
+    display: block;
+  }
+  
+  .essay-rubric h4 {
+    color: #a8c5ff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .rubric-item {
+    padding: 18px 20px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--accent-blue);
+  }
+  
+  .rubric-item .rubric-q {
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  
+  .rubric-item .rubric-a {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  
+  .rubric-item .rubric-a strong {
+    color: #a8c5ff;
+  }
+  
+  .rubric-item .rubric-points {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(100, 149, 237, 0.3);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  
+  /* Chapter Navigation */
+  .chapter-nav {
+    padding: 60px 50px;
+    background: rgba(5, 11, 20, 0.6);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .chapter-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  
+  .nav-card {
+    padding: 25px 30px;
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .nav-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .nav-card.next {
+    flex-direction: row-reverse;
+    text-align: right;
+    grid-column: 2;
+  }
+  
+  .nav-card .arrow {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  
+  .nav-card:hover .arrow {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-card .nav-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .nav-card .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Footer */
+  footer {
+    padding: 40px 50px;
+    text-align: center;
+    background: rgba(5, 11, 20, 0.8);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  footer p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+  }
+  
+  footer .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    margin: 15px 0;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .top-nav { padding: 15px 20px; }
+    .nav-brand .chapter-label { display: none; }
+    .nav-btn { padding: 8px 15px; font-size: 0.75rem; }
+    .chapter-hero { padding: 120px 20px 60px; }
+    .chapter-hero h1 { font-size: 2.8rem; }
+    .chapter-hero .arabic { font-size: 1.5rem; }
+    .chapter-meta { gap: 20px; }
+    .meetings-nav { padding: 15px 20px; top: 60px; }
+    .meeting-tab { min-width: 100%; }
+    .content-section { padding: 60px 20px; }
+    .section-header h2 { font-size: 2rem; }
+    .content-block { padding: 25px 20px; }
+    .comparison-table { font-size: 0.85rem; }
+    .comparison-table th, .comparison-table td { padding: 12px 10px; }
+    .chapter-nav { padding: 40px 20px; }
+    .chapter-nav-inner { grid-template-columns: 1fr; }
+    .nav-card.next { grid-column: 1; flex-direction: row; text-align: left; }
+    .arabic-quote .arabic { font-size: 1.4rem; }
+    .quiz-header { flex-direction: column; align-items: flex-start; }
+    .quiz-timer { width: 100%; }
+    .result-panel .score-display { font-size: 2.5rem; }
+    .imam-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    <span>ILMU TAFSIR</span>
+    <span class="divider"></span>
+    <span class="chapter-label">BAB 03 · ILMU QIRA'AT</span>
+  </div>
+  <div class="nav-actions">
+    <a href="index.html" target="_blank" class="nav-btn outline">← Beranda</a>
+    <a href="4.html" target="_blank" class="nav-btn filled">Bab Berikutnya →</a>
+  </div>
+</nav>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="chapter-hero">
+  <div class="hero-content">
+    <div class="chapter-badge">
+      <span class="num">03</span>
+      <span>BAB KETIGA</span>
+    </div>
+    <h1>Ilmu Qira'at</h1>
+    <p class="arabic">عِلْمُ القِرَاءَاتِ</p>
+    <p class="subtitle">Mendalami ragam bacaan Al-Qur'an (Qira'at Sab'ah) beserta sanad, riwayat, dan perbedaan di antara para imam qira'at.</p>
+    
+    <div class="chapter-meta">
+      <div class="meta-item">
+        <div class="label">Pertemuan</div>
+        <div class="value">4 Kali</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Kelas</div>
+        <div class="value">XI MA</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Semester</div>
+        <div class="value">Ganjil</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Penulis</div>
+        <div class="value">Drs. Damsri</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEETINGS NAVIGATION -->
+<div class="meetings-nav">
+  <div class="meetings-nav-inner">
+    <a href="#pertemuan1" class="meeting-tab" data-meeting="1">
+      <div class="tab-num">1</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Pertama</div>
+        <div>Pengertian & Sejarah</div>
+      </div>
+    </a>
+    <a href="#pertemuan2" class="meeting-tab" data-meeting="2">
+      <div class="tab-num">2</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Kedua</div>
+        <div>Qira'at Sab'ah</div>
+      </div>
+    </a>
+    <a href="#pertemuan3" class="meeting-tab" data-meeting="3">
+      <div class="tab-num">3</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Ketiga</div>
+        <div>Syarat Qira'at Maqbullah</div>
+      </div>
+    </a>
+    <a href="#pertemuan4" class="meeting-tab exam" data-meeting="4">
+      <div class="tab-num">4</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Keempat</div>
+        <div>Penilaian Harian</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- PERTEMUAN 1 -->
+<section class="content-section" id="pertemuan1">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Pertama</div>
+      <h2>Pengertian & Sejarah Qira'at</h2>
+      <p class="section-desc">Memahami fondasi ilmu Qira'at sebagai bagian penting dari Ulumul Qur'an.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📖</span>Definisi Ilmu Qira'at</h3>
+      <p>Kata <strong>"Qira'at"</strong> (القِرَاءَات) adalah bentuk jamak dari kata <em>qira'ah</em> (القِرَاءَة) yang secara bahasa berarti <strong>bacaan</strong> atau <strong>cara membaca</strong>. Dalam terminologi Ulumul Qur'an, Ilmu Qira'at memiliki definisi yang dikemukakan oleh para ulama:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Definisi Menurut Para Ulama</div>
+        <ol>
+          <li><strong>Imam Az-Zarkashi:</strong> "Ilmu Qira'at adalah ilmu yang membahas tentang cara membaca Al-Qur'an, baik dari segi pengucapan lafazh maupun perbedaan-perbedaannya, yang diriwayatkan dari para imam qira'at."</li>
+          <li><strong>Imam As-Suyuthi:</strong> "Ilmu Qira'at adalah ilmu yang mengetahui perbedaan lafazh-lafazh Al-Qur'an dari segi pengucapan huruf, baik secara lafazh maupun makna, yang disandarkan kepada para imam qira'at."</li>
+          <li><strong>Ibnul Jazari:</strong> "Qira'at adalah perbedaan pengucapan lafazh-lafazh Al-Qur'an yang bersumber dari para imam, baik dari sisi huruf maupun dari sisi sifat-sifatnya."</li>
+        </ol>
+      </div>
+      
+      <p>Dari berbagai definisi di atas, dapat disimpulkan bahwa <strong>Ilmu Qira'at</strong> adalah ilmu yang mempelajari perbedaan cara membaca Al-Qur'an yang diriwayatkan dari para imam qira'at, baik dari segi huruf, harakat, maupun sifat-sifat bacaan, yang semuanya bersumber dari Rasulullah ﷺ melalui sanad yang mutawatir.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🏛️</span>Sejarah Perkembangan Qira'at</h3>
+      <p>Perbedaan qira'at dalam Al-Qur'an bukan merupakan hal yang baru, melainkan sudah ada sejak masa Rasulullah ﷺ. Berikut adalah tahapan perkembangannya:</p>
+      
+      <div class="highlight-box">
+        <div class="title">1. Masa Rasulullah ﷺ</div>
+        <p>Perbedaan qira'at sudah ada sejak zaman Nabi. Hal ini berdasarkan hadits mutawatir tentang <strong>tujuh huruf (al-huruf as-sab'ah)</strong> yang diriwayatkan oleh Imam Bukhari dan Muslim dari Ibnu Abbas r.a., di mana Rasulullah ﷺ bersabda: <em>"Sesungguhnya Al-Qur'an ini turun atas tujuh huruf, maka bacalah mana yang mudah dari padanya."</em></p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">2. Masa Sahabat</div>
+        <p>Para sahabat mengambil cara baca langsung dari Rasulullah ﷺ. Terkadang terjadi perbedaan di antara mereka karena masing-masing belajar dari Nabi pada waktu dan kesempatan yang berbeda. Namun, perbedaan ini tidak menimbulkan pertentangan karena semuanya bersumber dari wahyu.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">3. Masa Tabi'in</div>
+        <p>Para tabi'in mengambil qira'at dari para sahabat. Masing-masing tabi'in memiliki kecenderungan pada qira'at sahabat tertentu sesuai dengan guru mereka. Misalnya, penduduk Makkah mengikuti qira'at Ibnu Katsir, penduduk Madinah mengikuti qira'at Nafi', dan seterusnya.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">4. Masa Kodifikasi (Abad 2-4 H)</div>
+        <p>Pada abad ke-2 H, para ulama mulai membukukan qira'at secara sistematis. Tokoh-tokohnya antara lain <strong>Abu Ubaid al-Qasim bin Sallam</strong> (w. 224 H) dalam kitab <em>Kitab al-Qira'at</em>, dan <strong>Imam Ahmad bin Hambal</strong> yang juga meriwayatkan qira'at.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">5. Masa Pembatasan Tujuh Qira'at (Abad 4 H)</div>
+        <p>Ulama yang pertama kali membatasi qira'at pada tujuh imam adalah <strong>Imam Ibnu Mujahid</strong> (w. 324 H) dalam kitabnya <em>Kitab as-Sab'ah fi al-Qira'at</em>. Beliau memilih tujuh imam yang sesuai dengan tujuh huruf, yaitu: Nafi', Ibnu Katsir, Abu 'Amr, Ibnu 'Amir, 'Ashim, Hamzah, dan Al-Kisa'i.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">6. Masa Penyempurnaan (Abad 8-10 H)</div>
+        <p><strong>Ibnul Jazari</strong> (w. 833 H) dalam kitabnya <em>An-Nasyr fi al-Qira'at al-'Asyr</em> menambahkan tiga qira'at lagi, sehingga menjadi <strong>sepuluh qira'at</strong> (al-qira'at al-'asyr), dengan menambahkan Imam Abu Ja'far, Ya'qub, dan Khalaf.</p>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📜</span>Dasar Hukum Qira'at Sab'ah</h3>
+      <p>Qira'at Sab'ah (tujuh bacaan) memiliki dasar hukum yang kuat dalam syariat Islam:</p>
+      
+      <ol>
+        <li><strong>Hadits al-Huruf as-Sab'ah:</strong> Hadits mutawatir dari Rasulullah ﷺ yang menyatakan bahwa Al-Qur'an turun atas tujuh huruf. Hadits ini diriwayatkan oleh Bukhari, Muslim, Abu Dawud, Tirmidzi, dan lainnya dari banyak sahabat.</li>
+        <li><strong>Ijma' Ulama:</strong> Para ulama sepakat atas keabsahan tujuh qira'at ini dan mewajibkan umat Islam untuk menerimanya sebagai bagian dari wahyu.</li>
+        <li><strong>Kesesuaian dengan Mushaf Utsmani:</strong> Semua qira'at sab'ah sesuai dengan rasm mushaf Utsmani yang disepakati oleh para sahabat.</li>
+        <li><strong>Sanad yang Mutawatir:</strong> Setiap qira'at memiliki sanad yang bersambung hingga Rasulullah ﷺ melalui jalur yang banyak (mutawatir), sehingga mustahil terjadi dusta.</li>
+      </ol>
+    </div>
+    
+    <div class="arabic-quote">
+      <div class="arabic">إِنَّ هَٰذَا الْقُرْآنَ أُنزِلَ عَلَىٰ سَبْعَةِ أَحْرُفٍ فَاقْرَءُوا مَا تَيَسَّرَ مِنْهُ</div>
+      <div class="translation">"Sesungguhnya Al-Qur'an ini diturunkan atas tujuh huruf, maka bacalah mana yang mudah dari padanya."</div>
+      <div class="source">HR. Bukhari & Muslim</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 2 -->
+<section class="content-section" id="pertemuan2">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Kedua</div>
+      <h2>Qira'at Sab'ah & Para Imamnya</h2>
+      <p class="section-desc">Mengenal tujuh imam qira'at beserta riwayat dan sanadnya.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">👑</span>Tujuh Imam Qira'at</h3>
+      <p>Qira'at Sab'ah adalah tujuh bacaan Al-Qur'an yang diriwayatkan dari tujuh imam besar yang diakui keilmuan dan keabsahan qira'atnya. Berikut adalah profil ketujuh imam tersebut:</p>
+      
+      <div class="imam-grid">
+        <div class="imam-card">
+          <div class="imam-num">01</div>
+          <div class="imam-name">Imam Nafi'</div>
+          <div class="imam-city">Madinah · 169 H</div>
+          <div class="imam-students">
+            <strong>Rawi:</strong> Qalun & Warsy<br>
+            <strong>Guru:</strong> 70 tabi'in dari Ibnu Abbas
+          </div>
+        </div>
+        
+        <div class="imam-card">
+          <div class="imam-num">02</div>
+          <div class="imam-name">Imam Ibnu Katsir</div>
+          <div class="imam-city">Makkah · 120 H</div>
+          <div class="imam-students">
+            <strong>Rawi:</strong> Bazzi & Qunbul<br>
+            <strong>Guru:</strong> Abdullah bin Sa'ib, Mujahid
+          </div>
+        </div>
+        
+        <div class="imam-card">
+          <div class="imam-num">03</div>
+          <div class="imam-name">Imam Abu 'Amr</div>
+          <div class="imam-city">Basrah · 154 H</div>
+          <div class="imam-students">
+            <strong>Rawi:</strong> Duri & Susi<br>
+            <strong>Guru:</strong> Mujahid, Ikrimah, Sa'id bin Jubair
+          </div>
+        </div>
+        
+        <div class="imam-card">
+          <div class="imam-num">04</div>
+          <div class="imam-name">Imam Ibnu 'Amir</div>
+          <div class="imam-city">Damaskus · 118 H</div>
+          <div class="imam-students">
+            <strong>Rawi:</strong> Hisyam & Ibnu Dzakwan<br>
+            <strong>Guru:</strong> Mughirah bin Syihab, Abu Kabasyah
+          </div>
+        </div>
+        
+        <div class="imam-card">
+          <div class="imam-num">05</div>
+          <div class="imam-name">Imam 'Ashim</div>
+          <div class="imam-city">Kufah · 127 H</div>
+          <div class="imam-students">
+            <strong>Rawi:</strong> Syu'bah & Hafs<br>
+            <strong>Guru:</strong> Abu Abdurrahman as-Sulami, Zirr bin Hubaisy
+          </div>
+        </div>
+        
+        <div class="imam-card">
+          <div class="imam-num">06</div>
+          <div class="imam-name">Imam Hamzah</div>
+          <div class="imam-city">Kufah · 156 H</div>
+          <div class="imam-students">
+            <strong>Rawi:</strong> Khalaf & Khallad<br>
+            <strong>Guru:</strong> Sulaiman bin A'masy, Ja'far bin Muhammad
+          </div>
+        </div>
+        
+        <div class="imam-card">
+          <div class="imam-num">07</div>
+          <div class="imam-name">Imam Al-Kisa'i</div>
+          <div class="imam-city">Kufah · 189 H</div>
+          <div class="imam-students">
+            <strong>Rawi:</strong> Abu al-Harits & Duri<br>
+            <strong>Guru:</strong> Hamzah, 'Ashim (melalui Shalih)
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📊</span>Tabel Qira'at Sab'ah</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Imam</th>
+            <th>Kota</th>
+            <th>Wafat</th>
+            <th>Rawi (2 orang)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>Nafi' al-Madani</td>
+            <td>Madinah</td>
+            <td>169 H</td>
+            <td>Qalun & Warsy</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>Ibnu Katsir al-Makki</td>
+            <td>Makkah</td>
+            <td>120 H</td>
+            <td>Bazzi & Qunbul</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>Abu 'Amr al-Bashri</td>
+            <td>Basrah</td>
+            <td>154 H</td>
+            <td>Duri & Susi</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td>Ibnu 'Amir asy-Syami</td>
+            <td>Damaskus</td>
+            <td>118 H</td>
+            <td>Hisyam & Ibnu Dzakwan</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>'Ashim al-Kufi</td>
+            <td>Kufah</td>
+            <td>127 H</td>
+            <td>Syu'bah & Hafs</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td>Hamzah al-Kufi</td>
+            <td>Kufah</td>
+            <td>156 H</td>
+            <td>Khalaf & Khallad</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td>Al-Kisa'i al-Kufi</td>
+            <td>Kufah</td>
+            <td>189 H</td>
+            <td>Abu al-Harits & Duri</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <p style="margin-top: 15px; font-size: 0.9rem; color: rgba(255,255,255,0.7);">
+        <strong>Catatan:</strong> Qira'at yang paling banyak digunakan di dunia Islam saat ini adalah <strong>Qira'at Hafs 'an 'Ashim</strong> (Hafs meriwayatkan dari 'Ashim), yang digunakan di hampir seluruh dunia Arab, Indonesia, dan Asia Tenggara.
+      </p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🌍</span>Penyebaran Qira'at di Dunia Islam</h3>
+      <p>Setiap qira'at memiliki wilayah penyebaran yang khas sesuai dengan daerah asal imamnya:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Wilayah Penyebaran Qira'at</div>
+        <ul>
+          <li><strong>Qira'at Nafi' (Warsy):</strong> Maroko, Aljazair, Tunisia, sebagian Afrika Barat</li>
+          <li><strong>Qira'at Nafi' (Qalun):</strong> Libya, sebagian Tunisia</li>
+          <li><strong>Qira'at Ibnu Katsir:</strong> Dahulu populer di Makkah, kini sudah jarang digunakan</li>
+          <li><strong>Qira'at Abu 'Amr (Duri):</strong> Sudan, Somalia, sebagian Afrika Timur</li>
+          <li><strong>Qira'at Ibnu 'Amir:</strong> Dahulu di Syam (Suriah), kini sudah jarang</li>
+          <li><strong>Qira'at 'Ashim (Hafs):</strong> Seluruh dunia Arab, Indonesia, Asia Tenggara, Turki, India, Pakistan — paling dominan saat ini</li>
+          <li><strong>Qira'at Hamzah & Al-Kisa'i:</strong> Dahulu di Kufah (Irak), kini dipelajari di lembaga qira'at khusus</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🔍</span>Contoh Perbedaan Qira'at</h3>
+      <p>Untuk memahami perbedaan qira'at, berikut beberapa contoh konkret:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Contoh 1: QS. Al-Fatihah: 4</div>
+        <p><strong>Hafs 'an 'Ashim:</strong> <em>"مَالِكِ يَوْمِ الدِّينِ"</em> (Maa-li-ki yaumid diin) — Pemilik hari pembalasan<br>
+        <strong>Warsy 'an Nafi':</strong> <em>"مَلِكِ يَوْمِ الدِّينِ"</em> (Ma-li-ki yaumid diin) — Raja hari pembalasan<br>
+        <strong>Kedua bacaan benar</strong> dan memiliki makna yang saling melengkapi.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Contoh 2: QS. Al-Lail: 2</div>
+        <p><strong>Hafs:</strong> <em>"وَاللَّيْلِ إِذَا يَغْشَى"</em> (idzaa yaghsyaa) — Apabila malam menutupi<br>
+        <strong>Abu 'Amr:</strong> <em>"وَاللَّيْلِ إِذَا يَغْشَى"</em> (idzaa yaghsyaa) dengan bacaan berbeda pada huruf 'ain</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Contoh 3: QS. Al-Baqarah: 196</div>
+        <p><strong>Hafs:</strong> <em>"فَمَن لَّمْ يَجِدْ فَصِيَامُ ثَلَاثَةِ أَيَّامٍ"</em> (tshalatsati ayyaam)<br>
+        <strong>Nafi' & Abu 'Amr:</strong> <em>"فَصِيَامُ ثَلَاثَةِ أَيَّامٍ"</em> (tshalatsatin ayyaam) — dengan tanwin pada kata tshalatsah</p>
+      </div>
+    </div>
+    
+    <div class="arabic-quote">
+      <div class="arabic">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
+      <div class="translation">"Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya."</div>
+      <div class="source">HR. Bukhari</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 3 -->
+<section class="content-section" id="pertemuan3">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Ketiga</div>
+      <h2>Syarat Qira'at Maqbullah</h2>
+      <p class="section-desc">Kriteria qira'at yang diterima dan diakui sebagai bagian dari wahyu.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">✅</span>Tiga Syarat Qira'at Maqbullah</h3>
+      <p>Tidak semua bacaan yang beredar dapat dianggap sebagai qira'at yang sah. <strong>Ibnul Jazari</strong> dalam kitabnya <em>An-Nasyr</em> merumuskan tiga syarat utama qira'at yang diterima (maqbullah):</p>
+      
+      <div class="highlight-box">
+        <div class="title">Syarat 1: Sesuai dengan Rasm Mushaf Utsmani</div>
+        <p>Qira'at tersebut harus sesuai dengan tulisan (rasm) mushaf yang distandarisasi oleh <strong>Khalifah Utsman bin Affan</strong> r.a. pada tahun 30 H. Jika suatu bacaan bertentangan dengan rasm mushaf Utsmani, maka bacaan tersebut <strong>ditolak</strong> (syadz), meskipun sanadnya shahih.</p>
+        <p><strong>Contoh:</strong> Rasm kata "الصَّلاَةَ" dalam mushaf Utsmani ditulis tanpa alif (الصلوة), sehingga qira'at yang membacanya dengan alif dianggap tidak sesuai rasm.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Syarat 2: Sesuai dengan Kaidah Bahasa Arab</div>
+        <p>Qira'at tersebut harus sesuai dengan kaidah nahwu dan sharaf bahasa Arab, meskipun hanya sesuai dengan satu dari banyak kaidah yang ada. Jika suatu bacaan bertentangan dengan kaidah bahasa Arab secara mutlak, maka bacaan tersebut ditolak.</p>
+        <p><strong>Catatan:</strong> Kaidah bahasa Arab dibangun berdasarkan Al-Qur'an, bukan sebaliknya. Namun, qira'at yang shahih tidak akan bertentangan dengan kaidah yang masyhur.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Syarat 3: Memiliki Sanad yang Shahih</div>
+        <p>Qira'at tersebut harus memiliki sanad yang bersambung hingga Rasulullah ﷺ melalui jalur yang mutawatir (diriwayatkan oleh banyak orang di setiap thabaqat yang mustahil bersepakat dalam dusta). Sanad yang terputus atau dha'if tidak dapat dijadikan hujjah.</p>
+        <p><strong>Contoh:</strong> Qira'at Hafs 'an 'Ashim memiliki sanad mutawatir: Hafs → 'Ashim → Abu Abdurrahman as-Sulami → Utsman, Ali, Ibnu Mas'ud, Ubay bin Ka'b → Rasulullah ﷺ.</p>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">⚖️</span>Pembagian Qira'at Berdasarkan Keshahihan</h3>
+      <p>Berdasarkan ketiga syarat di atas, qira'at dibagi menjadi beberapa kategori:</p>
+      
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Kategori</th>
+            <th>Syarat</th>
+            <th>Hukum</th>
+            <th>Contoh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Qira'at Mutawatirah</strong></td>
+            <td>Memenuhi 3 syarat, sanad mutawatir</td>
+            <td>Wajib diamalkan, hujjah qath'i</td>
+            <td>Qira'at Sab'ah & 'Asyr</td>
+          </tr>
+          <tr>
+            <td><strong>Qira'at Masyhurah</strong></td>
+            <td>Memenuhi 3 syarat, sanad hasan</td>
+            <td>Boleh diamalkan, tidak untuk shalat</td>
+            <td>Qira'at Abu Ja'far, Ya'qub, Khalaf</td>
+          </tr>
+          <tr>
+            <td><strong>Qira'at Ahad</strong></td>
+            <td>Memenuhi 3 syarat, sanad ahad</td>
+            <td>Tidak boleh diamalkan dalam shalat</td>
+            <td>Sebagian qira'at syadz</td>
+          </tr>
+          <tr>
+            <td><strong>Qira'at Syadz</strong></td>
+            <td>Tidak memenuhi salah satu syarat</td>
+            <td>Haram dibaca dalam shalat, ditolak</td>
+            <td>Qira'at Ibnu Muhashin, Yazidi</td>
+          </tr>
+          <tr>
+            <td><strong>Qira'at Maudhu'</strong></td>
+            <td>Bukan dari Rasulullah ﷺ (buatan)</td>
+            <td>Haram mutlak, kafir jika meyakini</td>
+            <td>Qira'at palsu buatan orientalis</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">💎</span>Faedah Mempelajari Ilmu Qira'at</h3>
+      <p>Mempelajari ilmu Qira'at memiliki banyak faedah yang penting bagi seorang muslim:</p>
+      
+      <ol>
+        <li><strong>Menjaga kemurnian Al-Qur'an:</strong> Dengan mempelajari qira'at, kita dapat menjaga keaslian bacaan Al-Qur'an dari kesalahan dan penyimpangan.</li>
+        
+        <li><strong>Memperdalam pemahaman tafsir:</strong> Perbedaan qira'at terkadang memberikan makna tambahan yang memperkaya pemahaman terhadap ayat.</li>
+        
+        <li><strong>Mengetahui i'jaz Al-Qur'an:</strong> Perbedaan qira'at yang tidak bertentangan merupakan bukti mukjizat Al-Qur'an yang kaya makna.</li>
+        
+        <li><strong>Mempertkuat ibadah:</strong> Membaca Al-Qur'an dengan qira'at yang benar adalah bagian dari ibadah yang sempurna.</li>
+        
+        <li><strong>Melestarikan warisan ulama:</strong> Ilmu qira'at adalah warisan para ulama yang harus dijaga dan diteruskan kepada generasi berikutnya.</li>
+        
+        <li><strong>Menghindari kesalahan dalam shalat:</strong> Kesalahan dalam membaca Al-Qur'an dapat mempengaruhi keabsahan shalat.</li>
+      </ol>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🎯</span>Implementasi dalam Kehidupan</h3>
+      <p>Pemahaman tentang ilmu Qira'at memiliki implikasi praktis dalam kehidupan sehari-hari:</p>
+      
+      <ul>
+        <li><strong>Dalam membaca Al-Qur'an:</strong> Kita harus belajar qira'at yang benar dari guru yang bersanad, bukan belajar sendiri dari buku atau video tanpa bimbingan.</li>
+        <li><strong>Dalam mengajar:</strong> Seorang guru Al-Qur'an harus memiliki ijazah qira'at yang bersanad sebelum mengajar kepada orang lain.</li>
+        <li><strong>Dalam mencetak mushaf:</strong> Percetakan mushaf harus memperhatikan rasm Utsmani dan qira'at yang digunakan (umumnya Hafs 'an 'Ashim di Indonesia).</li>
+        <li><strong>Dalam penelitian:</strong> Ilmu qira'at menjadi objek kajian yang penting dalam studi Al-Qur'an kontemporer.</li>
+      </ul>
+    </div>
+    
+    <div class="arabic-quote">
+      <div class="arabic">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+      <div class="translation">"Dan bacalah Al-Qur'an itu dengan perlahan-lahan (tartil)."</div>
+      <div class="source">QS. Al-Muzzammil [73]: 4</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 4 - PENILAIAN HARIAN -->
+<section class="content-section quiz-section" id="pertemuan4">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Keempat</div>
+      <h2>Penilaian Harian Bab 3</h2>
+      <p class="section-desc">Uji pemahaman Anda tentang materi Ilmu Qira'at. Kerjakan dengan jujur dan teliti.</p>
+    </div>
+    
+    <div class="quiz-header">
+      <div class="quiz-icon">📝</div>
+      <div class="quiz-info">
+        <h3>Penilaian Harian Interaktif</h3>
+        <p>10 Soal Pilihan Ganda + 5 Soal Essay · Waktu: 60 Menit</p>
+      </div>
+      <div class="quiz-timer" id="quizTimer">
+        <span>⏱️</span>
+        <span id="timerDisplay">60:00</span>
+      </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="quiz-stats">
+      <div class="stat-card progress">
+        <div class="stat-label">Dijawab</div>
+        <div class="stat-value" id="answeredCount">0/15</div>
+      </div>
+      <div class="stat-card correct">
+        <div class="stat-label">Benar (PG)</div>
+        <div class="stat-value" id="correctCount">0</div>
+      </div>
+      <div class="stat-card wrong">
+        <div class="stat-label">Salah (PG)</div>
+        <div class="stat-value" id="wrongCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Skor PG</div>
+        <div class="stat-value" id="pgScore">0</div>
+      </div>
+    </div>
+    
+    <!-- SOAL PILIHAN GANDA -->
+    <div class="content-block">
+      <h3><span class="icon">✏️</span>Bagian A: Pilihan Ganda (10 Soal)</h3>
+      
+      <div class="question-card" data-q="1" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 01</span>
+        </div>
+        <p class="question">Kata "Qira'at" secara bahasa berarti...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Tulisan</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Hafalan</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Bacaan atau cara membaca</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tafsiran</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="2" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 02</span>
+        </div>
+        <p class="question">Ulama yang pertama kali membatasi qira'at pada tujuh imam adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Ibnul Jazari</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Imam Ibnu Mujahid</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Imam As-Suyuthi</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Imam Az-Zarkashi</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="3" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 03</span>
+        </div>
+        <p class="question">Qira'at yang paling banyak digunakan di Indonesia dan dunia Arab saat ini adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Warsy 'an Nafi'</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Qalun 'an Nafi'</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Duri 'an Abu 'Amr</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Hafs 'an 'Ashim</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="4" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 04</span>
+        </div>
+        <p class="question">Berikut yang BUKAN merupakan syarat qira'at maqbullah (diterima) adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Diriwayatkan oleh satu orang (ahad)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Sesuai dengan rasm mushaf Utsmani</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Sesuai dengan kaidah bahasa Arab</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Memiliki sanad yang shahih</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="5" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 05</span>
+        </div>
+        <p class="question">Imam Nafi' adalah imam qira'at yang berasal dari kota...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Makkah</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Kufah</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Madinah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Basrah</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="6" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 06</span>
+        </div>
+        <p class="question">Rawi dari Imam 'Ashim yang qira'atnya digunakan di Indonesia adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Syu'bah</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Hafs</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Khalaf</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Khallad</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="7" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 07</span>
+        </div>
+        <p class="question">Hadits tentang "tujuh huruf" (al-huruf as-sab'ah) diriwayatkan oleh...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Hanya Imam Bukhari</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Hanya Imam Muslim</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Imam Ahmad saja</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Bukhari, Muslim, dan imam lainnya (mutawatir)</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="8" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 08</span>
+        </div>
+        <p class="question">Qira'at yang bertentangan dengan rasm mushaf Utsmani disebut...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Qira'at Syadz</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Qira'at Mutawatirah</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Qira'at Masyhurah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Qira'at Maqbullah</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="9" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 09</span>
+        </div>
+        <p class="question">Kitab monumental tentang qira'at yang ditulis oleh Ibnul Jazari adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Al-Burhan fi Ulumil Qur'an</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Al-Itqan fi Ulumil Qur'an</div>
+          <div class="option" data-value="C"><span class="letter">C</span>An-Nasyr fi al-Qira'at al-'Asyr</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Kitab as-Sab'ah fi al-Qira'at</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="10" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 10</span>
+        </div>
+        <p class="question">Mushaf Utsmani distandarisasi pada masa Khalifah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Abu Bakar ash-Shiddiq</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Utsman bin Affan</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Umar bin Khattab</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Ali bin Abi Thalib</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div>
+    
+    <!-- SOAL ESSAY -->
+    <div class="content-block">
+      <h3><span class="icon">📝</span>Bagian B: Essay (5 Soal)</h3>
+      
+      <div class="question-card essay-q" data-q="11">
+        <div class="q-header">
+          <span class="q-num">Soal 11</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan pengertian Ilmu Qira'at menurut Imam Az-Zarkashi dan Ibnul Jazari!</p>
+        <textarea class="essay-input" data-essay="11" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-11">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="12">
+        <div class="q-header">
+          <span class="q-num">Soal 12</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Sebutkan 7 imam qira'at beserta kota asal dan dua rawinya masing-masing!</p>
+        <textarea class="essay-input" data-essay="12" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-12">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="13">
+        <div class="q-header">
+          <span class="q-num">Soal 13</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan 3 syarat qira'at maqbullah (diterima) menurut Ibnul Jazari!</p>
+        <textarea class="essay-input" data-essay="13" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-13">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="14">
+        <div class="q-header">
+          <span class="q-num">Soal 14</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Sebutkan dan jelaskan tahapan sejarah perkembangan qira'at dari masa Rasulullah ﷺ hingga masa kodifikasi!</p>
+        <textarea class="essay-input" data-essay="14" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-14">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="15">
+        <div class="q-header">
+          <span class="q-num">Soal 15</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan 4 faedah mempelajari ilmu Qira'at dan kaitkan dengan kehidupan seorang muslim saat ini!</p>
+        <textarea class="essay-input" data-essay="15" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-15">0</span> kata</div>
+      </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="quiz-actions">
+      <button class="btn-action btn-submit" id="submitQuiz">✓ Kumpulkan Jawaban</button>
+      <button class="btn-action btn-reset" id="resetQuiz">↻ Reset</button>
+      <button class="btn-action btn-toggle-answer" id="toggleAnswer">🔑 Tampilkan Kunci Jawaban</button>
+    </div>
+    
+    <!-- Result Panel -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-icon" id="resultIcon">🎯</div>
+      <h3 id="resultTitle">Hasil Penilaian</h3>
+      <div class="score-display" id="scoreDisplay">0</div>
+      <div class="score-detail" id="scoreDetail">
+        Benar: <span id="finalCorrect">0</span> · Salah: <span id="finalWrong">0</span> · Kosong: <span id="finalEmpty">0</span>
+      </div>
+      <div class="grade" id="gradeDisplay">—</div>
+    </div>
+    
+    <!-- Answer Key -->
+    <div class="answer-key" id="answerKey">
+      <h4>🔑 Kunci Jawaban Pilihan Ganda</h4>
+      <div class="answers">
+        <div class="answer-item"><div class="no">01</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">02</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">03</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">04</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">05</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">06</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">07</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">08</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">09</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">10</div><div class="val">B</div></div>
+      </div>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 15px;">
+        <strong style="color: #8fd19f;">Pedoman Penilaian:</strong> Pilihan Ganda (bobot 40%), Essay (bobot 60%). 
+        Total skor maksimal 100. Kriteria Ketuntasan Minimal (KKM): 75.
+      </p>
+    </div>
+    
+    <!-- Essay Rubric -->
+    <div class="essay-rubric" id="essayRubric">
+      <h4>📋 Rubrik Penilaian Essay</h4>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 11: Pengertian Ilmu Qira'at</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> Menurut Az-Zarkashi, Ilmu Qira'at adalah ilmu yang membahas cara membaca Al-Qur'an baik dari pengucapan lafazh maupun perbedaannya yang diriwayatkan dari para imam. Menurut Ibnul Jazari, Qira'at adalah perbedaan pengucapan lafazh Al-Qur'an yang bersumber dari para imam, baik dari sisi huruf maupun sifat-sifatnya.
+          <div class="rubric-points">Poin kunci: (1) Definisi Az-Zarkashi, (2) Definisi Ibnul Jazari, (3) Kesimpulan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 12: 7 Imam Qira'at</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) Nafi' - Madinah - Qalun & Warsy; (2) Ibnu Katsir - Makkah - Bazzi & Qunbul; (3) Abu 'Amr - Basrah - Duri & Susi; (4) Ibnu 'Amir - Damaskus - Hisyam & Ibnu Dzakwan; (5) 'Ashim - Kufah - Syu'bah & Hafs; (6) Hamzah - Kufah - Khalaf & Khallad; (7) Al-Kisa'i - Kufah - Abu al-Harits & Duri.
+          <div class="rubric-points">Poin kunci: Menyebutkan 7 imam + kota + 2 rawi masing-masing. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 13: 3 Syarat Qira'at Maqbullah</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) Sesuai dengan rasm mushaf Utsmani; (2) Sesuai dengan kaidah bahasa Arab; (3) Memiliki sanad yang shahih (mutawatir). Penjelasan masing-masing syarat dengan contoh.
+          <div class="rubric-points">Poin kunci: 3 syarat + penjelasan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 14: Sejarah Perkembangan Qira'at</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) Masa Rasulullah ﷺ - hadits 7 huruf; (2) Masa Sahabat - mengambil langsung dari Nabi; (3) Masa Tabi'in - mengambil dari sahabat; (4) Masa Kodifikasi (abad 2-4 H) - Ibnu Mujahid membatasi 7 qira'at; (5) Masa Penyempurnaan (abad 8-10 H) - Ibnul Jazari menambahkan menjadi 10 qira'at.
+          <div class="rubric-points">Poin kunci: 5 tahapan + penjelasan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 15: Faedah Mempelajari Qira'at</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) Menjaga kemurnian Al-Qur'an; (2) Memperdalam pemahaman tafsir; (3) Mengetahui i'jaz Al-Qur'an; (4) Mempertkuat ibadah; (5) Melestarikan warisan ulama; (6) Menghindari kesalahan dalam shalat. Dikaitkan dengan kehidupan muslim saat ini.
+          <div class="rubric-points">Poin kunci: Minimal 4 faedah + implementasi. Skor maksimal: 20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER NAVIGATION -->
+<div class="chapter-nav">
+  <div class="chapter-nav-inner">
+    <a href="2.html" target="_blank" class="nav-card">
+      <div class="arrow">←</div>
+      <div>
+        <div class="nav-label">Bab Sebelumnya</div>
+        <div class="nav-title">Bab 02 · Munasabah</div>
+      </div>
+    </a>
+    <a href="4.html" target="_blank" class="nav-card next">
+      <div class="arrow">→</div>
+      <div>
+        <div class="nav-label">Bab Selanjutnya</div>
+        <div class="nav-title">Bab 04 · Asbabun Nuzul</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="quote">"Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya."</p>
+  <p>HR. Bukhari</p>
+  <p style="margin-top: 20px;">
+    <strong style="color: var(--gold);">Ilmu Tafsir MA Kelas XI</strong><br>
+    Bab 3 · Ilmu Qira'at<br>
+    <span style="font-size: 0.8rem;">Oleh: Drs. Damsri, Dt. Maharajo NS · MAS TI Koto Tinggi, Pandai Sikek</span>
+  </p>
+  <p style="margin-top: 15px; font-size: 0.75rem;">© 2026 · All Rights Reserved</p>
+</footer>
+
+<script>
+  // ===== PROGRESS BAR =====
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+  
+  // ===== MEETINGS TAB ACTIVE =====
+  const meetingTabs = document.querySelectorAll('.meeting-tab');
+  const sections = document.querySelectorAll('.content-section');
+  
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 200;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    
+    meetingTabs.forEach(tab => {
+      tab.classList.remove('active');
+      if (tab.getAttribute('href') === '#' + current) {
+        tab.classList.add('active');
+      }
+    });
+  });
+  
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 140;
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+  
+  // ===== QUIZ LOGIC =====
+  let quizSubmitted = false;
+  let timeLeft = 60 * 60; // 60 minutes in seconds
+  let timerInterval;
+  
+  // Start timer
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timerDisplay').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      // Warning when < 5 minutes
+      if (timeLeft <= 300) {
+        document.getElementById('quizTimer').classList.add('warning');
+      }
+      
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitQuiz();
+      }
+    }, 1000);
+  }
+  
+  startTimer();
+  
+  // PG Question Selection
+  const pgQuestions = document.querySelectorAll('.question-card[data-answer]');
+  
+  pgQuestions.forEach(card => {
+    const options = card.querySelectorAll('.option');
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        if (quizSubmitted) return;
+        
+        // Deselect other options
+        options.forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        
+        updateStats();
+      });
+    });
+  });
+  
+  // Essay Word Count
+  const essayInputs = document.querySelectorAll('.essay-input');
+  essayInputs.forEach(input => {
+    input.addEventListener('input', () => {
+      const num = input.getAttribute('data-essay');
+      const words = input.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      document.querySelector(`.wc-${num}`).textContent = words;
+      updateStats();
+    });
+  });
+  
+  // Update Stats
+  function updateStats() {
+    const answeredPG = document.querySelectorAll('.question-card[data-answer] .option.selected').length;
+    const answeredEssay = Array.from(essayInputs).filter(i => i.value.trim().length > 0).length;
+    const totalAnswered = answeredPG + answeredEssay;
+    
+    document.getElementById('answeredCount').textContent = `${totalAnswered}/15`;
+  }
+  
+  // Submit Quiz
+  document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+  
+  function submitQuiz() {
+    if (quizSubmitted) return;
+    quizSubmitted = true;
+    clearInterval(timerInterval);
+    
+    let correct = 0;
+    let wrong = 0;
+    
+    // Check PG
+    pgQuestions.forEach(card => {
+      const correctAnswer = card.getAttribute('data-answer');
+      const selected = card.querySelector('.option.selected');
+      const feedback = card.querySelector('.feedback');
+      const options = card.querySelectorAll('.option');
+      
+      options.forEach(o => o.classList.add('disabled'));
+      
+      if (selected) {
+        const selectedValue = selected.getAttribute('data-value');
+        if (selectedValue === correctAnswer) {
+          correct++;
+          selected.classList.add('correct-answer');
+          card.classList.add('correct');
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = `<strong>✓ Benar!</strong> Jawaban Anda tepat.`;
+        } else {
+          wrong++;
+          selected.classList.add('wrong-answer');
+          card.classList.add('wrong');
+          // Show correct answer
+          options.forEach(o => {
+            if (o.getAttribute('data-value') === correctAnswer) {
+              o.classList.add('correct-answer');
+            }
+          });
+          feedback.className = 'feedback wrong';
+          feedback.innerHTML = `<strong>✗ Salah.</strong> Jawaban yang benar adalah <strong>${correctAnswer}</strong>.`;
+        }
+      } else {
+        // Not answered
+        options.forEach(o => {
+          if (o.getAttribute('data-value') === correctAnswer) {
+            o.classList.add('correct-answer');
+          }
+        });
+        feedback.className = 'feedback wrong';
+        feedback.innerHTML = `<strong>— Tidak dijawab.</strong> Jawaban yang benar adalah <strong>${correctAnswer}</strong>.`;
+      }
+    });
+    
+    // Calculate Score
+    const pgScore = Math.round((correct / 10) * 40); // PG bobot 40%
+    const essayScore = 0; // Essay dinilai manual oleh guru
+    
+    // Update Stats
+    document.getElementById('correctCount').textContent = correct;
+    document.getElementById('wrongCount').textContent = wrong;
+    document.getElementById('pgScore').textContent = pgScore;
+    
+    // Show Result Panel
+    const resultPanel = document.getElementById('resultPanel');
+    resultPanel.classList.add('show');
+    
+    const totalPG = correct;
+    const totalWrong = wrong;
+    const totalEmpty = 10 - correct - wrong;
+    
+    document.getElementById('finalCorrect').textContent = totalPG;
+    document.getElementById('finalWrong').textContent = totalWrong;
+    document.getElementById('finalEmpty').textContent = totalEmpty;
+    document.getElementById('scoreDisplay').textContent = pgScore;
+    
+    // Grade
+    const gradeDisplay = document.getElementById('gradeDisplay');
+    const resultIcon = document.getElementById('resultIcon');
+    const resultTitle = document.getElementById('resultTitle');
+    
+    if (pgScore >= 90) {
+      gradeDisplay.className = 'grade excellent';
+      gradeDisplay.textContent = 'ISTIMEWA';
+      resultIcon.textContent = '🏆';
+      resultTitle.textContent = 'Luar Biasa!';
+    } else if (pgScore >= 75) {
+      gradeDisplay.className = 'grade good';
+      gradeDisplay.textContent = 'BAIK';
+      resultIcon.textContent = '🎯';
+      resultTitle.textContent = 'Hasil yang Baik';
+    } else if (pgScore >= 60) {
+      gradeDisplay.className = 'grade pass';
+      gradeDisplay.textContent = 'CUKUP';
+      resultIcon.textContent = '📚';
+      resultTitle.textContent = 'Terus Belajar';
+    } else {
+      gradeDisplay.className = 'grade fail';
+      gradeDisplay.textContent = 'PERLU BELAJAR LAGI';
+      resultIcon.textContent = '💪';
+      resultTitle.textContent = 'Jangan Menyerah';
+    }
+    
+    // Scroll to result
+    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  
+  // Reset Quiz
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    if (!confirm('Yakin ingin mereset jawaban? Semua jawaban akan dihapus.')) return;
+    location.reload();
+  });
+  
+  // Toggle Answer Key
+  document.getElementById('toggleAnswer').addEventListener('click', () => {
+    const answerKey = document.getElementById('answerKey');
+    const essayRubric = document.getElementById('essayRubric');
+    const btn = document.getElementById('toggleAnswer');
+    
+    answerKey.classList.toggle('show');
+    essayRubric.classList.toggle('show');
+    
+    if (answerKey.classList.contains('show')) {
+      btn.textContent = '🔑 Sembunyikan Kunci Jawaban';
+    } else {
+      btn.textContent = '🔑 Tampilkan Kunci Jawaban';
+    }
+  });
+</script>
+
+</body>
+</html>

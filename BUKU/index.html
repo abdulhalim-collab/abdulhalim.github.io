@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilmu Tafsir MA Kelas XI | Drs. Damsir, Dt. Maharajo NS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f4d35e;
+    --gold-dark: #b8941f;
+    --navy: #0a1628;
+    --navy-light: #1a2942;
+    --cream: #f5e6c8;
+    --white: #fefefe;
+    --text-dark: #1a1a1a;
+  }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  
+  /* Background Pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 60px;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+  }
+  
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+    text-transform: uppercase;
+  }
+  
+  .nav-links a:hover { color: var(--gold); }
+  
+  /* Hero Section */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 60px 60px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hero-container {
+    max-width: 1400px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  
+  .hero-text .tag {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+  }
+  
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .hero-text .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 15px;
+    font-weight: 400;
+  }
+  
+  .hero-text .author {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  
+  .hero-text .author strong { color: var(--gold-light); }
+  
+  .hero-text .homebase {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 1px;
+    margin-bottom: 35px;
+  }
+  
+  .hero-text .description {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 40px;
+    max-width: 500px;
+  }
+  
+  .btn-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    padding: 16px 38px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border: none;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+  }
+  
+  .btn-secondary:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  /* Book Visual */
+  .book-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1500px;
+  }
+  
+  .book-3d {
+    width: 340px;
+    height: 480px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(-25deg) rotateX(5deg);
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: rotateY(-25deg) rotateX(5deg) translateY(0); }
+    50% { transform: rotateY(-25deg) rotateX(5deg) translateY(-20px); }
+  }
+  
+  .book-cover {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a2942 0%, #0a1628 50%, #1a2942 100%);
+    border: 2px solid var(--gold);
+    border-radius: 4px 12px 12px 4px;
+    box-shadow: 
+      0 30px 60px rgba(0, 0, 0, 0.5),
+      0 0 80px rgba(212, 175, 55, 0.2),
+      inset 0 0 40px rgba(212, 175, 55, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 50px 35px;
+    overflow: hidden;
+  }
+  
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(212, 175, 55, 0.03) 20px, rgba(212, 175, 55, 0.03) 21px);
+    pointer-events: none;
+  }
+  
+  .book-ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  
+  .book-title-wrap {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .book-title-wrap .small {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  
+  .book-title-wrap h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  
+  .book-title-wrap .kelas {
+    font-size: 1rem;
+    color: var(--cream);
+    letter-spacing: 3px;
+    margin-top: 15px;
+  }
+  
+  .book-divider {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+    position: relative;
+  }
+  
+  .book-divider::before, .book-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .book-divider::before { left: -10px; }
+  .book-divider::after { right: -10px; }
+  
+  .book-author {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--cream);
+    letter-spacing: 1px;
+  }
+  
+  .book-spine {
+    position: absolute;
+    left: -20px;
+    top: 0;
+    width: 20px;
+    height: 100%;
+    background: linear-gradient(90deg, #0a1628, #1a2942);
+    border: 2px solid var(--gold);
+    border-right: none;
+    transform: rotateY(-90deg) translateX(-10px);
+    transform-origin: right;
+  }
+  
+  /* Section Styles */
+  section {
+    padding: 100px 60px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+  
+  .section-tag {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+  }
+  
+  .section-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  /* Chapters Grid */
+  .chapters-container {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+  }
+  
+  .chapter-card {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.6) 0%, rgba(10, 22, 40, 0.8) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 16px;
+    padding: 30px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: block;
+    backdrop-filter: blur(10px);
+  }
+  
+  .chapter-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+  
+  .chapter-card:hover::before { transform: translateX(100%); }
+  
+  .chapter-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.4),
+      0 0 30px rgba(212, 175, 55, 0.15);
+  }
+  
+  .chapter-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 15px;
+    opacity: 0.9;
+  }
+  
+  .chapter-type {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 20px;
+    font-size: 0.7rem;
+    color: var(--gold-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  
+  .chapter-card.exam .chapter-type {
+    background: rgba(220, 80, 80, 0.15);
+    border-color: rgba(220, 80, 80, 0.4);
+    color: #ff9999;
+  }
+  
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+  
+  .chapter-desc {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  
+  .chapter-meetings {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  
+  .meeting {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  
+  .meeting-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  
+  .meeting.exam .meeting-num {
+    background: rgba(220, 80, 80, 0.2);
+    color: #ff9999;
+  }
+  
+  .chapter-arrow {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    transition: all 0.3s;
+  }
+  
+  .chapter-card:hover .chapter-arrow {
+    background: var(--gold);
+    color: var(--navy);
+    transform: translateX(5px);
+  }
+  
+  /* Features Section */
+  .features {
+    background: linear-gradient(180deg, transparent, rgba(26, 41, 66, 0.3), transparent);
+  }
+  
+  .features-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  
+  .feature-card {
+    text-align: center;
+    padding: 40px 30px;
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+    transition: all 0.4s;
+  }
+  
+  .feature-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+  }
+  
+  .feature-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--navy);
+  }
+  
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+  
+  .feature-card p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  
+  /* Author Section */
+  .author-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.5), rgba(10, 22, 40, 0.7));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 20px;
+    padding: 50px;
+  }
+  
+  .author-avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--navy);
+    font-weight: 700;
+    margin: 0 auto;
+    box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+    border: 4px solid rgba(212, 175, 55, 0.3);
+  }
+  
+  .author-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  
+  .author-info .credentials {
+    color: var(--cream);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  
+  .author-info p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+  }
+  
+  .author-info .institution {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-top: 10px;
+  }
+  
+  /* Footer */
+  footer {
+    background: rgba(5, 11, 20, 0.8);
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    padding: 50px 60px 30px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+  }
+  
+  .footer-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+  
+  .footer-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    margin: 25px 0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .copyright {
+    padding-top: 25px;
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 968px) {
+    nav { padding: 15px 25px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 25px 50px; }
+    .hero-container { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+    .hero-text h1 { font-size: 3rem; }
+    .hero-text .subtitle { font-size: 1.3rem; }
+    .btn-group { justify-content: center; }
+    .book-3d { width: 260px; height: 380px; }
+    .book-title-wrap h2 { font-size: 1.8rem; }
+    section { padding: 70px 25px; }
+    .section-title { font-size: 2.2rem; }
+    .author-section { grid-template-columns: 1fr; padding: 30px; text-align: center; }
+    .chapters-grid { grid-template-columns: 1fr; }
+  }
+  
+  /* Scroll Animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ILMU TAFSIR</div>
+  <ul class="nav-links">
+    <li><a href="#home">Beranda</a></li>
+    <li><a href="#chapters">Daftar Bab</a></li>
+    <li><a href="#features">Fitur</a></li>
+    <li><a href="#author">Penulis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-container">
+    <div class="hero-text">
+      <span class="tag">Madrasah Aliyah · Kelas XI</span>
+      <h1>Ilmu Tafsir</h1>
+      <p class="subtitle">"Membuka Permata Makna Al-Qur'an"</p>
+      <p class="author">Oleh: <strong>Drs. Damsir, Dt. Maharajo NS</strong></p>
+      <p class="homebase">📍 MAS TI Koto Tinggi, Pandai Sikek</p>
+      <p class="description">
+        Buku panduan komprehensif pembelajaran Ilmu Tafsir untuk siswa Madrasah Aliyah Kelas XI. 
+        Disusun sistematis dalam 10 bab dengan pendekatan pembelajaran modern yang mencakup 
+        teori, praktik, dan evaluasi berkala.
+      </p>
+      <div class="btn-group">
+        <a href="#chapters" class="btn btn-primary">Jelajahi Bab →</a>
+        <a href="#author" class="btn btn-secondary">Tentang Penulis</a>
+      </div>
+    </div>
+    
+    <div class="book-visual">
+      <div class="book-3d">
+        <div class="book-spine"></div>
+        <div class="book-cover">
+          <div class="book-ornament">❋</div>
+          <div class="book-title-wrap">
+            <div class="small">Peminatan Keagamaan</div>
+            <h2>ILMU<br>TAFSIR</h2>
+            <div class="book-divider"></div>
+            <div class="kelas">KELAS XI · MA</div>
+          </div>
+          <div class="book-author">
+            Drs. Damsir<br>
+            <em style="font-size: 0.75rem; opacity: 0.8;">Dt. Maharajo NS</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS SECTION -->
+<section id="chapters">
+  <div class="section-header fade-in">
+    <span class="section-tag">✦ Struktur Pembelajaran ✦</span>
+    <h2 class="section-title">Daftar 10 Bab</h2>
+    <p class="section-subtitle">Setiap bab terdiri dari 4 pertemuan, dengan pertemuan keempat sebagai Penilaian Harian</p>
+  </div>
+  
+  <div class="chapters-container">
+    <div class="chapters-grid">
+      
+      <!-- BAB 1 -->
+      <a href="1.html" target="_blank" class="chapter-card fade-in">
+        <div class="chapter-number">01</div>
+        <span class="chapter-type">Materi Inti</span>
+        <h3 class="chapter-title">Makiyah dan Madaniyah</h3>
+        <p class="chapter-desc">Mempelajari klasifikasi ayat Al-Qur'an berdasarkan tempat dan waktu turunnya, serta ciri-ciri khas masing-masing.</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Pengertian & Sejarah Pembagian</div>
+          <div class="meeting"><span class="meeting-num">2</span>Ciri-ciri Ayat Makiyah & Madaniyah</div>
+          <div class="meeting"><span class="meeting-num">3</span>Faedah & Hikmah Mempelajari</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Penilaian Harian</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+      <!-- BAB 2 -->
+      <a href="2.html" target="_blank" class="chapter-card fade-in">
+        <div class="chapter-number">02</div>
+        <span class="chapter-type">Materi Inti</span>
+        <h3 class="chapter-title">Munasabah</h3>
+        <p class="chapter-desc">Mengupas ilmu keserasian dan korelasi antar ayat, surat, serta awal-akhir surat dalam Al-Qur'an.</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Pengertian & Dasar Hukum Munasabah</div>
+          <div class="meeting"><span class="meeting-num">2</span>Macam-macam Munasabah</div>
+          <div class="meeting"><span class="meeting-num">3</span>Contoh & Implementasi</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Penilaian Harian</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+      <!-- BAB 3 -->
+      <a href="3.html" target="_blank" class="chapter-card fade-in">
+        <div class="chapter-number">03</div>
+        <span class="chapter-type">Materi Inti</span>
+        <h3 class="chapter-title">Ilmu Qira'at</h3>
+        <p class="chapter-desc">Mendalami ragam bacaan Al-Qur'an (Qira'at Sab'ah) beserta sanad dan perbedaannya.</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Pengertian & Sejarah Qira'at</div>
+          <div class="meeting"><span class="meeting-num">2</span>Qira'at Sab'ah & Para Imamnya</div>
+          <div class="meeting"><span class="meeting-num">3</span>Syarat Qira'at Maqbullah</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Penilaian Harian</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+      <!-- BAB 4 -->
+      <a href="4.html" target="_blank" class="chapter-card fade-in">
+        <div class="chapter-number">04</div>
+        <span class="chapter-type">Materi Inti</span>
+        <h3 class="chapter-title">Asbabun Nuzul</h3>
+        <p class="chapter-desc">Mempelajari sebab-sebab turunnya ayat Al-Qur'an sebagai kunci memahami konteks dan makna.</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Pengertian & urgensi Asbabun Nuzul</div>
+          <div class="meeting"><span class="meeting-num">2</span>Macam-macam Asbabun Nuzul</div>
+          <div class="meeting"><span class="meeting-num">3</span>Contoh & Faedah Mempelajari</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Penilaian Harian</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+      <!-- BAB 5 - PAS GANJIL -->
+      <a href="5.html" target="_blank" class="chapter-card exam fade-in">
+        <div class="chapter-number">05</div>
+        <span class="chapter-type">📝 Ujian Semester</span>
+        <h3 class="chapter-title">Penilaian Akhir Semester Ganjil</h3>
+        <p class="chapter-desc">Evaluasi komprehensif materi Bab 1-4 sebagai tolak ukur pencapaian kompetensi semester ganjil.</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Kisi-kisi & Review Materi</div>
+          <div class="meeting"><span class="meeting-num">2</span>Latihan Soal Terstruktur</div>
+          <div class="meeting"><span class="meeting-num">3</span>Try Out & Pembahasan</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Pelaksanaan PAS Ganjil</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+      <!-- BAB 6 -->
+      <a href="6.html" target="_blank" class="chapter-card fade-in">
+        <div class="chapter-number">06</div>
+        <span class="chapter-type">Materi Inti</span>
+        <h3 class="chapter-title">Muhkam dan Mutasyabih</h3>
+        <p class="chapter-desc">Membedah ayat-ayat yang tegas maknanya (muhkam) dan ayat-ayat yang memerlukan takwil (mutasyabih).</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Pengertian Muhkam & Mutasyabih</div>
+          <div class="meeting"><span class="meeting-num">2</span>Contoh & Perbedaan Keduanya</div>
+          <div class="meeting"><span class="meeting-num">3</span>Pendapat Ulama & Faedah</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Penilaian Harian</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+      <!-- BAB 7 -->
+      <a href="7.html" target="_blank" class="chapter-card fade-in">
+        <div class="chapter-number">07</div>
+        <span class="chapter-type">Materi Inti</span>
+        <h3 class="chapter-title">'Am dan Khas</h3>
+        <p class="chapter-desc">Mempelajari lafazh umum ('am) dan khusus (khas) serta kaidah takhsis dalam istinbath hukum.</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Pengertian Lafazh 'Am</div>
+          <div class="meeting"><span class="meeting-num">2</span>Pengertian Lafazh Khas</div>
+          <div class="meeting"><span class="meeting-num">3</span>Macam-macam Takhsis</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Penilaian Harian</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+      <!-- BAB 8 -->
+      <a href="8.html" target="_blank" class="chapter-card fade-in">
+        <div class="chapter-number">08</div>
+        <span class="chapter-type">Materi Inti</span>
+        <h3 class="chapter-title">Mutlaq dan Muqayyad</h3>
+        <p class="chapter-desc">Mengupas lafazh mutlak (tanpa batasan) dan muqayyad (terikat), serta cara pengamalannya.</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Pengertian Mutlaq & Muqayyad</div>
+          <div class="meeting"><span class="meeting-num">2</span>Contoh dalam Al-Qur'an</div>
+          <div class="meeting"><span class="meeting-num">3</span>Kaidah Pengamalan & Faedah</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Penilaian Harian</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+      <!-- BAB 9 -->
+      <a href="9.html" target="_blank" class="chapter-card fade-in">
+        <div class="chapter-number">09</div>
+        <span class="chapter-type">Materi Inti</span>
+        <h3 class="chapter-title">Amtsalul Qur'an</h3>
+        <p class="chapter-desc">Menyelami keindahan perumpamaan (amsal) dalam Al-Qur'an dan hikmah di baliknya.</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Pengertian & Keistimewaan Amsal</div>
+          <div class="meeting"><span class="meeting-num">2</span>Macam-macam Amsal dalam Qur'an</div>
+          <div class="meeting"><span class="meeting-num">3</span>Contoh & Faedah Pembelajaran</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Penilaian Harian</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+      <!-- BAB 10 - PAS GENAP -->
+      <a href="10.html" target="_blank" class="chapter-card exam fade-in">
+        <div class="chapter-number">10</div>
+        <span class="chapter-type">📝 Ujian Semester</span>
+        <h3 class="chapter-title">Penilaian Akhir Semester Genap</h3>
+        <p class="chapter-desc">Evaluasi akhir tahun mencakup seluruh materi Bab 6-9 sebagai penutup pembelajaran Kelas XI.</p>
+        <div class="chapter-meetings">
+          <div class="meeting"><span class="meeting-num">1</span>Kisi-kisi & Review Materi</div>
+          <div class="meeting"><span class="meeting-num">2</span>Latihan Soal Terstruktur</div>
+          <div class="meeting"><span class="meeting-num">3</span>Try Out & Pembahasan</div>
+          <div class="meeting exam"><span class="meeting-num">4</span>Pelaksanaan PAS Genap</div>
+        </div>
+        <div class="chapter-arrow">→</div>
+      </a>
+      
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features" id="features">
+  <div class="section-header fade-in">
+    <span class="section-tag">✦ Keunggulan Buku ✦</span>
+    <h2 class="section-title">Dirancang untuk Pembelajaran Terbaik</h2>
+    <p class="section-subtitle">Pendekatan sistematis yang memadukan kedalaman ilmu dan kemudahan pemahaman</p>
+  </div>
+  
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-icon">📚</div>
+      <h3>10 Bab Komprehensif</h3>
+      <p>Materi tersusun runtut dari dasar hingga lanjutan, mencakup seluruh kompetensi dasar Ilmu Tafsir Kelas XI.</p>
+    </div>
+    
+    <div class="feature-card fade-in">
+      <div class="feature-icon">📝</div>
+      <h3>Evaluasi Berkala</h3>
+      <p>Setiap bab diakhiri Penilaian Harian, ditambah PAS Ganjil dan Genap untuk mengukur pencapaian secara menyeluruh.</p>
+    </div>
+    
+    <div class="feature-card fade-in">
+      <div class="feature-icon">🕌</div>
+      <h3>Berbasis Kurikulum MA</h3>
+      <p>Disusun sesuai standar kurikulum Madrasah Aliyah dengan pendekatan kontekstual dan kekinian.</p>
+    </div>
+    
+    <div class="feature-card fade-in">
+      <div class="feature-icon">✨</div>
+      <h3>4 Pertemuan per Bab</h3>
+      <p>Struktur pembelajaran terbagi dalam 4 pertemuan efektif, memudahkan guru dan siswa dalam perencanaan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR SECTION -->
+<section id="author">
+  <div class="section-header fade-in">
+    <span class="section-tag">✦ Tentang Penulis ✦</span>
+    <h2 class="section-title">Sang Pengarang</h2>
+  </div>
+  
+  <div class="author-section fade-in">
+    <div class="author-avatar">DD</div>
+    <div class="author-info">
+      <h3>Drs. Damsir, Dt. Maharajo NS</h3>
+      <p class="credentials">Pendidik · Penulis · Pegiat Studi Al-Qur'an</p>
+      <p>
+        Beliau merupakan seorang pendidik berpengalaman yang mendedikasikan hidupnya untuk dunia 
+        pendidikan Islam, khususnya dalam bidang studi Al-Qur'an dan Ilmu Tafsir. Dengan latar 
+        belakang akademis yang kuat serta gelar kehormatan adat, beliau memadukan keilmuan 
+        agama dengan kearifan budaya Minangkabau.
+      </p>
+      <p>
+        Buku ini merupakan hasil dari pengalaman mengajar bertahun-tahun di madrasah, diramu 
+        dengan harapan dapat menjadi jembatan bagi generasi muda untuk lebih mencintai dan 
+        memahami kedalaman makna Al-Qur'an.
+      </p>
+      <span class="institution">📍 MAS TI Koto Tinggi, Pandai Sikek</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">❋ ILMU TAFSIR ❋</div>
+  <p class="footer-quote">"Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya."</p>
+  <p class="footer-text">HR. Bukhari</p>
+  <p class="footer-text" style="margin-top: 20px;">
+    Buku Ajar Ilmu Tafsir · Madrasah Aliyah Kelas XI<br>
+    MAS TI Koto Tinggi, Pandai Sikek
+  </p>
+  <div class="copyright">
+    © 2026 Drs. Damsir, Dt. Maharajo NS · All Rights Reserved
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  
+  // Fade in animation on scroll
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+  
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

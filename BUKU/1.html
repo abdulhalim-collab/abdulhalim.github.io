@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 1 · Makiyah dan Madaniyah | Ilmu Tafsir MA Kelas XI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f4d35e;
+    --gold-dark: #b8941f;
+    --navy: #0a1628;
+    --navy-light: #1a2942;
+    --cream: #f5e6c8;
+    --white: #fefefe;
+    --accent-red: #c94a4a;
+    --accent-green: #5a9d6f;
+    --accent-blue: #4a90c9;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Top Navigation */
+  .top-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 18px 50px;
+    background: rgba(10, 22, 40, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .nav-brand .divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(212, 175, 55, 0.4);
+  }
+  
+  .nav-brand .chapter-label {
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+  
+  .nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .nav-btn {
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+  }
+  
+  .nav-btn.outline {
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: transparent;
+  }
+  
+  .nav-btn.outline:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  /* Progress Bar */
+  .progress-bar {
+    position: fixed;
+    top: 70px;
+    left: 0; right: 0;
+    height: 3px;
+    background: rgba(212, 175, 55, 0.1);
+    z-index: 999;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  }
+  
+  /* Hero Section */
+  .chapter-hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 50px 80px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hero-content {
+    max-width: 1100px;
+    text-align: center;
+  }
+  
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 25px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  
+  .chapter-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  
+  .chapter-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .chapter-hero .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    color: var(--cream);
+    margin-bottom: 25px;
+    direction: rtl;
+    opacity: 0.9;
+  }
+  
+  .chapter-hero .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+  
+  .chapter-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-top: 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  .meta-item {
+    text-align: center;
+  }
+  
+  .meta-item .label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .meta-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Meetings Navigation */
+  .meetings-nav {
+    position: sticky;
+    top: 73px;
+    background: rgba(10, 22, 40, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    padding: 20px 50px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  
+  .meetings-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .meeting-tab {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px 20px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  
+  .meeting-tab:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  
+  .meeting-tab.active {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+  }
+  
+  .meeting-tab .tab-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  
+  .meeting-tab.exam .tab-num {
+    background: linear-gradient(135deg, #ff9999, var(--accent-red));
+  }
+  
+  .meeting-tab .tab-text {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+  
+  .meeting-tab .tab-text .small {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  
+  /* Content Sections */
+  .content-section {
+    padding: 90px 50px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .content-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .section-header {
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  
+  .section-number::before, .section-number::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  
+  .section-header .section-desc {
+    color: rgba(255, 255, 255, 0.65);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+  }
+  
+  /* Content Blocks */
+  .content-block {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.4), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .content-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .content-block h3 .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  
+  .content-block p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+  
+  .content-block ul, .content-block ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+  }
+  
+  .content-block li {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 10px;
+    padding-left: 5px;
+  }
+  
+  .content-block li::marker {
+    color: var(--gold);
+  }
+  
+  .content-block strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Arabic Quote */
+  .arabic-quote {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.03));
+    border-left: 3px solid var(--gold);
+    padding: 25px 30px;
+    margin: 25px 0;
+    border-radius: 0 12px 12px 0;
+    text-align: center;
+  }
+  
+  .arabic-quote .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    direction: rtl;
+    line-height: 2;
+    margin-bottom: 12px;
+  }
+  
+  .arabic-quote .translation {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.05rem;
+  }
+  
+  .arabic-quote .source {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+  
+  /* Comparison Table */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .comparison-table th {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+    color: var(--gold-light);
+    padding: 18px 20px;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  
+  .comparison-table td {
+    padding: 16px 20px;
+    color: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    vertical-align: top;
+  }
+  
+  .comparison-table tr:last-child td { border-bottom: none; }
+  
+  .comparison-table tr:hover {
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  /* Highlight Box */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin: 25px 0;
+    position: relative;
+  }
+  
+  .highlight-box::before {
+    content: '✦';
+    position: absolute;
+    top: -12px;
+    left: 25px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0 10px;
+    font-size: 1.2rem;
+  }
+  
+  .highlight-box .title {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  
+  .highlight-box p, .highlight-box li {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+  }
+  
+  /* Quiz Section */
+  .quiz-section {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.05), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(201, 74, 74, 0.2);
+  }
+  
+  .quiz-header {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.15), rgba(201, 74, 74, 0.05));
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .quiz-header .quiz-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9999, var(--accent-red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  
+  .quiz-header .quiz-info {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .quiz-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #ff9999;
+    margin-bottom: 5px;
+  }
+  
+  .quiz-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+  
+  .quiz-timer {
+    padding: 12px 20px;
+    background: rgba(10, 22, 40, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    min-width: 140px;
+    justify-content: center;
+  }
+  
+  .quiz-timer.warning {
+    border-color: var(--accent-red);
+    color: #ff9999;
+    animation: pulse 1s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  
+  .quiz-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  
+  .stat-card {
+    padding: 18px 20px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-align: center;
+  }
+  
+  .stat-card .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .stat-card .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  
+  .stat-card.correct .stat-value { color: #8fd19f; }
+  .stat-card.wrong .stat-value { color: #ff9999; }
+  .stat-card.progress .stat-value { color: var(--accent-blue); }
+  
+  .question-card {
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  
+  .question-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .question-card.correct {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.1);
+  }
+  
+  .question-card.wrong {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.1);
+  }
+  
+  .question-card .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .question-card .q-num {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  
+  .question-card .q-type {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(90, 157, 111, 0.15);
+    color: #8fd19f;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+  
+  .question-card .q-type.essay {
+    background: rgba(100, 149, 237, 0.15);
+    color: #a8c5ff;
+  }
+  
+  .question-card .question {
+    color: var(--cream);
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .option {
+    padding: 14px 18px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  
+  .option:hover:not(.disabled) {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  .option.selected {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold-light);
+  }
+  
+  .option.correct-answer {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.15);
+    color: #8fd19f;
+  }
+  
+  .option.wrong-answer {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.15);
+    color: #ff9999;
+    text-decoration: line-through;
+  }
+  
+  .option.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  
+  .option .letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  
+  .option.correct-answer .letter {
+    background: var(--accent-green);
+    color: var(--white);
+  }
+  
+  .option.wrong-answer .letter {
+    background: var(--accent-red);
+    color: var(--white);
+  }
+  
+  .feedback {
+    margin-top: 15px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .feedback.correct {
+    background: rgba(90, 157, 111, 0.1);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    color: #8fd19f;
+    display: block;
+  }
+  
+  .feedback.wrong {
+    background: rgba(201, 74, 74, 0.1);
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    color: #ff9999;
+    display: block;
+  }
+  
+  .feedback strong {
+    color: inherit;
+  }
+  
+  /* Essay Input */
+  .essay-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px 18px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: all 0.3s;
+  }
+  
+  .essay-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(10, 22, 40, 0.7);
+  }
+  
+  .essay-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .word-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 5px;
+  }
+  
+  /* Action Buttons */
+  .quiz-actions {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  
+  .btn-action {
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  .btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5);
+  }
+  
+  .btn-reset {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  
+  .btn-reset:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .btn-toggle-answer {
+    background: rgba(100, 149, 237, 0.15);
+    color: #a8c5ff;
+    border: 1px solid rgba(100, 149, 237, 0.3);
+  }
+  
+  .btn-toggle-answer:hover {
+    background: rgba(100, 149, 237, 0.25);
+  }
+  
+  /* Result Panel */
+  .result-panel {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 35px;
+    margin: 30px 0;
+    text-align: center;
+    display: none;
+    animation: slideIn 0.5s ease;
+  }
+  
+  .result-panel.show {
+    display: block;
+  }
+  
+  .result-panel .result-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+  }
+  
+  .result-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  
+  .result-panel .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0;
+  }
+  
+  .result-panel .score-detail {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  
+  .result-panel .grade {
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    margin-top: 10px;
+  }
+  
+  .grade.excellent {
+    background: rgba(90, 157, 111, 0.2);
+    color: #8fd19f;
+    border: 1px solid var(--accent-green);
+  }
+  
+  .grade.good {
+    background: rgba(74, 144, 201, 0.2);
+    color: #a8c5ff;
+    border: 1px solid var(--accent-blue);
+  }
+  
+  .grade.pass {
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+  }
+  
+  .grade.fail {
+    background: rgba(201, 74, 74, 0.2);
+    color: #ff9999;
+    border: 1px solid var(--accent-red);
+  }
+  
+  /* Answer Key */
+  .answer-key {
+    margin-top: 40px;
+    padding: 25px 30px;
+    background: rgba(90, 157, 111, 0.08);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .answer-key.show {
+    display: block;
+  }
+  
+  .answer-key h4 {
+    color: #8fd19f;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .answer-key .answers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .answer-item {
+    padding: 10px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(90, 157, 111, 0.2);
+  }
+  
+  .answer-item .no {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 3px;
+  }
+  
+  .answer-item .val {
+    color: #8fd19f;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  
+  /* Essay Rubric */
+  .essay-rubric {
+    margin-top: 30px;
+    padding: 25px 30px;
+    background: rgba(100, 149, 237, 0.08);
+    border: 1px solid rgba(100, 149, 237, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .essay-rubric.show {
+    display: block;
+  }
+  
+  .essay-rubric h4 {
+    color: #a8c5ff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .rubric-item {
+    padding: 18px 20px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--accent-blue);
+  }
+  
+  .rubric-item .rubric-q {
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  
+  .rubric-item .rubric-a {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  
+  .rubric-item .rubric-a strong {
+    color: #a8c5ff;
+  }
+  
+  .rubric-item .rubric-points {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(100, 149, 237, 0.3);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  
+  /* Chapter Navigation */
+  .chapter-nav {
+    padding: 60px 50px;
+    background: rgba(5, 11, 20, 0.6);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .chapter-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  
+  .nav-card {
+    padding: 25px 30px;
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .nav-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .nav-card.next {
+    flex-direction: row-reverse;
+    text-align: right;
+    grid-column: 2;
+  }
+  
+  .nav-card .arrow {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  
+  .nav-card:hover .arrow {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-card .nav-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .nav-card .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  .nav-card.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  
+  /* Footer */
+  footer {
+    padding: 40px 50px;
+    text-align: center;
+    background: rgba(5, 11, 20, 0.8);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  footer p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+  }
+  
+  footer .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    margin: 15px 0;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .top-nav { padding: 15px 20px; }
+    .nav-brand .chapter-label { display: none; }
+    .nav-btn { padding: 8px 15px; font-size: 0.75rem; }
+    .chapter-hero { padding: 120px 20px 60px; }
+    .chapter-hero h1 { font-size: 2.8rem; }
+    .chapter-hero .arabic { font-size: 1.5rem; }
+    .chapter-meta { gap: 20px; }
+    .meetings-nav { padding: 15px 20px; top: 60px; }
+    .meeting-tab { min-width: 100%; }
+    .content-section { padding: 60px 20px; }
+    .section-header h2 { font-size: 2rem; }
+    .content-block { padding: 25px 20px; }
+    .comparison-table { font-size: 0.85rem; }
+    .comparison-table th, .comparison-table td { padding: 12px 10px; }
+    .chapter-nav { padding: 40px 20px; }
+    .chapter-nav-inner { grid-template-columns: 1fr; }
+    .nav-card.next { grid-column: 1; flex-direction: row; text-align: left; }
+    .arabic-quote .arabic { font-size: 1.4rem; }
+    .quiz-header { flex-direction: column; align-items: flex-start; }
+    .quiz-timer { width: 100%; }
+    .result-panel .score-display { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    <span>ILMU TAFSIR</span>
+    <span class="divider"></span>
+    <span class="chapter-label">BAB 01 · MAKIYAH & MADANIYAH</span>
+  </div>
+  <div class="nav-actions">
+    <a href="index.html" target="_blank" class="nav-btn outline">← Beranda</a>
+    <a href="2.html" target="_blank" class="nav-btn filled">Bab Berikutnya →</a>
+  </div>
+</nav>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="chapter-hero">
+  <div class="hero-content">
+    <div class="chapter-badge">
+      <span class="num">01</span>
+      <span>BAB PERTAMA</span>
+    </div>
+    <h1>Makiyah &<br>Madaniyah</h1>
+    <p class="arabic">المَكِّيُّ وَالمَدَنِيُّ</p>
+    <p class="subtitle">Mempelajari klasifikasi ayat-ayat Al-Qur'an berdasarkan tempat dan waktu turunnya, serta hikmah di balik pembagiannya.</p>
+    
+    <div class="chapter-meta">
+      <div class="meta-item">
+        <div class="label">Pertemuan</div>
+        <div class="value">4 Kali</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Kelas</div>
+        <div class="value">XI MA</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Semester</div>
+        <div class="value">Ganjil</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Penulis</div>
+        <div class="value">Drs. Damsri</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEETINGS NAVIGATION -->
+<div class="meetings-nav">
+  <div class="meetings-nav-inner">
+    <a href="#pertemuan1" class="meeting-tab" data-meeting="1">
+      <div class="tab-num">1</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Pertama</div>
+        <div>Pengertian & Sejarah</div>
+      </div>
+    </a>
+    <a href="#pertemuan2" class="meeting-tab" data-meeting="2">
+      <div class="tab-num">2</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Kedua</div>
+        <div>Ciri-ciri Ayat</div>
+      </div>
+    </a>
+    <a href="#pertemuan3" class="meeting-tab" data-meeting="3">
+      <div class="tab-num">3</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Ketiga</div>
+        <div>Faedah & Hikmah</div>
+      </div>
+    </a>
+    <a href="#pertemuan4" class="meeting-tab exam" data-meeting="4">
+      <div class="tab-num">4</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Keempat</div>
+        <div>Penilaian Harian</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- PERTEMUAN 1 -->
+<section class="content-section" id="pertemuan1">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Pertama</div>
+      <h2>Pengertian & Sejarah Pembagian</h2>
+      <p class="section-desc">Memahami dasar-dasar ilmu Makiyah dan Madaniyah sebagai fondasi studi tafsir.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📖</span>Definisi Makiyah dan Madaniyah</h3>
+      <p>Dalam kajian <strong>Ulumul Qur'an</strong>, ayat-ayat Al-Qur'an dibagi menjadi dua kelompok besar berdasarkan tempat dan waktu turunnya, yaitu <strong>Makiyah</strong> dan <strong>Madaniyah</strong>. Pembagian ini memiliki peran penting dalam memahami konteks turunnya wahyu dan tujuan syariat.</p>
+      
+      <p>Para ulama berbeda pendapat dalam mendefinisikan kedua istilah ini. Terdapat tiga pandangan utama yang masyhur di kalangan ahli tafsir:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Teori tentang Definisi</div>
+        <ol>
+          <li><strong>Teori Geografis (Tempat Turun):</strong> Yang dimaksud Makiyah adalah ayat yang turun di <em>Makkah</em> atau sekitarnya, baik sebelum maupun sesudah hijrah. Sedangkan Madaniyah adalah ayat yang turun di <em>Madinah</em> atau sekitarnya.</li>
+          <li><strong>Teori Historis (Waktu Turun):</strong> Yang menjadi patokan adalah <em>keadaan Nabi</em> saat wahyu turun. Jika Nabi masih di Makkah (sebelum hijrah), maka ayat itu Makiyah. Jika Nabi sudah di Madinah (setelah hijrah), maka ayat itu Madaniyah, meskipun turun saat safar.</li>
+          <li><strong> Teori Subjektif (Sasaran Pembicaraan):</strong> Makiyah adalah ayat yang berisi seruan kepada penduduk Makkah, ditandai dengan panggilan "Ya ayyuhan-nas" (Wahai manusia). Madaniyah adalah ayat yang ditujukan kepada penduduk Madinah, ditandai dengan panggilan "Ya ayyuhalladzina amanu" (Wahai orang-orang yang beriman).</li>
+          <li><strong> Teori Isi (Kandungan Ayat):</strong> Makiyah berfokus pada masalah akidah dan cerita masa lalu. Madaniyah berfokus pada masalah hukum dan syariat.</li>
+        </ol>
+      </div>
+      
+      <p>Pendapat yang paling kuat dan banyak diikuti mayoritas ulama adalah <strong>pendapat pertama </strong>, karena mencakup seluruh ayat al-Qur'an, lebih fleksibel secara geografis, relevan dengan perkembangan dakwah Nabi, dan aman dari pengecualian.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🏛️</span>Sejarah Pembagian Makiyah-Madaniyah</h3>
+      <p>Ilmu tentang Makiyah dan Madaniyah termasuk bagian dari <strong>Ulumul Qur'an</strong> yang tertua. Pembagian ini muncul seiring dengan kebutuhan para sahabat dan tabi'in untuk memahami konteks turunnya ayat-ayat Al-Qur'an.</p>
+      
+      <p>Beberapa tokoh penting dalam sejarah ilmu ini antara lain:</p>
+      <ul>
+        <li><strong>Abdullah bin Abbas r.a.</strong> — Beliau dikenal sebagai ulama pertama yang banyak meriwayatkan tentang Makiyah dan Madaniyah dari Rasulullah ﷺ.</li>
+        <li><strong>Imam Az-Zarkashi</strong> — Dalam kitabnya <em>Al-Burhan fi Ulumil Qur'an</em>, beliau menguraikan secara rinci tentang ilmu ini.</li>
+        <li><strong>Imam As-Suyuthi</strong> — Dalam kitab <em>Al-Itqan fi Ulumil Qur'an</em>, beliau menambahkan pembahasan tentang cara mengetahui Makiyah dan Madaniyah.</li>
+        <li><strong>Ibnul Jazari</strong> — Dalam <em>An-Nasyr fi al-Qira'at al-'Asyr</em>, beliau juga membahas pembagian ini.</li>
+      </ul>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🔍</span>Cara Mengetahui Makiyah dan Madaniyah</h3>
+      <p>Para ulama membagi cara mengetahui Makiyah dan Madaniyah menjadi dua metode utama:</p>
+      
+      <div class="highlight-box">
+        <div class="title">1. Metode Sam'i (Taufiqi)</div>
+        <p>Yaitu mengetahui melalui <strong>riwayat shahih</strong> dari Rasulullah ﷺ atau para sahabat. Metode ini adalah yang paling utama dan pasti. Contoh: hadits yang menyatakan bahwa Surat Al-Fatihah adalah Makiyah, atau Surat Al-Baqarah Madaniyah.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">2. Metode Qiyasi (Ijtihadi)</div>
+        <p>Yaitu mengetahui melalui <strong>indikator (qarinah)</strong> yang ada dalam ayat itu sendiri, seperti ciri-ciri khas ayat Makiyah atau Madaniyah yang akan dibahas pada pertemuan kedua. Metode ini digunakan ketika tidak ditemukan riwayat yang shahih.</p>
+      </div>
+    </div>
+    
+    <div class="arabic-quote">
+      <div class="arabic">كِتَابٌ أُنزِلَ إِلَيْكَ فَلَا يَكُن فِي صَدْرِكَ حَرَجٌ مِّنْهُ لِتُنذِرَ بِهِ وَذِكْرَىٰ لِلْمُؤْمِنِينَ</div>
+      <div class="translation">"(Ini adalah) Kitab yang diturunkan kepadamu, maka janganlah ada kesempitan di dalam dadamu karenanya, supaya kamu memberi peringatan dengan kitab itu (kepada orang kafir), dan menjadi peringatan bagi orang mukmin."</div>
+      <div class="source">QS. Al-A'raf [7]: 2</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 2 -->
+<section class="content-section" id="pertemuan2">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Kedua</div>
+      <h2>Ciri-ciri Ayat Makiyah & Madaniyah</h2>
+      <p class="section-desc">Mengenal tanda-tanda khas yang membedakan ayat Makiyah dan Madaniyah.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🕋</span>Ciri-ciri Ayat Makiyah</h3>
+      <p>Ayat-ayat yang turun di fase Makkah memiliki karakteristik khusus yang membedakannya dari ayat Madaniyah. Berikut adalah ciri-ciri utamanya:</p>
+      
+      <ol>
+        <li><strong>Mengandung kata "كَلَّا" (kalla)</strong> — Kata ini hanya terdapat dalam surat-surat Makiyah, dan berfungsi sebagai bantahan atau teguran. Tersebar dalam 15 surat, seperti QS. Al-'Alaq, Al-Qiyamah, Al-Muthaffifin, dan lainnya.</li>
+        <li><strong>Mengandung kata "يَا أَيُّهَا النَّاسُ" (Wahai manusia)</strong> — Seruan ini ditujukan kepada seluruh manusia, bukan khusus orang beriman. Pengecualian: QS. Al-Hajj yang Madaniyah namun mengandung seruan ini.</li>
+        <li><strong>Mengandung kisah-kisah para nabi terdahulu</strong> — Seperti kisah Nabi Nuh, Ibrahim, Musa, dan kaum-kaum mereka, sebagai penghibur bagi Nabi Muhammad ﷺ.</li>
+        <li><strong>Mengandung ayat sajdah</strong> — Semua ayat sajdah dalam Al-Qur'an terdapat dalam surat-surat Makiyah, kecuali QS. As-Sajdah dan Shaad.</li>
+        <li><strong>Mengandung sumpah (al-qasam)</strong> — Seperti "وَالضُّحَى", "وَالْعَصْرِ", "وَالْعَادِيَاتِ", dan lainnya.</li>
+        <li><strong>Mengandung huruf-huruf hijaiyah terputus (fawatihus suwar)</strong> — Seperti "الم", "طه", "يس", "ق", kecuali QS. Al-Baqarah, Ali 'Imran, dan Ar-Ra'd.</li>
+        <li><strong>Surat-surat yang mengandung sajdah tilawah</strong> — Seperti As-Sajdah, Shad, An-Najm, Al-'Alaq, Al-Insyiqaq.</li>
+        <li><strong>Membahas tentang tauhid, keimanan, dan hari akhir</strong> — Karena fokus utama dakwah di Makkah adalah aqidah.</li>
+      </ol>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🕌</span>Ciri-ciri Ayat Madaniyah</h3>
+      <p>Ayat-ayat yang turun setelah hijrah memiliki ciri khas yang berkaitan dengan pembentukan masyarakat Islam. Berikut adalah ciri-cirinya:</p>
+      
+      <ol>
+        <li><strong>Mengandung kata "يَا أَيُّهَا الَّذِينَ آمَنُوا" (Wahai orang-orang yang beriman)</strong> — Seruan ini khusus ditujukan kepada kaum muslimin, karena di Madinah sudah terbentuk komunitas beriman.</li>
+        <li><strong>Mengandung hukum-hukum syariat (tasyri')</strong> — Seperti hukum waris (faraidh), hudud, qishash, nikah, thalak, jual-beli, jihad, dan lainnya.</li>
+        <li><strong>Menyebutkan kaum munafiqin</strong> — Karena kaum munafiq baru muncul di Madinah. Contohnya dalam QS. Al-Munafiqun dan bagian dari QS. At-Taubah.</li>
+        <li><strong>Mengandung dialog dengan Ahli Kitab</strong> — Seperti Yahudi dan Nasrani, karena di Madinah terdapat komunitas mereka.</li>
+        <li><strong>Menjelaskan ibadah-ibadah praktis</strong> — Seperti puasa, zakat, haji, dan shalat berjamaah.</li>
+        <li><strong>Mengandung perintah amar ma'ruf nahi munkar</strong> — Sebagai pedoman masyarakat Islam yang telah terbentuk.</li>
+        <li><strong>Panjang ayat cenderung lebih panjang</strong> — Karena berisi rincian hukum dan penjelasan yang detail.</li>
+      </ol>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📊</span>Tabel Perbandingan</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Makiyah</th>
+            <th>Madaniyah</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Waktu Turun</strong></td>
+            <td>Sebelum hijrah</td>
+            <td>Setelah hijrah</td>
+          </tr>
+          <tr>
+            <td><strong>Tempat Turun</strong></td>
+            <td>Makkah & sekitarnya</td>
+            <td>Madinah & sekitarnya</td>
+          </tr>
+          <tr>
+            <td><strong>Fokus Materi</strong></td>
+            <td>Tauhid, aqidah, hari akhir</td>
+            <td>Hukum, ibadah, muamalah</td>
+          </tr>
+          <tr>
+            <td><strong>Seruan Khas</strong></td>
+            <td>يَا أَيُّهَا النَّاسُ</td>
+            <td>يَا أَيُّهَا الَّذِينَ آمَنُوا</td>
+          </tr>
+          <tr>
+            <td><strong>Panjang Ayat</strong></td>
+            <td>Pendek-pendek</td>
+            <td>Panjang-panjang</td>
+          </tr>
+          <tr>
+            <td><strong>Jumlah Surat</strong></td>
+            <td>86 surat</td>
+            <td>28 surat</td>
+          </tr>
+          <tr>
+            <td><strong>Kata Khas</strong></td>
+            <td>كَلَّا</td>
+            <td>لَيْسَ / رِبا</td>
+          </tr>
+          <tr>
+            <td><strong>Tujuan Utama</strong></td>
+            <td>Membentuk aqidah</td>
+            <td>Membentuk syariat</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📜</span>Contoh Ayat Makiyah dan Madaniyah</h3>
+      
+      <div class="highlight-box">
+        <div class="title">Contoh Ayat Makiyah</div>
+        <p><strong>QS. Al-Ikhlas [112]: 1-4</strong></p>
+        <p>Surat ini termasuk Makiyah, membahas tentang tauhid dan keesaan Allah SWT secara murni.</p>
+        <p><strong>QS. Al-'Alaq [96]: 1-5</strong></p>
+        <p>Surat pertama yang turun, termasuk Makiyah, berisi perintah membaca dan ilmu.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Contoh Ayat Madaniyah</div>
+        <p><strong>QS. Al-Baqarah [2]: 275</strong></p>
+        <p>"...padahal Allah telah menghalalkan jual beli dan mengharamkan riba..." — Ayat ini Madaniyah, berisi hukum muamalah.</p>
+        <p><strong>QS. An-Nisa' [4]: 11</strong></p>
+        <p>Berisi hukum waris (faraidh), termasuk ayat Madaniyah yang turun setelah hijrah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 3 -->
+<section class="content-section" id="pertemuan3">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Ketiga</div>
+      <h2>Faedah & Hikmah Mempelajari</h2>
+      <p class="section-desc">Mengapa ilmu Makiyah dan Madaniyah penting dalam studi tafsir Al-Qur'an?</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">💎</span>Faedah Mempelajari Makiyah-Madaniyah</h3>
+      <p>Imam Az-Zarkashi dan As-Suyuthi menyebutkan beberapa faedah penting dari ilmu ini:</p>
+      
+      <ol>
+        <li><strong>Mengetahui nasikh dan mansukh</strong> — Ayat Madaniyah umumnya menjadi nasikh (penghapus) bagi ayat Makiyah, karena ayat Madaniyah turun belakangan. Misalnya, hukum khamar yang awalnya dilarang bertahap (Makiyah), kemudian diharamkan total (Madaniyah).</li>
+        
+        <li><strong>Memahami asbabun nuzul</strong> — Dengan mengetahui waktu dan tempat turunnya ayat, kita dapat memahami konteks dan sebab turunnya dengan lebih baik.</li>
+        
+        <li><strong>Membantu dalam penafsiran</strong> — Seorang mufassir dapat memahami makna ayat secara lebih tepat ketika mengetahui latar belakang turunnya, apakah saat Nabi masih lemah di Makkah atau saat sudah berkuasa di Madinah.</li>
+        
+        <li><strong>Mengetahui metode dakwah Nabi</strong> — Kita dapat memahami tahapan dakwah Rasulullah ﷺ, dimulai dari tauhid, kemudian akhlak, baru kemudian hukum-hukum praktis.</li>
+        
+        <li><strong>Memahami hikmah tasyri'</strong> — Kita dapat memahami mengapa suatu hukum diturunkan pada waktu tertentu, dan bagaimana Allah SWT mendidik umat secara bertahap (at-tadarruj).</li>
+        
+        <li><strong>Meneladani gaya bahasa Al-Qur'an</strong> — Setiap fase memiliki gaya bahasa yang khas, sesuai dengan kondisi audiens dan tujuan dakwah.</li>
+      </ol>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🌟</span>Hikmah Pembagian Makiyah-Madaniyah</h3>
+      
+      <div class="highlight-box">
+        <div class="title">1. Hikmah at-Tadarruj (Bertahap)</div>
+        <p>Al-Qur'an tidak turun sekaligus, melainkan secara bertahap selama 23 tahun. Fase Makkah (13 tahun) fokus pada <strong>penanaman aqidah dan akhlak</strong>, sedangkan fase Madinah (10 tahun) fokus pada <strong>penegakan syariat dan pembentukan masyarakat</strong>. Ini menunjukkan kebijaksanaan Allah dalam mendidik manusia.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">2. Hikmah at-Tarbiyah (Pendidikan)</div>
+        <p>Metode dakwah Makkah yang penuh kesabaran menghadapi penolakan menjadi teladan bagi para dai. Sedangkan metode Madinah yang tegas dalam penegakan hukum menjadi pedoman dalam kepemimpinan.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">3. Hikmah at-Tanassub (Kesesuaian)</div>
+        <p>Setiap ayat turun sesuai dengan kebutuhan dan kondisi umat pada saat itu. Tidak ada ayat yang turun sia-sia, semuanya memiliki konteks dan tujuan yang jelas.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">4. Hikmah al-I'jaz (Mukjizat)</div>
+        <p>Al-Qur'an yang turun dalam dua fase berbeda tetap memiliki kesatuan tema dan tidak ada pertentangan. Ini merupakan salah satu bukti mukjizat Al-Qur'an bahwa ia benar-benar dari Allah SWT.</p>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🎯</span>Implementasi dalam Kehidupan</h3>
+      <p>Pemahaman tentang Makiyah dan Madaniyah tidak hanya bermanfaat secara akademis, tetapi juga memiliki implikasi praktis dalam kehidupan sehari-hari:</p>
+      
+      <ul>
+        <li><strong>Dalam berdakwah:</strong> Kita dapat meneladani metode dakwah Nabi yang bertahap, dimulai dari aqidah sebelum hukum.</li>
+        <li><strong>Dalam mendidik:</strong> Metode tadarruj dapat diterapkan dalam pendidikan anak dan masyarakat.</li>
+        <li><strong>Dalam beribadah:</strong> Memahami konteks ayat membantu kita beribadah dengan lebih khusyuk dan tepat.</li>
+        <li><strong>Dalam bermuamalah:</strong> Memahami hukum-hukum Madaniyah membantu kita bertransaksi sesuai syariat.</li>
+      </ul>
+    </div>
+    
+    <div class="arabic-quote">
+      <div class="arabic">وَقُرْآنًا فَرَقْنَاهُ لِتَقْرَأَهُ عَلَى النَّاسِ عَلَىٰ مُكْثٍ وَنَزَّلْنَاهُ تَنزِيلًا</div>
+      <div class="translation">"Dan Al-Qur'an (Kami turunkan) berangsur-angsur agar engkau (Muhammad) membacakannya kepada manusia perlahan-lahan dan Kami menurunkannya secara bertahap."</div>
+      <div class="source">QS. Al-Isra' [17]: 106</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 4 - PENILAIAN HARIAN -->
+<section class="content-section quiz-section" id="pertemuan4">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Keempat</div>
+      <h2>Penilaian Harian Bab 1</h2>
+      <p class="section-desc">Uji pemahaman Anda tentang materi Makiyah dan Madaniyah. Kerjakan dengan jujur dan teliti.</p>
+    </div>
+    
+    <div class="quiz-header">
+      <div class="quiz-icon">📝</div>
+      <div class="quiz-info">
+        <h3>Penilaian Harian Interaktif</h3>
+        <p>10 Soal Pilihan Ganda + 5 Soal Essay · Waktu: 60 Menit</p>
+      </div>
+      <div class="quiz-timer" id="quizTimer">
+        <span>⏱️</span>
+        <span id="timerDisplay">60:00</span>
+      </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="quiz-stats">
+      <div class="stat-card progress">
+        <div class="stat-label">Dijawab</div>
+        <div class="stat-value" id="answeredCount">0/15</div>
+      </div>
+      <div class="stat-card correct">
+        <div class="stat-label">Benar (PG)</div>
+        <div class="stat-value" id="correctCount">0</div>
+      </div>
+      <div class="stat-card wrong">
+        <div class="stat-label">Salah (PG)</div>
+        <div class="stat-value" id="wrongCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Skor PG</div>
+        <div class="stat-value" id="pgScore">0</div>
+      </div>
+    </div>
+    
+    <!-- SOAL PILIHAN GANDA -->
+    <div class="content-block">
+      <h3><span class="icon">✏️</span>Bagian A: Pilihan Ganda (10 Soal)</h3>
+      
+      <div class="question-card" data-q="1" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 01</span>
+        </div>
+        <p class="question">Ilmu yang mempelajari tentang ayat-ayat Makiyah dan Madaniyah termasuk bagian dari...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Ilmu Hadits</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Ulumul Qur'an</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Ilmu Fiqih</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Ilmu Tauhid</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="2" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 02</span>
+        </div>
+        <p class="question">Menurut pendapat yang paling kuat, ayat Makiyah adalah ayat yang turun...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Di Makkah saja, baik sebelum maupun sesudah hijrah</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Sebelum hijrah, baik di Makkah maupun di tempat lain</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Di Makkah dan tidak berkaitan dengan hijrah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Saat Nabi masih di Makkah, meskipun setelah hijrah</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="3" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 03</span>
+        </div>
+        <p class="question">Berikut yang BUKAN merupakan ciri ayat Makiyah adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Mengandung kata "كَلَّا"</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mengandung kisah para nabi terdahulu</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Mengandung hukum waris (faraidh)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Mengandung sumpah (al-qasam)</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="4" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 04</span>
+        </div>
+        <p class="question">Seruan "يَا أَيُّهَا الَّذِينَ آمَنُوا" merupakan ciri khas dari ayat...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Makiyah</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Madaniyah</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Makiyah dan Madaniyah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak ada dalam Al-Qur'an</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="5" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 05</span>
+        </div>
+        <p class="question">Cara mengetahui Makiyah dan Madaniyah yang paling utama adalah melalui...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Qiyas (analogi)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Ijtihad ulama</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Riwayat shahih (sam'i/taufiqi)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Analisis bahasa</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="6" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 06</span>
+        </div>
+        <p class="question">Berikut yang merupakan faedah mempelajari ilmu Makiyah-Madaniyah adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Mengetahui jumlah ayat Al-Qur'an</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mengetahui nasikh dan mansukh</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Mengetahui nama-nama surat</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Mengetahui urutan surat</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="7" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 07</span>
+        </div>
+        <p class="question">Fase Makkah dalam penurunan Al-Qur'an berlangsung selama...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>10 tahun</div>
+          <div class="option" data-value="B"><span class="letter">B</span>13 tahun</div>
+          <div class="option" data-value="C"><span class="letter">C</span>20 tahun</div>
+          <div class="option" data-value="D"><span class="letter">D</span>23 tahun</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="8" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 08</span>
+        </div>
+        <p class="question">Surat Al-Baqarah termasuk surat...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Makiyah</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Madaniyah</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Sebagian Makiyah, sebagian Madaniyah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak termasuk keduanya</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="9" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 09</span>
+        </div>
+        <p class="question">Hikmah penurunan Al-Qur'an secara bertahap (tadarruj) adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Agar mudah dihafal</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Untuk mendidik umat secara bertahap</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Karena Jibril sibuk</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Agar tidak membosankan</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="10" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 10</span>
+        </div>
+        <p class="question">Tokoh ulama yang dikenal banyak meriwayatkan tentang Makiyah dan Madaniyah dari Rasulullah ﷺ adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Abu Bakar ash-Shiddiq</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Umar bin Khattab</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Abdullah bin Abbas</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Ali bin Abi Thalib</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div>
+    
+    <!-- SOAL ESSAY -->
+    <div class="content-block">
+      <h3><span class="icon">📝</span>Bagian B: Essay (5 Soal)</h3>
+      
+      <div class="question-card essay-q" data-q="11">
+        <div class="q-header">
+          <span class="q-num">Soal 11</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan tiga pendapat ulama tentang definisi ayat Makiyah dan Madaniyah, serta sebutkan pendapat yang paling kuat!</p>
+        <textarea class="essay-input" data-essay="11" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-11">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="12">
+        <div class="q-header">
+          <span class="q-num">Soal 12</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Sebutkan minimal 5 ciri-ciri ayat Makiyah dan berikan contohnya!</p>
+        <textarea class="essay-input" data-essay="12" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-12">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="13">
+        <div class="q-header">
+          <span class="q-num">Soal 13</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan perbedaan antara metode sam'i dan qiyasi dalam mengetahui Makiyah dan Madaniyah!</p>
+        <textarea class="essay-input" data-essay="13" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-13">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="14">
+        <div class="q-header">
+          <span class="q-num">Soal 14</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Sebutkan dan jelaskan 4 faedah mempelajari ilmu Makiyah-Madaniyah menurut Imam Az-Zarkashi!</p>
+        <textarea class="essay-input" data-essay="14" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-14">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="15">
+        <div class="q-header">
+          <span class="q-num">Soal 15</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan hikmah at-tadarruj (bertahap) dalam penurunan Al-Qur'an dan kaitkannya dengan kondisi umat Islam saat ini!</p>
+        <textarea class="essay-input" data-essay="15" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-15">0</span> kata</div>
+      </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="quiz-actions">
+      <button class="btn-action btn-submit" id="submitQuiz">✓ Kumpulkan Jawaban</button>
+      <button class="btn-action btn-reset" id="resetQuiz">↻ Reset</button>
+      <button class="btn-action btn-toggle-answer" id="toggleAnswer">🔑 Tampilkan Kunci Jawaban</button>
+    </div>
+    
+    <!-- Result Panel -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-icon" id="resultIcon">🎯</div>
+      <h3 id="resultTitle">Hasil Penilaian</h3>
+      <div class="score-display" id="scoreDisplay">0</div>
+      <div class="score-detail" id="scoreDetail">
+        Benar: <span id="finalCorrect">0</span> · Salah: <span id="finalWrong">0</span> · Kosong: <span id="finalEmpty">0</span>
+      </div>
+      <div class="grade" id="gradeDisplay">—</div>
+    </div>
+    
+    <!-- Answer Key -->
+    <div class="answer-key" id="answerKey">
+      <h4>🔑 Kunci Jawaban Pilihan Ganda</h4>
+      <div class="answers">
+        <div class="answer-item"><div class="no">01</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">02</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">03</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">04</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">05</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">06</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">07</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">08</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">09</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">10</div><div class="val">C</div></div>
+      </div>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 15px;">
+        <strong style="color: #8fd19f;">Pedoman Penilaian:</strong> Pilihan Ganda (bobot 40%), Essay (bobot 60%). 
+        Total skor maksimal 100. Kriteria Ketuntasan Minimal (KKM): 75.
+      </p>
+    </div>
+    
+    <!-- Essay Rubric -->
+    <div class="essay-rubric" id="essayRubric">
+      <h4>📋 Rubrik Penilaian Essay</h4>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 11: Tiga Pendapat Ulama</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) al-Qaul al-Azhari: Makiyah turun di Makkah, Madaniyah di Madinah; (2) al-Qaul al-Asy'ari: Patokan keadaan Nabi (sebelum/sesudah hijrah); (3) al-Qaul al-Jam'i: Menggabungkan keduanya. <strong>Pendapat terkuat:</strong> pendapat ketiga (al-Qaul al-Jam'i) karena lebih komprehensif.
+          <div class="rubric-points">Poin kunci: 3 pendapat + penjelasan + pendapat terkuat. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 12: 5 Ciri Ayat Makiyah</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) Mengandung kata "كَلَّا"; (2) Mengandung "يَا أَيُّهَا النَّاسُ"; (3) Kisah para nabi terdahulu; (4) Mengandung ayat sajdah; (5) Mengandung sumpah (al-qasam); (6) Fawatihus suwar (الم, طه, dll); (7) Membahas tauhid & hari akhir. Minimal 5 ciri dengan contoh.
+          <div class="rubric-points">Poin kunci: Minimal 5 ciri + contoh. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 13: Metode Sam'i vs Qiyasi</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> <strong>Metode Sam'i (Taufiqi):</strong> melalui riwayat shahih dari Rasulullah ﷺ atau sahabat — paling utama dan pasti. <strong>Metode Qiyasi (Ijtihadi):</strong> melalui indikator (qarinah) dalam ayat seperti ciri-ciri khas — digunakan ketika tidak ada riwayat shahih. Perbedaan utama: sumber (riwayat vs indikator) dan tingkat kepastian.
+          <div class="rubric-points">Poin kunci: Definisi sam'i + definisi qiyasi + perbedaan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 14: 4 Faedah Mempelajari</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) Mengetahui nasikh dan mansukh; (2) Memahami asbabun nuzul; (3) Membantu penafsiran; (4) Mengetahui metode dakwah Nabi; (5) Memahami hikmah tasyri'; (6) Meneladani gaya bahasa Al-Qur'an. Minimal 4 faedah dengan penjelasan.
+          <div class="rubric-points">Poin kunci: Minimal 4 faedah + penjelasan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 15: Hikmah at-Tadarruj</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> Al-Qur'an turun bertahap selama 23 tahun. Fase Makkah (13 tahun) fokus aqidah & akhlak, fase Madinah (10 tahun) fokus syariat & masyarakat. <strong>Kaitan dengan kondisi saat ini:</strong> Metode tadarruj dapat diterapkan dalam pendidikan, dakwah, dan pembentukan karakter umat Islam modern yang butuh proses bertahap.
+          <div class="rubric-points">Poin kunci: Penjelasan tadarruj + kaitan dengan kondisi saat ini. Skor maksimal: 20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER NAVIGATION -->
+<div class="chapter-nav">
+  <div class="chapter-nav-inner">
+    <a href="#" class="nav-card disabled">
+      <div class="arrow">←</div>
+      <div>
+        <div class="nav-label">Bab Sebelumnya</div>
+        <div class="nav-title">—</div>
+      </div>
+    </a>
+    <a href="2.html" target="_blank" class="nav-card next">
+      <div class="arrow">→</div>
+      <div>
+        <div class="nav-label">Bab Selanjutnya</div>
+        <div class="nav-title">Bab 02 · Munasabah</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="quote">"Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya."</p>
+  <p>HR. Bukhari</p>
+  <p style="margin-top: 20px;">
+    <strong style="color: var(--gold);">Ilmu Tafsir MA Kelas XI</strong><br>
+    Bab 1 · Makiyah dan Madaniyah<br>
+    <span style="font-size: 0.8rem;">Oleh: Drs. Damsri, Dt. Maharajo NS · MAS TI Koto Tinggi, Pandai Sikek</span>
+  </p>
+  <p style="margin-top: 15px; font-size: 0.75rem;">© 2026 · All Rights Reserved</p>
+</footer>
+
+<script>
+  // ===== PROGRESS BAR =====
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+  
+  // ===== MEETINGS TAB ACTIVE =====
+  const meetingTabs = document.querySelectorAll('.meeting-tab');
+  const sections = document.querySelectorAll('.content-section');
+  
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 200;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    
+    meetingTabs.forEach(tab => {
+      tab.classList.remove('active');
+      if (tab.getAttribute('href') === '#' + current) {
+        tab.classList.add('active');
+      }
+    });
+  });
+  
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 140;
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+  
+  // ===== QUIZ LOGIC =====
+  let quizSubmitted = false;
+  let timeLeft = 60 * 60; // 60 minutes in seconds
+  let timerInterval;
+  
+  // Start timer
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timerDisplay').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      // Warning when < 5 minutes
+      if (timeLeft <= 300) {
+        document.getElementById('quizTimer').classList.add('warning');
+      }
+      
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitQuiz();
+      }
+    }, 1000);
+  }
+  
+  startTimer();
+  
+  // PG Question Selection
+  const pgQuestions = document.querySelectorAll('.question-card[data-answer]');
+  
+  pgQuestions.forEach(card => {
+    const options = card.querySelectorAll('.option');
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        if (quizSubmitted) return;
+        
+        // Deselect other options
+        options.forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        
+        updateStats();
+      });
+    });
+  });
+  
+  // Essay Word Count
+  const essayInputs = document.querySelectorAll('.essay-input');
+  essayInputs.forEach(input => {
+    input.addEventListener('input', () => {
+      const num = input.getAttribute('data-essay');
+      const words = input.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      document.querySelector(`.wc-${num}`).textContent = words;
+      updateStats();
+    });
+  });
+  
+  // Update Stats
+  function updateStats() {
+    const answeredPG = document.querySelectorAll('.question-card[data-answer] .option.selected').length;
+    const answeredEssay = Array.from(essayInputs).filter(i => i.value.trim().length > 0).length;
+    const totalAnswered = answeredPG + answeredEssay;
+    
+    document.getElementById('answeredCount').textContent = `${totalAnswered}/15`;
+  }
+  
+  // Submit Quiz
+  document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+  
+  function submitQuiz() {
+    if (quizSubmitted) return;
+    quizSubmitted = true;
+    clearInterval(timerInterval);
+    
+    let correct = 0;
+    let wrong = 0;
+    
+    // Check PG
+    pgQuestions.forEach(card => {
+      const correctAnswer = card.getAttribute('data-answer');
+      const selected = card.querySelector('.option.selected');
+      const feedback = card.querySelector('.feedback');
+      const options = card.querySelectorAll('.option');
+      
+      options.forEach(o => o.classList.add('disabled'));
+      
+      if (selected) {
+        const selectedValue = selected.getAttribute('data-value');
+        if (selectedValue === correctAnswer) {
+          correct++;
+          selected.classList.add('correct-answer');
+          card.classList.add('correct');
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = `<strong>✓ Benar!</strong> Jawaban Anda tepat.`;
+        } else {
+          wrong++;
+          selected.classList.add('wrong-answer');
+          card.classList.add('wrong');
+          // Show correct answer
+          options.forEach(o => {
+            if (o.getAttribute('data-value') === correctAnswer) {
+              o.classList.add('correct-answer');
+            }
+          });
+          feedback.className = 'feedback wrong';
+          feedback.innerHTML = `<strong>✗ Salah.</strong> Jawaban yang benar adalah <strong>${correctAnswer}</strong>.`;
+        }
+      } else {
+        // Not answered
+        options.forEach(o => {
+          if (o.getAttribute('data-value') === correctAnswer) {
+            o.classList.add('correct-answer');
+          }
+        });
+        feedback.className = 'feedback wrong';
+        feedback.innerHTML = `<strong>— Tidak dijawab.</strong> Jawaban yang benar adalah <strong>${correctAnswer}</strong>.`;
+      }
+    });
+    
+    // Calculate Score
+    const pgScore = Math.round((correct / 10) * 40); // PG bobot 40%
+    
+    // Update Stats
+    document.getElementById('correctCount').textContent = correct;
+    document.getElementById('wrongCount').textContent = wrong;
+    document.getElementById('pgScore').textContent = pgScore;
+    
+    // Show Result Panel
+    const resultPanel = document.getElementById('resultPanel');
+    resultPanel.classList.add('show');
+    
+    const totalPG = correct;
+    const totalWrong = wrong;
+    const totalEmpty = 10 - correct - wrong;
+    
+    document.getElementById('finalCorrect').textContent = totalPG;
+    document.getElementById('finalWrong').textContent = totalWrong;
+    document.getElementById('finalEmpty').textContent = totalEmpty;
+    document.getElementById('scoreDisplay').textContent = pgScore;
+    
+    // Grade
+    const gradeDisplay = document.getElementById('gradeDisplay');
+    const resultIcon = document.getElementById('resultIcon');
+    const resultTitle = document.getElementById('resultTitle');
+    
+    if (pgScore >= 36) { // 90% dari 40 = 36
+      gradeDisplay.className = 'grade excellent';
+      gradeDisplay.textContent = 'ISTIMEWA';
+      resultIcon.textContent = '🏆';
+      resultTitle.textContent = 'Luar Biasa!';
+    } else if (pgScore >= 30) { // 75% dari 40 = 30
+      gradeDisplay.className = 'grade good';
+      gradeDisplay.textContent = 'BAIK';
+      resultIcon.textContent = '🎯';
+      resultTitle.textContent = 'Hasil yang Baik';
+    } else if (pgScore >= 24) { // 60% dari 40 = 24
+      gradeDisplay.className = 'grade pass';
+      gradeDisplay.textContent = 'CUKUP';
+      resultIcon.textContent = '📚';
+      resultTitle.textContent = 'Terus Belajar';
+    } else {
+      gradeDisplay.className = 'grade fail';
+      gradeDisplay.textContent = 'PERLU BELAJAR LAGI';
+      resultIcon.textContent = '💪';
+      resultTitle.textContent = 'Jangan Menyerah';
+    }
+    
+    // Scroll to result
+    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  
+  // Reset Quiz
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    if (!confirm('Yakin ingin mereset jawaban? Semua jawaban akan dihapus.')) return;
+    location.reload();
+  });
+  
+  // Toggle Answer Key
+  document.getElementById('toggleAnswer').addEventListener('click', () => {
+    const answerKey = document.getElementById('answerKey');
+    const essayRubric = document.getElementById('essayRubric');
+    const btn = document.getElementById('toggleAnswer');
+    
+    answerKey.classList.toggle('show');
+    essayRubric.classList.toggle('show');
+    
+    if (answerKey.classList.contains('show')) {
+      btn.textContent = '🔑 Sembunyikan Kunci Jawaban';
+    } else {
+      btn.textContent = '🔑 Tampilkan Kunci Jawaban';
+    }
+  });
+</script>
+
+</body>
+</html>

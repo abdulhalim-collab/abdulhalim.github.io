@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 8 · Mutlaq dan Muqayyad | Ilmu Tafsir MA Kelas XI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f4d35e;
+    --gold-dark: #b8941f;
+    --navy: #0a1628;
+    --navy-light: #1a2942;
+    --cream: #f5e6c8;
+    --white: #fefefe;
+    --accent-red: #c94a4a;
+    --accent-green: #5a9d6f;
+    --accent-blue: #4a90c9;
+    --accent-purple: #8e5ea2;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Top Navigation */
+  .top-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 18px 50px;
+    background: rgba(10, 22, 40, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .nav-brand .divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(212, 175, 55, 0.4);
+  }
+  
+  .nav-brand .chapter-label {
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+  
+  .nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .nav-btn {
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+  }
+  
+  .nav-btn.outline {
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: transparent;
+  }
+  
+  .nav-btn.outline:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  /* Progress Bar */
+  .progress-bar {
+    position: fixed;
+    top: 70px;
+    left: 0; right: 0;
+    height: 3px;
+    background: rgba(212, 175, 55, 0.1);
+    z-index: 999;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  }
+  
+  /* Hero Section */
+  .chapter-hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 50px 80px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hero-content {
+    max-width: 1100px;
+    text-align: center;
+  }
+  
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 25px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  
+  .chapter-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  
+  .chapter-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .chapter-hero .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    color: var(--cream);
+    margin-bottom: 25px;
+    direction: rtl;
+    opacity: 0.9;
+  }
+  
+  .chapter-hero .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+  
+  .chapter-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-top: 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  .meta-item {
+    text-align: center;
+  }
+  
+  .meta-item .label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .meta-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Meetings Navigation */
+  .meetings-nav {
+    position: sticky;
+    top: 73px;
+    background: rgba(10, 22, 40, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    padding: 20px 50px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  
+  .meetings-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .meeting-tab {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px 20px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  
+  .meeting-tab:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  
+  .meeting-tab.active {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+  }
+  
+  .meeting-tab .tab-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  
+  .meeting-tab.exam .tab-num {
+    background: linear-gradient(135deg, #ff9999, var(--accent-red));
+  }
+  
+  .meeting-tab .tab-text {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+  
+  .meeting-tab .tab-text .small {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  
+  /* Content Sections */
+  .content-section {
+    padding: 90px 50px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .content-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .section-header {
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  
+  .section-number::before, .section-number::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  
+  .section-header .section-desc {
+    color: rgba(255, 255, 255, 0.65);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+  }
+  
+  /* Content Blocks */
+  .content-block {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.4), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .content-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .content-block h3 .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  
+  .content-block p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+  
+  .content-block ul, .content-block ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+  }
+  
+  .content-block li {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 10px;
+    padding-left: 5px;
+  }
+  
+  .content-block li::marker {
+    color: var(--gold);
+  }
+  
+  .content-block strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Arabic Quote */
+  .arabic-quote {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.03));
+    border-left: 3px solid var(--gold);
+    padding: 25px 30px;
+    margin: 25px 0;
+    border-radius: 0 12px 12px 0;
+    text-align: center;
+  }
+  
+  .arabic-quote .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    direction: rtl;
+    line-height: 2;
+    margin-bottom: 12px;
+  }
+  
+  .arabic-quote .translation {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.05rem;
+  }
+  
+  .arabic-quote .source {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+  
+  /* Comparison Table */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .comparison-table th {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+    color: var(--gold-light);
+    padding: 18px 20px;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  
+  .comparison-table td {
+    padding: 16px 20px;
+    color: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    vertical-align: top;
+  }
+  
+  .comparison-table tr:last-child td { border-bottom: none; }
+  
+  .comparison-table tr:hover {
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  /* Highlight Box */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin: 25px 0;
+    position: relative;
+  }
+  
+  .highlight-box::before {
+    content: '✦';
+    position: absolute;
+    top: -12px;
+    left: 25px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0 10px;
+    font-size: 1.2rem;
+  }
+  
+  .highlight-box .title {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  
+  .highlight-box p, .highlight-box li {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+  }
+  
+  /* Concept Card */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+  }
+  
+  .concept-card {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.5), rgba(10, 22, 40, 0.7));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    padding: 22px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .concept-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+  }
+  
+  .concept-card.mutlaq::before {
+    background: linear-gradient(180deg, #8fd19f, var(--accent-green));
+  }
+  
+  .concept-card.muqayyad::before {
+    background: linear-gradient(180deg, #a8c5ff, var(--accent-blue));
+  }
+  
+  .concept-card .concept-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 900;
+    opacity: 0.4;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+  }
+  
+  .concept-card .concept-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    direction: rtl;
+    margin-bottom: 10px;
+  }
+  
+  .concept-card .concept-meaning {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+  
+  .concept-card .concept-desc {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.75);
+    padding-top: 10px;
+    border-top: 1px dashed rgba(212, 175, 55, 0.2);
+  }
+  
+  .concept-card .concept-desc strong {
+    color: var(--gold);
+  }
+  
+  /* Quiz Section */
+  .quiz-section {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.05), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(201, 74, 74, 0.2);
+  }
+  
+  .quiz-header {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.15), rgba(201, 74, 74, 0.05));
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .quiz-header .quiz-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9999, var(--accent-red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  
+  .quiz-header .quiz-info {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .quiz-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #ff9999;
+    margin-bottom: 5px;
+  }
+  
+  .quiz-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+  
+  .quiz-timer {
+    padding: 12px 20px;
+    background: rgba(10, 22, 40, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    min-width: 140px;
+    justify-content: center;
+  }
+  
+  .quiz-timer.warning {
+    border-color: var(--accent-red);
+    color: #ff9999;
+    animation: pulse 1s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  
+  .quiz-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  
+  .stat-card {
+    padding: 18px 20px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-align: center;
+  }
+  
+  .stat-card .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .stat-card .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  
+  .stat-card.correct .stat-value { color: #8fd19f; }
+  .stat-card.wrong .stat-value { color: #ff9999; }
+  .stat-card.progress .stat-value { color: var(--accent-blue); }
+  
+  .question-card {
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  
+  .question-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .question-card.correct {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.1);
+  }
+  
+  .question-card.wrong {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.1);
+  }
+  
+  .question-card .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .question-card .q-num {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  
+  .question-card .q-type {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(90, 157, 111, 0.15);
+    color: #8fd19f;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+  
+  .question-card .q-type.essay {
+    background: rgba(100, 149, 237, 0.15);
+    color: #a8c5ff;
+  }
+  
+  .question-card .question {
+    color: var(--cream);
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .option {
+    padding: 14px 18px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  
+  .option:hover:not(.disabled) {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  .option.selected {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold-light);
+  }
+  
+  .option.correct-answer {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.15);
+    color: #8fd19f;
+  }
+  
+  .option.wrong-answer {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.15);
+    color: #ff9999;
+    text-decoration: line-through;
+  }
+  
+  .option.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  
+  .option .letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  
+  .option.correct-answer .letter {
+    background: var(--accent-green);
+    color: var(--white);
+  }
+  
+  .option.wrong-answer .letter {
+    background: var(--accent-red);
+    color: var(--white);
+  }
+  
+  .feedback {
+    margin-top: 15px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .feedback.correct {
+    background: rgba(90, 157, 111, 0.1);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    color: #8fd19f;
+    display: block;
+  }
+  
+  .feedback.wrong {
+    background: rgba(201, 74, 74, 0.1);
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    color: #ff9999;
+    display: block;
+  }
+  
+  .feedback strong {
+    color: inherit;
+  }
+  
+  /* Essay Input */
+  .essay-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px 18px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: all 0.3s;
+  }
+  
+  .essay-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(10, 22, 40, 0.7);
+  }
+  
+  .essay-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .word-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 5px;
+  }
+  
+  /* Action Buttons */
+  .quiz-actions {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  
+  .btn-action {
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  .btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5);
+  }
+  
+  .btn-reset {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  
+  .btn-reset:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .btn-toggle-answer {
+    background: rgba(100, 149, 237, 0.15);
+    color: #a8c5ff;
+    border: 1px solid rgba(100, 149, 237, 0.3);
+  }
+  
+  .btn-toggle-answer:hover {
+    background: rgba(100, 149, 237, 0.25);
+  }
+  
+  /* Result Panel */
+  .result-panel {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 35px;
+    margin: 30px 0;
+    text-align: center;
+    display: none;
+    animation: slideIn 0.5s ease;
+  }
+  
+  .result-panel.show {
+    display: block;
+  }
+  
+  .result-panel .result-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+  }
+  
+  .result-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  
+  .result-panel .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0;
+  }
+  
+  .result-panel .score-detail {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  
+  .result-panel .grade {
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    margin-top: 10px;
+  }
+  
+  .grade.excellent {
+    background: rgba(90, 157, 111, 0.2);
+    color: #8fd19f;
+    border: 1px solid var(--accent-green);
+  }
+  
+  .grade.good {
+    background: rgba(74, 144, 201, 0.2);
+    color: #a8c5ff;
+    border: 1px solid var(--accent-blue);
+  }
+  
+  .grade.pass {
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+  }
+  
+  .grade.fail {
+    background: rgba(201, 74, 74, 0.2);
+    color: #ff9999;
+    border: 1px solid var(--accent-red);
+  }
+  
+  /* Answer Key */
+  .answer-key {
+    margin-top: 40px;
+    padding: 25px 30px;
+    background: rgba(90, 157, 111, 0.08);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .answer-key.show {
+    display: block;
+  }
+  
+  .answer-key h4 {
+    color: #8fd19f;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .answer-key .answers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .answer-item {
+    padding: 10px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(90, 157, 111, 0.2);
+  }
+  
+  .answer-item .no {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 3px;
+  }
+  
+  .answer-item .val {
+    color: #8fd19f;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  
+  /* Essay Rubric */
+  .essay-rubric {
+    margin-top: 30px;
+    padding: 25px 30px;
+    background: rgba(100, 149, 237, 0.08);
+    border: 1px solid rgba(100, 149, 237, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .essay-rubric.show {
+    display: block;
+  }
+  
+  .essay-rubric h4 {
+    color: #a8c5ff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .rubric-item {
+    padding: 18px 20px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--accent-blue);
+  }
+  
+  .rubric-item .rubric-q {
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  
+  .rubric-item .rubric-a {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  
+  .rubric-item .rubric-a strong {
+    color: #a8c5ff;
+  }
+  
+  .rubric-item .rubric-points {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(100, 149, 237, 0.3);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  
+  /* Chapter Navigation */
+  .chapter-nav {
+    padding: 60px 50px;
+    background: rgba(5, 11, 20, 0.6);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .chapter-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  
+  .nav-card {
+    padding: 25px 30px;
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .nav-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .nav-card.next {
+    flex-direction: row-reverse;
+    text-align: right;
+    grid-column: 2;
+  }
+  
+  .nav-card .arrow {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  
+  .nav-card:hover .arrow {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-card .nav-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .nav-card .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Footer */
+  footer {
+    padding: 40px 50px;
+    text-align: center;
+    background: rgba(5, 11, 20, 0.8);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  footer p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+  }
+  
+  footer .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    margin: 15px 0;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .top-nav { padding: 15px 20px; }
+    .nav-brand .chapter-label { display: none; }
+    .nav-btn { padding: 8px 15px; font-size: 0.75rem; }
+    .chapter-hero { padding: 120px 20px 60px; }
+    .chapter-hero h1 { font-size: 2.8rem; }
+    .chapter-hero .arabic { font-size: 1.5rem; }
+    .chapter-meta { gap: 20px; }
+    .meetings-nav { padding: 15px 20px; top: 60px; }
+    .meeting-tab { min-width: 100%; }
+    .content-section { padding: 60px 20px; }
+    .section-header h2 { font-size: 2rem; }
+    .content-block { padding: 25px 20px; }
+    .comparison-table { font-size: 0.85rem; }
+    .comparison-table th, .comparison-table td { padding: 12px 10px; }
+    .chapter-nav { padding: 40px 20px; }
+    .chapter-nav-inner { grid-template-columns: 1fr; }
+    .nav-card.next { grid-column: 1; flex-direction: row; text-align: left; }
+    .arabic-quote .arabic { font-size: 1.4rem; }
+    .quiz-header { flex-direction: column; align-items: flex-start; }
+    .quiz-timer { width: 100%; }
+    .result-panel .score-display { font-size: 2.5rem; }
+    .concept-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    <span>ILMU TAFSIR</span>
+    <span class="divider"></span>
+    <span class="chapter-label">BAB 08 · MUTLAQ DAN MUQAYYAD</span>
+  </div>
+  <div class="nav-actions">
+    <a href="index.html" target="_blank" class="nav-btn outline">← Beranda</a>
+    <a href="9.html" target="_blank" class="nav-btn filled">Bab Berikutnya →</a>
+  </div>
+</nav>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="chapter-hero">
+  <div class="hero-content">
+    <div class="chapter-badge">
+      <span class="num">08</span>
+      <span>BAB KEDELAPAN</span>
+    </div>
+    <h1>Mutlaq &<br>Muqayyad</h1>
+    <p class="arabic">الْمُطْلَقُ وَالمُقَيَّدُ</p>
+    <p class="subtitle">Mengupas lafazh mutlak (tanpa batasan) dan muqayyad (terikat), serta kaidah pengamalannya dalam istinbath hukum dari Al-Qur'an.</p>
+    
+    <div class="chapter-meta">
+      <div class="meta-item">
+        <div class="label">Pertemuan</div>
+        <div class="value">4 Kali</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Kelas</div>
+        <div class="value">XI MA</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Semester</div>
+        <div class="value">Genap</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Penulis</div>
+        <div class="value">Drs. Damsri</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEETINGS NAVIGATION -->
+<div class="meetings-nav">
+  <div class="meetings-nav-inner">
+    <a href="#pertemuan1" class="meeting-tab" data-meeting="1">
+      <div class="tab-num">1</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Pertama</div>
+        <div>Pengertian Mutlaq & Muqayyad</div>
+      </div>
+    </a>
+    <a href="#pertemuan2" class="meeting-tab" data-meeting="2">
+      <div class="tab-num">2</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Kedua</div>
+        <div>Contoh dalam Al-Qur'an</div>
+      </div>
+    </a>
+    <a href="#pertemuan3" class="meeting-tab" data-meeting="3">
+      <div class="tab-num">3</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Ketiga</div>
+        <div>Kaidah Pengamalan & Faedah</div>
+      </div>
+    </a>
+    <a href="#pertemuan4" class="meeting-tab exam" data-meeting="4">
+      <div class="tab-num">4</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Keempat</div>
+        <div>Penilaian Harian</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- PERTEMUAN 1 -->
+<section class="content-section" id="pertemuan1">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Pertama</div>
+      <h2>Pengertian Mutlaq & Muqayyad</h2>
+      <p class="section-desc">Memahami konsep lafazh mutlak dan terikat dalam ushul fiqih dan tafsir Al-Qur'an.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📖</span>Definisi Mutlaq dan Muqayyad</h3>
+      <p>Dalam kajian <strong>Ushul Fiqih</strong> dan <strong>Tafsir</strong>, lafazh-lafazh Al-Qur'an dan Hadits dibagi menjadi dua kategori berdasarkan ada tidaknya batasan (qayd), yaitu <strong>Mutlaq</strong> (مُطْلَق) dan <strong>Muqayyad</strong> (مُقَيَّد).</p>
+      
+      <div class="highlight-box">
+        <div class="title">Definisi Mutlaq</div>
+        <p><strong>Mutlaq</strong> secara bahasa berarti <em>bebas, lepas, atau tanpa ikatan</em>. Dalam terminologi ushul fiqih:</p>
+        <ol>
+          <li><strong>Imam Al-Ghazali:</strong> "Lafazh mutlak adalah lafazh yang menunjukkan makna yang berlaku untuk semua satuan yang termasuk dalam cakupan lafazh, tanpa adanya batasan (qayd) tertentu."</li>
+          <li><strong>Imam Asy-Syathibi:</strong> "Lafazh mutlak adalah lafazh yang digunakan untuk menunjukkan hakikatnya tanpa ada batasan yang mengikatnya, baik dalam lafazh maupun dalam makna."</li>
+          <li><strong>Imam Al-Amidi:</strong> "Lafazh mutlak adalah lafazh yang menunjukkan makna yang mencakup semua satuan yang sesuai, tanpa pembatasan dari lafazh itu sendiri."</li>
+          <li><strong>Imam Ibnu Hajib:</strong> "Lafazh mutlak adalah lafazh yang menunjukkan hakikatnya secara mutlak, tanpa ada qayd yang membatasinya."</li>
+        </ol>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Definisi Muqayyad</div>
+        <p><strong>Muqayyad</strong> secara bahasa berarti <em>terikat, terbatas, atau dibatasi</em>. Dalam terminologi ushul fiqih:</p>
+        <ol>
+          <li><strong>Imam Al-Ghazali:</strong> "Lafazh muqayyad adalah lafazh yang menunjukkan makna yang terbatas pada satuan tertentu karena adanya batasan (qayd) yang mengikatnya."</li>
+          <li><strong>Imam Asy-Syathibi:</strong> "Lafazh muqayyad adalah lafazh yang digunakan untuk menunjukkan makna yang tidak berlaku mutlak, melainkan terbatas pada kondisi tertentu karena adanya qayd."</li>
+          <li><strong>Imam Al-Amidi:</strong> "Lafazh muqayyad adalah lafazh yang menunjukkan makna yang dibatasi oleh qayd, sehingga tidak mencakup semua satuan yang sesuai dengan hakikat lafazh."</li>
+          <li><strong>Imam Ibnu Hajib:</strong> "Lafazh muqayyad adalah lafazh yang menunjukkan hakikatnya dengan adanya qayd yang membatasinya."</li>
+        </ol>
+      </div>
+      
+      <p>Dari berbagai definisi di atas, dapat disimpulkan bahwa <strong>Mutlaq</strong> adalah lafazh yang maknanya berlaku umum tanpa batasan, sedangkan <strong>Muqayyad</strong> adalah lafazh yang maknanya terbatas karena adanya batasan (qayd) tertentu.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🔍</span>Perbedaan Mutlaq dengan 'Am, dan Muqayyad dengan Khas</h3>
+      <p>Seringkali terjadi kebingungan antara konsep Mutlaq-Muqayyad dengan 'Am-Khas. Berikut adalah perbedaannya:</p>
+      
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Mutlaq-Muqayyad</th>
+            <th>'Am-Khas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Objek Kajian</strong></td>
+            <td>Lafazh tunggal (mufrad)</td>
+            <td>Lafazh jamak atau yang mencakup banyak</td>
+          </tr>
+          <tr>
+            <td><strong>Fokus</strong></td>
+            <td>Ada tidaknya qayd (batasan) pada lafazh</td>
+            <td>Cakupan lafazh terhadap satuan-satuan</td>
+          </tr>
+          <tr>
+            <td><strong>Bentuk</strong></td>
+            <td>Lafazh tunggal yang mutlak atau terikat</td>
+            <td>Lafazh yang mencakup banyak individu</td>
+          </tr>
+          <tr>
+            <td><strong>Contoh</strong></td>
+            <td>"رقبة" (seorang budak) — mutlak</td>
+            <td>"المؤمنون" (orang-orang mukmin) — 'am</td>
+          </tr>
+          <tr>
+            <td><strong>Kaitan</strong></td>
+            <td>Hubungan antar lafazh dalam satu hukum</td>
+            <td>Hubungan cakupan lafazh dengan satuan</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📜</span>Dalil Konsep Mutlaq dan Muqayyad dalam Al-Qur'an</h3>
+      <p>Al-Qur'an banyak menggunakan lafazh mutlak dan muqayyad dalam ayat-ayatnya. Berikut adalah contoh dalilnya:</p>
+      
+      <div class="arabic-quote">
+        <div class="arabic">فَتَحْرِيرُ رَقَبَةٍ مُّؤْمِنَةٍ</div>
+        <div class="translation">"(hendaklah) memerdekakan budak yang mukmin."</div>
+        <div class="source">QS. An-Nisa' [4]: 92</div>
+      </div>
+      
+      <p>Ayat ini menggunakan lafazh <strong>"رَقَبَةٍ"</strong> (budak) yang bersifat <strong>mutlak</strong> (tanpa batasan), tetapi dibatasi oleh kata <strong>"مُّؤْمِنَةٍ"</strong> (yang mukmin) yang bersifat <strong>muqayyad</strong> (terikat). Jadi, yang wajib dimerdekakan adalah budak yang mukmin, bukan budak secara mutlak.</p>
+      
+      <div class="arabic-quote">
+        <div class="arabic">وَالَّذِينَ يُظَاهِرُونَ مِن نِّسَائِهِمْ ثُمَّ يَعُودُونَ لِمَا قَالُوا فَتَحْرِيرُ رَقَبَةٍ</div>
+        <div class="translation">"Dan orang-orang yang menzhihar istri-istri mereka, kemudian mereka hendak menarik kembali apa yang mereka ucapkan, maka (atasnya) memerdekakan seorang budak."</div>
+        <div class="source">QS. Al-Mujadilah [58]: 3</div>
+      </div>
+      
+      <p>Ayat ini menggunakan lafazh <strong>"رَقَبَةٍ"</strong> (budak) yang bersifat <strong>mutlak</strong>, tidak dibatasi oleh sifat apapun. Namun, ketika digabungkan dengan QS. An-Nisa': 92 yang membatasi dengan "مُّؤْمِنَةٍ", maka lafazh mutlak di sini dibawa kepada lafazh muqayyad tersebut.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">💎</span>Kaedah Dasar Mutlaq dan Muqayyad</h3>
+      <p>Para ulama ushul fiqih menetapkan beberapa kaidah dasar dalam memahami lafazh mutlak dan muqayyad:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Kaidah 1: Al-Ashlu fil Mutlaqi Hamluhu 'ala Itlaqihi</div>
+        <p>"Hukum asal lafazh mutlak adalah dibawa pada kemutlakannya." Artinya, selama tidak ada dalil yang membatasi, lafazh mutlak tetap berlaku mutlak sesuai dengan hakikatnya.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Kaidah 2: Al-Mutlaqu yuhmalu 'alal Muqayyad idza ittahadal Hukum</div>
+        <p>"Lafazh mutlak dibawa kepada lafazh muqayyad apabila hukumnya sama." Artinya, jika ada dua lafazh yang membahas hukum yang sama, salah satunya mutlak dan yang lainnya muqayyad, maka lafazh mutlak harus dibawa kepada batasan yang ada pada lafazh muqayyad.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Kaidah 3: Al-Qaydu Yakhushshu al-Manzûr fîhi</div>
+        <p>"Qayd (batasan) itu mengkhususkan sesuatu yang dibatasi." Artinya, qayd berfungsi membatasi cakupan lafazh, sehingga tidak berlaku mutlak.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Kaidah 4: Idza Ittahadal Hukum wa Ikhtalafal Lafzhu, yuhmalu al-Mutlaqu 'alal Muqayyad</div>
+        <p>"Apabila hukumnya sama tetapi lafazhnya berbeda, maka lafazh mutlak dibawa kepada lafazh muqayyad." Ini adalah kaidah yang menjadi dasar pengamalan dalam fiqih.</p>
+      </div>
+    </div>
+    
+    <div class="arabic-quote">
+      <div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا ضَرَبْتُمْ فِي سَبِيلِ اللَّهِ فَتَبَيَّنُوا وَلَا تَقُولُوا لِمَنْ أَلْقَىٰ إِلَيْكُمُ السَّلَامَ لَسْتَ مُؤْمِنًا</div>
+      <div class="translation">"Wahai orang-orang yang beriman, apabila kamu pergi (berperang) di jalan Allah, maka telitilah dan janganlah kamu mengatakan kepada orang yang mengucapkan 'salam' kepadamu, 'Kamu bukan orang mukmin'."</div>
+      <div class="source">QS. An-Nisa' [4]: 94</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 2 -->
+<section class="content-section" id="pertemuan2">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Kedua</div>
+      <h2>Contoh dalam Al-Qur'an</h2>
+      <p class="section-desc">Mempelajari contoh-contoh lafazh mutlak dan muqayyad dalam ayat-ayat Al-Qur'an.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📚</span>Contoh Lafazh Mutlak dalam Al-Qur'an</h3>
+      <p>Berikut adalah beberapa contoh lafazh mutlak dalam Al-Qur'an:</p>
+      
+      <div class="concept-grid">
+        <div class="concept-card mutlaq">
+          <div class="concept-num">01</div>
+          <div class="concept-arabic">رَقَبَةٌ</div>
+          <div class="concept-meaning">Raqabah (Budak)</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Mujadilah: 3</strong> — Lafazh "رَقَبَةٍ" (budak) disebutkan tanpa batasan apapun. Secara mutlak, ini mencakup semua budak, baik mukmin maupun kafir.
+          </div>
+        </div>
+        
+        <div class="concept-card mutlaq">
+          <div class="concept-num">02</div>
+          <div class="concept-arabic">يَمِينٌ</div>
+          <div class="concept-meaning">Yamin (Sumpah)</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Ma'idah: 89</strong> — Lafazh "يَمِين" (sumpah) disebutkan tanpa batasan. Secara mutlak, mencakup semua jenis sumpah.
+          </div>
+        </div>
+        
+        <div class="concept-card mutlaq">
+          <div class="concept-num">03</div>
+          <div class="concept-arabic">صِيَامٌ</div>
+          <div class="concept-meaning">Shiyam (Puasa)</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Baqarah: 196</strong> — Lafazh "صِيَامُ ثَلَاثَةِ أَيَّامٍ" (puasa tiga hari) disebutkan tanpa batasan jenis puasa.
+          </div>
+        </div>
+        
+        <div class="concept-card mutlaq">
+          <div class="concept-num">04</div>
+          <div class="concept-arabic">غَسْلٌ</div>
+          <div class="concept-meaning">Ghasl (Mandi)</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Ma'idah: 6</strong> — Lafazh "فَاغْسِلُوا" (maka basuhlah) dalam konteks wudhu disebutkan tanpa batasan jumlah basuhan.
+          </div>
+        </div>
+        
+        <div class="concept-card mutlaq">
+          <div class="concept-num">05</div>
+          <div class="concept-arabic">سَرِقَةٌ</div>
+          <div class="concept-meaning">Sariqah (Pencurian)</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Ma'idah: 38</strong> — Lafazh "السَّارِقُ" (pencuri) disebutkan tanpa batasan jumlah atau jenis barang yang dicuri.
+          </div>
+        </div>
+        
+        <div class="concept-card mutlaq">
+          <div class="concept-num">06</div>
+          <div class="concept-arabic">جُرْحٌ</div>
+          <div class="concept-meaning">Jarh (Luka)</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Baqarah: 178</strong> — Lafazh "جُرُوحًا" (luka-luka) dalam konteks qishash disebutkan tanpa batasan jenis luka.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🎯</span>Contoh Lafazh Muqayyad dalam Al-Qur'an</h3>
+      <p>Berikut adalah beberapa contoh lafazh muqayyad dalam Al-Qur'an:</p>
+      
+      <div class="concept-grid">
+        <div class="concept-card muqayyad">
+          <div class="concept-num">01</div>
+          <div class="concept-arabic">رَقَبَةٍ مُّؤْمِنَةٍ</div>
+          <div class="concept-concept-meaning">Raqabah Mu'minah (Budak Mukmin)</div>
+          <div class="concept-desc">
+            <strong>QS. An-Nisa': 92</strong> — Lafazh "رَقَبَةٍ" (budak) dibatasi oleh "مُّؤْمِنَةٍ" (yang mukmin). Jadi, hanya budak mukmin yang wajib dimerdekakan.
+          </div>
+        </div>
+        
+        <div class="concept-card muqayyad">
+          <div class="concept-num">02</div>
+          <div class="concept-arabic">ثَلَاثَةِ أَيَّامَاتٍ تَابِعَاتٍ</div>
+          <div class="concept-meaning">Tiga Hari Berturut-turut</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Baqarah: 196</strong> — Puasa tiga hari dalam haji dibatasi oleh "تَابِعَاتٍ" (berturut-turut). Jadi, harus dilakukan secara berurutan.
+          </div>
+        </div>
+        
+        <div class="concept-card muqayyad">
+          <div class="concept-num">03</div>
+          <div class="concept-arabic">يَدَيْهِ إِلَى الْمَرَافِقِ</div>
+          <div class="concept-meaning">Kedua Tangan sampai Siku</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Ma'idah: 6</strong> — Basuhan dalam wudhu dibatasi oleh "إِلَى الْمَرَافِقِ" (sampai siku). Ini menjadi batasan dalam wudhu.
+          </div>
+        </div>
+        
+        <div class="concept-card muqayyad">
+          <div class="concept-num">04</div>
+          <div class="concept-arabic">نِصْفٌ</div>
+          <div class="concept-meaning">Nishf (Setengah)</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Baqarah: 237</strong> — Mahar yang diberikan setengah dibatasi oleh "نِصْفُ مَا فَرَضْتُمْ" (setengah dari yang kamu tetapkan).
+          </div>
+        </div>
+        
+        <div class="concept-card muqayyad">
+          <div class="concept-num">05</div>
+          <div class="concept-arabic">ثَمَانِيَةَ أَيَّامٍ</div>
+          <div class="concept-meaning">Delapan Hari</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Fajr: 24</strong> — Waktu tertentu dibatasi oleh "أَيَّامًا مَّعْلُومَاتٍ" (hari-hari yang diketahui), yaitu 8 hari Dzulhijjah.
+          </div>
+        </div>
+        
+        <div class="concept-card muqayyad">
+          <div class="concept-num">06</div>
+          <div class="concept-arabic">مِّثْلُ مَا يُنْفِقُ</div>
+          <div class="concept-meaning">Seperti yang Dinfakkan</div>
+          <div class="concept-desc">
+            <strong>QS. Al-Baqarah: 196</strong> — Fidyah dalam haji dibatasi oleh "مِّثْلُ الَّذِي قَتَلَ مِنَ النَّعَمِ" (seperti hewan yang dibunuh).
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🔗</span>Contoh Pengamalan: Mutlaq dibawa ke Muqayyad</h3>
+      <p>Berikut adalah contoh konkret bagaimana lafazh mutlak dibawa kepada lafazh muqayyad ketika keduanya membahas hukum yang sama:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Contoh 1: Kaffarah Sumpah dan Zhihar</div>
+        <p><strong>QS. Al-Ma'idah: 89</strong> (Kaffarah Sumpah): <em>"فَكَفَّارَتُهُ إِطْعَامُ عَشَرَةِ مَسَاكِينَ"</em> — Memberi makan 10 orang miskin, <strong>atau</strong> "تَحْرِيرُ رَقَبَةٍ" (memerdekakan budak — <em>mutlak</em>).</p>
+        <p><strong>QS. Al-Mujadilah: 3</strong> (Kaffarah Zhihar): <em>"فَتَحْرِيرُ رَقَبَةٍ"</em> — Memerdekakan budak (<em>mutlak</em>).</p>
+        <p><strong>QS. An-Nisa': 92</strong> (Kaffarah Pembunuhan): <em>"فَتَحْرِيرُ رَقَبَةٍ مُّؤْمِنَةٍ"</em> — Memerdekakan budak mukmin (<em>muqayyad</em>).</p>
+        <p><strong>Pengamalan:</strong> Karena hukumnya sama (kaffarah), maka lafazh mutlak "رَقَبَةٍ" dalam Al-Ma'idah: 89 dan Al-Mujadilah: 3 dibawa kepada lafazh muqayyad "رَقَبَةٍ مُّؤْمِنَةٍ" dalam An-Nisa': 92. Jadi, budak yang dimerdekakan harus mukmin.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Contoh 2: Basuhan dalam Wudhu</div>
+        <p><strong>QS. Al-Ma'idah: 6</strong>: <em>"فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ"</em> — Basuhlah wajah dan tangan sampai siku.</p>
+        <p>Lafazh "وُجُوهَكُمْ" (wajah-wajahmu) bersifat <strong>mutlak</strong>, tidak dibatasi. Namun, lafazh "أَيْدِيَكُمْ إِلَى الْمَرَافِقِ" (tangan sampai siku) bersifat <strong>muqayyad</strong>.</p>
+        <p><strong>Pengamalan:</strong> Para ulama berbeda pendapat apakah "إِلَى الْمَرَافِقِ" juga berlaku untuk wajah. Mayoritas ulama (Jumhur) berpendapat bahwa basuhan wajah juga harus sampai batas yang wajar, berdasarkan qiyas dengan basuhan tangan.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Contoh 3: Hukuman Pencurian</div>
+        <p><strong>QS. Al-Ma'idah: 38</strong>: <em>"وَالسَّارِقُ وَالسَّارِقَةُ فَاقْطَعُوا أَيْدِيَهُمَا"</em> — Pencuri laki-laki dan perempuan, potonglah tangan keduanya.</p>
+        <p>Lafazh "السَّارِقُ" (pencuri) bersifat <strong>mutlak</strong>, mencakup semua pencuri. Namun, hadits Nabi ﷺ membatasi dengan <em>"لا قَطْعَ إِلَّا فِي رُبْعِ دِينَارٍ"</em> (tidak ada potong tangan kecuali dalam seperempat dinar).</p>
+        <p><strong>Pengamalan:</strong> Lafazh mutlak dalam Al-Qur'an ditakhsis oleh hadits yang bersifat muqayyad, sehingga potong tangan hanya berlaku untuk pencurian yang mencapai nishab tertentu.</p>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📊</span>Tabel Perbedaan Mutlaq dan Muqayyad</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Mutlaq</th>
+            <th>Muqayyad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Definisi</strong></td>
+            <td>Lafazh tanpa batasan (qayd)</td>
+            <td>Lafazh dengan batasan (qayd)</td>
+          </tr>
+          <tr>
+            <td><strong>Cakupan</strong></td>
+            <td>Mencakup semua satuan sesuai hakikat</td>
+            <td>Terbatas pada satuan yang sesuai dengan qayd</td>
+          </tr>
+          <tr>
+            <td><strong>Bentuk</strong></td>
+            <td>Lafazh tunggal tanpa sifat tambahan</td>
+            <td>Lafazh tunggal dengan sifat atau batasan</td>
+          </tr>
+          <tr>
+            <td><strong>Contoh</strong></td>
+            <td>"رَقَبَةٌ" (budak)</td>
+            <td>"رَقَبَةٌ مُّؤْمِنَةٌ" (budak mukmin)</td>
+          </tr>
+          <tr>
+            <td><strong>Pengamalan</strong></td>
+            <td>Diamalkan sesuai kemutlakannya</td>
+            <td>Diamalkan sesuai batasan qayd</td>
+          </tr>
+          <tr>
+            <td><strong>Hubungan</strong></td>
+            <td>Dapat dibawa ke muqayyad jika hukum sama</td>
+            <td>Menjadi batasan bagi mutlak</td>
+          </tr>
+          <tr>
+            <td><strong>Kaidah</strong></td>
+            <td>Al-Ashlu fil mutlaqi hamluhu 'ala itlaqihi</td>
+            <td>Al-Qaydu yakhushshu al-manzûr fîhi</td>
+          </tr>
+          <tr>
+            <td><strong>Tujuan</strong></td>
+            <td>Memberikan hukum umum</td>
+            <td>Memberikan hukum khusus</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">💡</span>Macam-macam Qayd (Batasan)</h3>
+      <p>Qayd (batasan) yang membuat lafazh menjadi muqayyad dapat berupa berbagai hal:</p>
+      
+      <ol>
+        <li><strong>Qayd Sifat:</strong> Batasan berupa sifat, seperti "رَقَبَةٌ مُّؤْمِنَةٌ" (budak mukmin).</li>
+        <li><strong>Qayd Waktu:</strong> Batasan berupa waktu, seperti "ثَلَاثَةَ أَيَّامٍ" (tiga hari).</li>
+        <li><strong>Qayd Tempat:</strong> Batasan berupa tempat, seperti "فِي الْحَرَمِ" (di tanah haram).</li>
+        <li><strong>Qayd Jumlah:</strong> Batasan berupa jumlah, seperti "عَشَرَةِ مَسَاكِينَ" (10 orang miskin).</li>
+        <li><strong>Qayd Kondisi:</strong> Batasan berupa kondisi, seperti "إِذَا قُمْتُمْ إِلَى الصَّلَاةِ" (apabila kamu berdiri untuk shalat).</li>
+        <li><strong>Qayd Jenis:</strong> Batasan berupa jenis, seperti "مِنَ النَّعَمِ" (dari hewan ternak).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 3 -->
+<section class="content-section" id="pertemuan3">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Ketiga</div>
+      <h2>Kaidah Pengamalan & Faedah</h2>
+      <p class="section-desc">Memahami kaidah pengamalan lafazh mutlak dan muqayyad dalam istinbath hukum.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">⚖️</span>Kaidah Pengamalan Mutlaq dan Muqayyad</h3>
+      <p>Para ulama ushul fiqih menetapkan beberapa kaidah penting dalam pengamalan lafazh mutlak dan muqayyad:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Kaidah 1: Mutlaq tetap pada Kemutlakannya</div>
+        <p>Jika tidak ada lafazh muqayyad yang membahas hukum yang sama, maka lafazh mutlak tetap diamalkan sesuai dengan kemutlakannya. Contoh: Lafazh "رَقَبَةٌ" (budak) dalam kaffarah sumpah (QS. Al-Ma'idah: 89) tetap mutlak jika tidak ada lafazh muqayyad yang membahas hukum yang sama.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Kaidah 2: Mutlaq dibawa ke Muqayyad jika Hukumnya Sama</div>
+        <p>Jika ada lafazh mutlak dan muqayyad yang membahas hukum yang sama, maka lafazh mutlak harus dibawa kepada batasan yang ada pada lafazh muqayyad. Contoh: Lafazh "رَقَبَةٌ" dalam kaffarah zhihar (QS. Al-Mujadilah: 3) dibawa kepada "رَقَبَةٌ مُّؤْمِنَةٌ" dalam kaffarah pembunuhan (QS. An-Nisa': 92), karena hukumnya sama (kaffarah).</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Kaidah 3: Mutlaq tidak dibawa ke Muqayyad jika Hukumnya Berbeda</div>
+        <p>Jika hukum yang dibahas berbeda, maka lafazh mutlak tidak perlu dibawa kepada lafazh muqayyad. Contoh: Lafazh "رَقَبَةٌ" dalam kaffarah sumpah tidak harus dibawa kepada "رَقَبَةٌ مُّؤْمِنَةٌ" dalam kaffarah pembunuhan jika ulama berpendapat hukumnya berbeda.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Kaidah 4: Qayd yang disebutkan dalam lafazh menjadi batasan</div>
+        <p>Jika ada qayd yang disebutkan dalam lafazh, maka lafazh tersebut menjadi muqayyad dan harus diamalkan sesuai batasan qayd tersebut. Contoh: "وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ" — basuhan tangan dibatasi sampai siku.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Kaidah 5: Perbedaan ulama dalam pengamalan</div>
+        <p>Para ulama berbeda pendapat dalam beberapa kasus: <strong>Jumhur ulama (Syafi'i, Maliki, Hanbali)</strong> berpendapat bahwa mutlak harus dibawa ke muqayyad jika hukumnya sama. <strong>Imam Abu Hanifah</strong> berpendapat bahwa mutlak tetap pada kemutlakannya selama tidak ada dalil yang mentakhsisnya.</p>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📚</span>Aplikasi dalam Fiqih</h3>
+      <p>Konsep mutlak dan muqayyad memiliki aplikasi yang luas dalam fiqih Islam:</p>
+      
+      <ol>
+        <li><strong>Fiqih Thaharah (Bersuci):</strong> Basuhan dalam wudhu memiliki batasan (muqayyad) seperti sampai siku, sampai kaki, dll. Sedangkan usapan (mash) pada kepala bersifat mutlak tanpa batasan jumlah.</li>
+        
+        <li><strong>Fiqih Jinayah (Pidana):</strong> Hukuman potong tangan bagi pencuri bersifat mutlak dalam Al-Qur'an, tetapi dibatasi oleh hadits tentang nishab (batas minimal pencurian).</li>
+        
+        <li><strong>Fiqih Kaffarah:</strong> Kaffarah sumpah, zhihar, dan pembunuhan memiliki lafazh mutlak yang dibawa kepada lafazh muqayyad dalam hal budak yang harus dimerdekakan.</li>
+        
+        <li><strong>Fiqih Haji:</strong> Puasa tiga hari dalam haji dibatasi oleh "berturut-turut" (muqayyad), sedangkan fidyah bersifat mutlak yang kemudian dibatasi oleh jenis tertentu.</li>
+        
+        <li><strong>Fiqih Munakahat:</strong> Mahar bersifat mutlak, tetapi dalam beberapa kasus dibatasi oleh jumlah tertentu atau jenis tertentu berdasarkan kesepakatan.</li>
+        
+        <li><strong>Fiqih Waris:</strong> Bagian warisan bersifat muqayyad dengan angka-angka tertentu (1/2, 1/4, 1/8, dll) yang disebutkan dalam Al-Qur'an.</li>
+      </ol>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">💎</span>Faedah Mempelajari Mutlaq dan Muqayyad</h3>
+      <p>Mempelajari konsep mutlak dan muqayyad memiliki banyak faedah yang penting:</p>
+      
+      <ol>
+        <li><strong>Memahami hukum syara' secara tepat:</strong> Dengan mengetahui lafazh mutlak dan muqayyad, kita dapat memahami hukum syara' secara lebih akurat dan tidak keliru.</li>
+        
+        <li><strong>Menghindari kesalahan dalam istinbath:</strong> Memahami perbedaan mutlak dan muqayyad mencegah kita dari kesalahan dalam menetapkan hukum dari ayat yang bersifat mutlak.</li>
+        
+        <li><strong>Memperdalam pemahaman tafsir:</strong> Konsep mutlak dan muqayyad membantu dalam menafsirkan ayat-ayat Al-Qur'an dengan lebih tepat.</li>
+        
+        <li><strong>Menguatkan hujjah dalam fiqih:</strong> Pemahaman tentang mutlak dan muqayyad menjadi dasar yang kuat dalam istinbath hukum fiqih.</li>
+        
+        <li><strong>Memahami perbedaan ulama:</strong> Banyak perbedaan ulama dalam fiqih disebabkan oleh perbedaan dalam memahami lafazh mutlak dan muqayyad.</li>
+        
+        <li><strong>Menghindari kesalahpahaman:</strong> Banyak kesalahpahaman dalam memahami ayat terjadi karena tidak memahami konsep mutlak dan muqayyad.</li>
+        
+        <li><strong>Melestarikan warisan ulama:</strong> Ilmu mutlak dan muqayyad adalah warisan para ulama ushul fiqih yang harus dijaga dan diteruskan.</li>
+      </ol>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🎯</span>Implementasi dalam Kehidupan</h3>
+      <p>Pemahaman tentang mutlak dan muqayyad memiliki implikasi praktis dalam kehidupan sehari-hari:</p>
+      
+      <ul>
+        <li><strong>Dalam beribadah:</strong> Kita dapat memahami batasan-batasan dalam ibadah dengan lebih tepat, seperti batasan basuhan dalam wudhu, batasan puasa, dll.</li>
+        <li><strong>Dalam bermuamalah:</strong> Kita dapat memahami batasan-batasan dalam transaksi, seperti batasan riba, batasan jual beli, dll.</li>
+        <li><strong>Dalam berdakwah:</strong> Kita dapat menyampaikan hukum syara' dengan lebih tepat, tidak menyamaratakan yang khusus atau mengkhususkan yang umum.</li>
+        <li><strong>Dalam pendidikan:</strong> Mengajarkan fiqih dengan pendekatan mutlak-muqayyad membuat pemahaman lebih sistematis dan akurat.</li>
+        <li><strong>Dalam penelitian:</strong> Konsep ini menjadi alat analisis yang penting dalam kajian hukum Islam kontemporer.</li>
+      </ul>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🌟</span>Keutamaan Mempelajari Mutlaq-Muqayyad</h3>
+      <p>Mempelajari konsep mutlak dan muqayyad memiliki banyak keutamaan:</p>
+      
+      <ol>
+        <li><strong>Termasuk ilmu yang mulia:</strong> Karena berkaitan dengan pemahaman nash-nash syara' yang merupakan sumber hukum Islam.</li>
+        <li><strong>Menjaga dari kesalahan fatwa:</strong> Banyak kesalahan fatwa terjadi karena tidak memahami perbedaan mutlak dan muqayyad.</li>
+        <li><strong>Meningkatkan kualitas ijtihad:</strong> Seorang mujtahid yang memahami konsep ini akan menghasilkan ijtihad yang lebih berkualitas.</li>
+        <li><strong>Meneladani para ulama:</strong> Mengikuti jejak para ulama ushul fiqih dalam memahami nash-nash syara'.</li>
+        <li><strong>Memperkuat hujjah:</strong> Dalam diskusi dan debat, pemahaman ini menjadi hujjah yang kuat dalam membela kebenaran.</li>
+      </ol>
+    </div>
+    
+    <div class="arabic-quote">
+      <div class="arabic">وَأَقِمِ الصَّلَاةَ طَرَفَيِ النَّهَارِ وَزُلَفًا مِّنَ اللَّيْلِ ۚ إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ</div>
+      <div class="translation">"Dan dirikanlah shalat itu pada kedua tepi siang dan pada bagian-bagian malam. Sesungguhnya perbuatan-perbuatan baik itu menghapuskan perbuatan-perbuatan buruk."</div>
+      <div class="source">QS. Hud [11]: 114</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 4 - PENILAIAN HARIAN -->
+<section class="content-section quiz-section" id="pertemuan4">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Keempat</div>
+      <h2>Penilaian Harian Bab 8</h2>
+      <p class="section-desc">Uji pemahaman Anda tentang materi Mutlaq dan Muqayyad. Kerjakan dengan jujur dan teliti.</p>
+    </div>
+    
+    <div class="quiz-header">
+      <div class="quiz-icon">📝</div>
+      <div class="quiz-info">
+        <h3>Penilaian Harian Interaktif</h3>
+        <p>10 Soal Pilihan Ganda + 5 Soal Essay · Waktu: 60 Menit</p>
+      </div>
+      <div class="quiz-timer" id="quizTimer">
+        <span>⏱️</span>
+        <span id="timerDisplay">60:00</span>
+      </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="quiz-stats">
+      <div class="stat-card progress">
+        <div class="stat-label">Dijawab</div>
+        <div class="stat-value" id="answeredCount">0/15</div>
+      </div>
+      <div class="stat-card correct">
+        <div class="stat-label">Benar (PG)</div>
+        <div class="stat-value" id="correctCount">0</div>
+      </div>
+      <div class="stat-card wrong">
+        <div class="stat-label">Salah (PG)</div>
+        <div class="stat-value" id="wrongCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Skor PG</div>
+        <div class="stat-value" id="pgScore">0</div>
+      </div>
+    </div>
+    
+    <!-- SOAL PILIHAN GANDA -->
+    <div class="content-block">
+      <h3><span class="icon">✏️</span>Bagian A: Pilihan Ganda (10 Soal)</h3>
+      
+      <div class="question-card" data-q="1" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 01</span>
+        </div>
+        <p class="question">Lafazh Mutlak adalah lafazh yang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Terikat dengan batasan (qayd)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Tidak terikat dengan batasan (qayd)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Hanya Allah yang mengetahui maknanya</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak dapat dipahami oleh manusia</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="2" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 02</span>
+        </div>
+        <p class="question">Lafazh Muqayyad adalah lafazh yang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Berlaku mutlak tanpa batasan</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mencakup semua satuan</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Terikat dengan batasan (qayd) tertentu</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Hanya berlaku untuk satu kasus</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="3" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 03</span>
+        </div>
+        <p class="question">Berikut yang merupakan contoh lafazh Mutlak dalam Al-Qur'an adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>"رَقَبَةٌ" (budak) dalam QS. Al-Mujadilah: 3</div>
+          <div class="option" data-value="B"><span class="letter">B</span>"رَقَبَةٌ مُّؤْمِنَةٌ" (budak mukmin) dalam QS. An-Nisa': 92</div>
+          <div class="option" data-value="C"><span class="letter">C</span>"ثَلَاثَةِ أَيَّامَاتٍ تَابِعَاتٍ" (tiga hari berturut-turut)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>"يَدَيْهِ إِلَى الْمَرَافِقِ" (tangan sampai siku)</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="4" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 04</span>
+        </div>
+        <p class="question">Kaidah "al-ashlu fil mutlaqi hamluhu 'ala itlaqihi" berarti...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Lafazh mutlak harus dibawa ke muqayyad</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Hukum asal lafazh mutlak adalah dibawa pada kemutlakannya</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Lafazh mutlak tidak boleh diamalkan</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Lafazh mutlak selalu ditakhsis</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="5" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 05</span>
+        </div>
+        <p class="question">Jika ada lafazh mutlak dan muqayyad yang membahas hukum yang sama, maka...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Lafazh mutlak didahulukan</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Lafazh muqayyad diabaikan</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Keduanya diamalkan secara terpisah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Lafazh mutlak dibawa kepada batasan yang ada pada lafazh muqayyad</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="6" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 06</span>
+        </div>
+        <p class="question">Perbedaan utama antara Mutlaq-Muqayyad dengan 'Am-Khas adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Tidak ada perbedaan</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mutlaq-Muqayyad untuk lafazh jamak, 'Am-Khas untuk lafazh tunggal</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Mutlaq-Muqayyad untuk lafazh tunggal, 'Am-Khas untuk lafazh yang mencakup banyak satuan</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Keduanya sama-sama untuk lafazh tunggal</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="7" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 07</span>
+        </div>
+        <p class="question">QS. An-Nisa': 92 menyebutkan "رَقَبَةٍ مُّؤْمِنَةٍ". Lafazh ini termasuk...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Muqayyad</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mutlak</div>
+          <div class="option" data-value="C"><span class="letter">C</span>'Am</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Khas</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="8" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 08</span>
+        </div>
+        <p class="question">Berikut yang BUKAN merupakan contoh qayd (batasan) adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Qayd sifat (مُؤْمِنَةٌ)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Qayd lafazh (lafazh tambahan)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Qayd waktu (ثَلَاثَةَ أَيَّامٍ)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Qayd tempat (فِي الْحَرَمِ)</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="9" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 09</span>
+        </div>
+        <p class="question">Faedah mempelajari Mutlaq dan Muqayyad adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Menghindari shalat</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Membuat hafalan lebih cepat</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Tidak ada faedah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Memahami hukum syara' secara tepat dan menghindari kesalahan istinbath</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="10" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 10</span>
+        </div>
+        <p class="question">Ulama yang berpendapat bahwa mutlak harus dibawa ke muqayyad jika hukumnya sama adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Imam Abu Hanifah saja</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Semua ulama sepakat</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Jumhur ulama (Syafi'i, Maliki, Hanbali)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak ada ulama yang berpendapat demikian</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div>
+    
+    <!-- SOAL ESSAY -->
+    <div class="content-block">
+      <h3><span class="icon">📝</span>Bagian B: Essay (5 Soal)</h3>
+      
+      <div class="question-card essay-q" data-q="11">
+        <div class="q-header">
+          <span class="q-num">Soal 11</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan pengertian lafazh Mutlak dan lafazh Muqayyad menurut Imam Al-Ghazali dan Imam Asy-Syathibi!</p>
+        <textarea class="essay-input" data-essay="11" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-11">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="12">
+        <div class="q-header">
+          <span class="q-num">Soal 12</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Sebutkan 3 contoh lafazh Mutlak dan 3 contoh lafazh Muqayyad dalam Al-Qur'an beserta penjelasannya!</p>
+        <textarea class="essay-input" data-essay="12" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-12">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="13">
+        <div class="q-header">
+          <span class="q-num">Soal 13</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan perbedaan antara Mutlaq-Muqayyad dengan 'Am-Khas dalam 5 aspek!</p>
+        <textarea class="essay-input" data-essay="13" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-13">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="14">
+        <div class="q-header">
+          <span class="q-num">Soal 14</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan kaidah "al-mutlaqu yuhmalu 'alal muqayyad idza ittahadal hukum" dan berikan contohnya dalam fiqih!</p>
+        <textarea class="essay-input" data-essay="14" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-14">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="15">
+        <div class="q-header">
+          <span class="q-num">Soal 15</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Sebutkan 5 faedah mempelajari Mutlaq dan Muqayyad dan kaitkan dengan kehidupan seorang muslim saat ini!</p>
+        <textarea class="essay-input" data-essay="15" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-15">0</span> kata</div>
+      </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="quiz-actions">
+      <button class="btn-action btn-submit" id="submitQuiz">✓ Kumpulkan Jawaban</button>
+      <button class="btn-action btn-reset" id="resetQuiz">↻ Reset</button>
+      <button class="btn-action btn-toggle-answer" id="toggleAnswer">🔑 Tampilkan Kunci Jawaban</button>
+    </div>
+    
+    <!-- Result Panel -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-icon" id="resultIcon">🎯</div>
+      <h3 id="resultTitle">Hasil Penilaian</h3>
+      <div class="score-display" id="scoreDisplay">0</div>
+      <div class="score-detail" id="scoreDetail">
+        Benar: <span id="finalCorrect">0</span> · Salah: <span id="finalWrong">0</span> · Kosong: <span id="finalEmpty">0</span>
+      </div>
+      <div class="grade" id="gradeDisplay">—</div>
+    </div>
+    
+    <!-- Answer Key -->
+    <div class="answer-key" id="answerKey">
+      <h4>🔑 Kunci Jawaban Pilihan Ganda</h4>
+      <div class="answers">
+        <div class="answer-item"><div class="no">01</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">02</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">03</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">04</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">05</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">06</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">07</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">08</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">09</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">10</div><div class="val">C</div></div>
+      </div>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 15px;">
+        <strong style="color: #8fd19f;">Pedoman Penilaian:</strong> Pilihan Ganda (bobot 40%), Essay (bobot 60%). 
+        Total skor maksimal 100. Kriteria Ketuntasan Minimal (KKM): 75.
+      </p>
+    </div>
+    
+    <!-- Essay Rubric -->
+    <div class="essay-rubric" id="essayRubric">
+      <h4>📋 Rubrik Penilaian Essay</h4>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 11: Pengertian Mutlak dan Muqayyad</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> Menurut <strong>Imam Al-Ghazali</strong>: Mutlak adalah lafazh yang menunjukkan makna yang berlaku untuk semua satuan yang termasuk dalam cakupan lafazh, tanpa adanya batasan (qayd) tertentu. Muqayyad adalah lafazh yang menunjukkan makna yang terbatas pada satuan tertentu karena adanya batasan (qayd) yang mengikatnya. Menurut <strong>Imam Asy-Syathibi</strong>: Mutlak adalah lafazh yang digunakan untuk menunjukkan hakikatnya tanpa ada batasan yang mengikatnya. Muqayyad adalah lafazh yang digunakan untuk menunjukkan makna yang tidak berlaku mutlak, melainkan terbatas pada kondisi tertentu karena adanya qayd.
+          <div class="rubric-points">Poin kunci: Definisi Al-Ghazali + Definisi Asy-Syathibi untuk Mutlak & Muqayyad. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 12: 3 Contoh Mutlak & 3 Contoh Muqayyad</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> <strong>Mutlak:</strong> (1) "رَقَبَةٌ" (budak) dalam QS. Al-Mujadilah: 3 — tanpa batasan; (2) "يَمِين" (sumpah) dalam QS. Al-Ma'idah: 89 — tanpa batasan; (3) "صِيَامٌ" (puasa) dalam QS. Al-Baqarah: 196 — tanpa batasan jenis. <strong>Muqayyad:</strong> (1) "رَقَبَةٌ مُّؤْمِنَةٌ" (budak mukmin) dalam QS. An-Nisa': 92 — dibatasi oleh sifat mukmin; (2) "ثَلَاثَةِ أَيَّامَاتٍ تَابِعَاتٍ" (tiga hari berturut-turut) dalam QS. Al-Baqarah: 196 — dibatasi oleh kata "berturut-turut"; (3) "يَدَيْهِ إِلَى الْمَرَافِقِ" (tangan sampai siku) dalam QS. Al-Ma'idah: 6 — dibatasi oleh "sampai siku".
+          <div class="rubric-points">Poin kunci: 3 contoh mutlak + 3 contoh muqayyad + penjelasan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 13: 5 Perbedaan Mutlaq-Muqayyad dengan 'Am-Khas</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) <strong>Objek kajian:</strong> Mutlaq-Muqayyad untuk lafazh tunggal (mufrad), 'Am-Khas untuk lafazh yang mencakup banyak satuan; (2) <strong>Fokus:</strong> Mutlaq-Muqayyad fokus pada ada tidaknya qayd, 'Am-Khas fokus pada cakupan lafazh; (3) <strong>Bentuk:</strong> Mutlaq-Muqayyad untuk lafazh tunggal, 'Am-Khas untuk lafazh jamak atau yang mencakup banyak; (4) <strong>Contoh:</strong> Mutlak "رَقَبَةٌ" (budak), 'Am "المؤمنون" (orang-orang mukmin); (5) <strong>Kaitan:</strong> Mutlaq-Muqayyad hubungan antar lafazh dalam satu hukum, 'Am-Khas hubungan cakupan lafazh dengan satuan.
+          <div class="rubric-points">Poin kunci: Minimal 5 perbedaan dengan penjelasan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 14: Kaidah al-Mutlaqu Yuhmalu 'alal Muqayyad</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> <strong>Kaidah:</strong> "Lafazh mutlak dibawa kepada lafazh muqayyad apabila hukumnya sama." Artinya, jika ada dua lafazh yang membahas hukum yang sama, salah satunya mutlak dan yang lainnya muqayyad, maka lafazh mutlak harus dibawa kepada batasan yang ada pada lafazh muqayyad. <strong>Contoh dalam fiqih:</strong> (1) Lafazh "رَقَبَةٌ" (budak) dalam kaffarah sumpah (QS. Al-Ma'idah: 89) dan zhihar (QS. Al-Mujadilah: 3) bersifat mutlak, tetapi dibawa kepada "رَقَبَةٌ مُّؤْمِنَةٌ" (budak mukmin) dalam kaffarah pembunuhan (QS. An-Nisa': 92) karena hukumnya sama (kaffarah). (2) Lafazh "السَّارِقُ" (pencuri) dalam QS. Al-Ma'idah: 38 bersifat mutlak, tetapi dibatasi oleh hadits tentang nishab (batas minimal pencurian).
+          <div class="rubric-points">Poin kunci: Penjelasan kaidah + contoh dalam fiqih. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 15: 5 Faedah Mempelajari</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) Memahami hukum syara' secara tepat; (2) Menghindari kesalahan dalam istinbath; (3) Memperdalam pemahaman tafsir; (4) Menguatkan hujjah dalam fiqih; (5) Memahami perbedaan ulama; (6) Menghindari kesalahpahaman; (7) Melestarikan warisan ulama. <strong>Kaitan dengan kehidupan:</strong> Dapat diterapkan dalam beribadah (memahami batasan wudhu, puasa), bermuamalah (batasan transaksi), berdakwah (menyampaikan hukum dengan tepat), pendidikan (pengajaran fiqih sistematis), dan penelitian (kajian hukum Islam kontemporer).
+          <div class="rubric-points">Poin kunci: Minimal 5 faedah + kaitan dengan kehidupan. Skor maksimal: 20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER NAVIGATION -->
+<div class="chapter-nav">
+  <div class="chapter-nav-inner">
+    <a href="7.html" target="_blank" class="nav-card">
+      <div class="arrow">←</div>
+      <div>
+        <div class="nav-label">Bab Sebelumnya</div>
+        <div class="nav-title">Bab 07 · 'Am dan Khas</div>
+      </div>
+    </a>
+    <a href="9.html" target="_blank" class="nav-card next">
+      <div class="arrow">→</div>
+      <div>
+        <div class="nav-label">Bab Selanjutnya</div>
+        <div class="nav-title">Bab 09 · Amtsalul Qur'an</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="quote">"Hukum asal lafazh mutlak adalah dibawa pada kemutlakannya, kecuali ada dalil yang membatasinya."</p>
+  <p>Kaidah Ushul Fiqih</p>
+  <p style="margin-top: 20px;">
+    <strong style="color: var(--gold);">Ilmu Tafsir MA Kelas XI</strong><br>
+    Bab 8 · Mutlaq dan Muqayyad<br>
+    <span style="font-size: 0.8rem;">Oleh: Drs. Damsri, Dt. Maharajo NS · MAS TI Koto Tinggi, Pandai Sikek</span>
+  </p>
+  <p style="margin-top: 15px; font-size: 0.75rem;">© 2026 · All Rights Reserved</p>
+</footer>
+
+<script>
+  // ===== PROGRESS BAR =====
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+  
+  // ===== MEETINGS TAB ACTIVE =====
+  const meetingTabs = document.querySelectorAll('.meeting-tab');
+  const sections = document.querySelectorAll('.content-section');
+  
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 200;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    
+    meetingTabs.forEach(tab => {
+      tab.classList.remove('active');
+      if (tab.getAttribute('href') === '#' + current) {
+        tab.classList.add('active');
+      }
+    });
+  });
+  
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 140;
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+  
+  // ===== QUIZ LOGIC =====
+  let quizSubmitted = false;
+  let timeLeft = 60 * 60; // 60 minutes in seconds
+  let timerInterval;
+  
+  // Start timer
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timerDisplay').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      // Warning when < 5 minutes
+      if (timeLeft <= 300) {
+        document.getElementById('quizTimer').classList.add('warning');
+      }
+      
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitQuiz();
+      }
+    }, 1000);
+  }
+  
+  startTimer();
+  
+  // PG Question Selection
+  const pgQuestions = document.querySelectorAll('.question-card[data-answer]');
+  
+  pgQuestions.forEach(card => {
+    const options = card.querySelectorAll('.option');
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        if (quizSubmitted) return;
+        
+        // Deselect other options
+        options.forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        
+        updateStats();
+      });
+    });
+  });
+  
+  // Essay Word Count
+  const essayInputs = document.querySelectorAll('.essay-input');
+  essayInputs.forEach(input => {
+    input.addEventListener('input', () => {
+      const num = input.getAttribute('data-essay');
+      const words = input.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      document.querySelector(`.wc-${num}`).textContent = words;
+      updateStats();
+    });
+  });
+  
+  // Update Stats
+  function updateStats() {
+    const answeredPG = document.querySelectorAll('.question-card[data-answer] .option.selected').length;
+    const answeredEssay = Array.from(essayInputs).filter(i => i.value.trim().length > 0).length;
+    const totalAnswered = answeredPG + answeredEssay;
+    
+    document.getElementById('answeredCount').textContent = `${totalAnswered}/15`;
+  }
+  
+  // Submit Quiz
+  document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+  
+  function submitQuiz() {
+    if (quizSubmitted) return;
+    quizSubmitted = true;
+    clearInterval(timerInterval);
+    
+    let correct = 0;
+    let wrong = 0;
+    
+    // Check PG
+    pgQuestions.forEach(card => {
+      const correctAnswer = card.getAttribute('data-answer');
+      const selected = card.querySelector('.option.selected');
+      const feedback = card.querySelector('.feedback');
+      const options = card.querySelectorAll('.option');
+      
+      options.forEach(o => o.classList.add('disabled'));
+      
+      if (selected) {
+        const selectedValue = selected.getAttribute('data-value');
+        if (selectedValue === correctAnswer) {
+          correct++;
+          selected.classList.add('correct-answer');
+          card.classList.add('correct');
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = `<strong>✓ Benar!</strong> Jawaban Anda tepat.`;
+        } else {
+          wrong++;
+          selected.classList.add('wrong-answer');
+          card.classList.add('wrong');
+          // Show correct answer
+          options.forEach(o => {
+            if (o.getAttribute('data-value') === correctAnswer) {
+              o.classList.add('correct-answer');
+            }
+          });
+          feedback.className = 'feedback wrong';
+          feedback.innerHTML = `<strong>✗ Salah.</strong> Jawaban yang benar adalah <strong>${correctAnswer}</strong>.`;
+        }
+      } else {
+        // Not answered
+        options.forEach(o => {
+          if (o.getAttribute('data-value') === correctAnswer) {
+            o.classList.add('correct-answer');
+          }
+        });
+        feedback.className = 'feedback wrong';
+        feedback.innerHTML = `<strong>— Tidak dijawab.</strong> Jawaban yang benar adalah <strong>${correctAnswer}</strong>.`;
+      }
+    });
+    
+    // Calculate Score
+    const pgScore = Math.round((correct / 10) * 40); // PG bobot 40%
+    
+    // Update Stats
+    document.getElementById('correctCount').textContent = correct;
+    document.getElementById('wrongCount').textContent = wrong;
+    document.getElementById('pgScore').textContent = pgScore;
+    
+    // Show Result Panel
+    const resultPanel = document.getElementById('resultPanel');
+    resultPanel.classList.add('show');
+    
+    const totalPG = correct;
+    const totalWrong = wrong;
+    const totalEmpty = 10 - correct - wrong;
+    
+    document.getElementById('finalCorrect').textContent = totalPG;
+    document.getElementById('finalWrong').textContent = totalWrong;
+    document.getElementById('finalEmpty').textContent = totalEmpty;
+    document.getElementById('scoreDisplay').textContent = pgScore;
+    
+    // Grade
+    const gradeDisplay = document.getElementById('gradeDisplay');
+    const resultIcon = document.getElementById('resultIcon');
+    const resultTitle = document.getElementById('resultTitle');
+    
+    if (pgScore >= 36) { // 90% dari 40 = 36
+      gradeDisplay.className = 'grade excellent';
+      gradeDisplay.textContent = 'ISTIMEWA';
+      resultIcon.textContent = '🏆';
+      resultTitle.textContent = 'Luar Biasa!';
+    } else if (pgScore >= 30) { // 75% dari 40 = 30
+      gradeDisplay.className = 'grade good';
+      gradeDisplay.textContent = 'BAIK';
+      resultIcon.textContent = '🎯';
+      resultTitle.textContent = 'Hasil yang Baik';
+    } else if (pgScore >= 24) { // 60% dari 40 = 24
+      gradeDisplay.className = 'grade pass';
+      gradeDisplay.textContent = 'CUKUP';
+      resultIcon.textContent = '📚';
+      resultTitle.textContent = 'Terus Belajar';
+    } else {
+      gradeDisplay.className = 'grade fail';
+      gradeDisplay.textContent = 'PERLU BELAJAR LAGI';
+      resultIcon.textContent = '💪';
+      resultTitle.textContent = 'Jangan Menyerah';
+    }
+    
+    // Scroll to result
+    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  
+  // Reset Quiz
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    if (!confirm('Yakin ingin mereset jawaban? Semua jawaban akan dihapus.')) return;
+    location.reload();
+  });
+  
+  // Toggle Answer Key
+  document.getElementById('toggleAnswer').addEventListener('click', () => {
+    const answerKey = document.getElementById('answerKey');
+    const essayRubric = document.getElementById('essayRubric');
+    const btn = document.getElementById('toggleAnswer');
+    
+    answerKey.classList.toggle('show');
+    essayRubric.classList.toggle('show');
+    
+    if (answerKey.classList.contains('show')) {
+      btn.textContent = '🔑 Sembunyikan Kunci Jawaban';
+    } else {
+      btn.textContent = '🔑 Tampilkan Kunci Jawaban';
+    }
+  });
+</script>
+
+</body>
+</html>

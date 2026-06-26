@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAS Genap · Penilaian Akhir Semester | Ilmu Tafsir MA Kelas XI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f4d35e;
+    --gold-dark: #b8941f;
+    --navy: #0a1628;
+    --navy-light: #1a2942;
+    --cream: #f5e6c8;
+    --white: #fefefe;
+    --accent-red: #c94a4a;
+    --accent-green: #5a9d6f;
+    --accent-blue: #4a90c9;
+    --accent-purple: #8e5ea2;
+    --accent-orange: #d97638;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Top Navigation */
+  .top-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 18px 50px;
+    background: rgba(10, 22, 40, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .nav-brand .divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(212, 175, 55, 0.4);
+  }
+  
+  .nav-brand .chapter-label {
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+  
+  .nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .nav-btn {
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+  }
+  
+  .nav-btn.outline {
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: transparent;
+  }
+  
+  .nav-btn.outline:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  /* Progress Bar */
+  .progress-bar {
+    position: fixed;
+    top: 70px;
+    left: 0; right: 0;
+    height: 3px;
+    background: rgba(212, 175, 55, 0.1);
+    z-index: 999;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  }
+  
+  /* Hero Section - PAS Style */
+  .chapter-hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 50px 80px;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.05), rgba(142, 94, 162, 0.05));
+  }
+  
+  .hero-content {
+    max-width: 1100px;
+    text-align: center;
+  }
+  
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 25px;
+    background: rgba(201, 74, 74, 0.15);
+    border: 1px solid var(--accent-red);
+    border-radius: 30px;
+    color: #ff9999;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  
+  .chapter-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  
+  .chapter-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ff9999 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .chapter-hero .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    color: var(--cream);
+    margin-bottom: 25px;
+    direction: rtl;
+    opacity: 0.9;
+  }
+  
+  .chapter-hero .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+  
+  .chapter-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-top: 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .meta-item {
+    text-align: center;
+  }
+  
+  .meta-item .label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .meta-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Exam Info Panel */
+  .exam-info {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  
+  .info-card {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.5), rgba(10, 22, 40, 0.7));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold-dark));
+  }
+  
+  .info-card .info-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  
+  .info-card .info-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  
+  .info-card .info-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  
+  .info-card .info-detail {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 5px;
+  }
+  
+  /* Meetings Navigation */
+  .meetings-nav {
+    position: sticky;
+    top: 73px;
+    background: rgba(10, 22, 40, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    padding: 20px 50px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  
+  .meetings-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .meeting-tab {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 18px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  
+  .meeting-tab:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  
+  .meeting-tab.active {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+  }
+  
+  .meeting-tab .tab-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  
+  .meeting-tab.pg .tab-num { background: linear-gradient(135deg, #a8c5ff, var(--accent-blue)); }
+  .meeting-tab.isian .tab-num { background: linear-gradient(135deg, #c5a8ff, var(--accent-purple)); }
+  .meeting-tab.essay .tab-num { background: linear-gradient(135deg, #ffc5a8, var(--accent-orange)); }
+  
+  .meeting-tab .tab-text {
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+  
+  .meeting-tab .tab-text .small {
+    font-size: 0.6rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  
+  /* Content Sections */
+  .content-section {
+    padding: 90px 50px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .content-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .section-header {
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  
+  .section-number::before, .section-number::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  
+  .section-header .section-desc {
+    color: rgba(255, 255, 255, 0.65);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+  }
+  
+  /* Content Blocks */
+  .content-block {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.4), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .content-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .content-block h3 .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  
+  /* Quiz Section */
+  .quiz-section {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.05), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(201, 74, 74, 0.2);
+  }
+  
+  .quiz-header {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.15), rgba(201, 74, 74, 0.05));
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .quiz-header .quiz-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9999, var(--accent-red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  
+  .quiz-header .quiz-info {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .quiz-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #ff9999;
+    margin-bottom: 5px;
+  }
+  
+  .quiz-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+  
+  .quiz-timer {
+    padding: 12px 20px;
+    background: rgba(10, 22, 40, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    min-width: 140px;
+    justify-content: center;
+  }
+  
+  .quiz-timer.warning {
+    border-color: var(--accent-red);
+    color: #ff9999;
+    animation: pulse 1s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  
+  .quiz-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  
+  .stat-card {
+    padding: 15px 18px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-align: center;
+  }
+  
+  .stat-card .stat-label {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .stat-card .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  
+  .stat-card.correct .stat-value { color: #8fd19f; }
+  .stat-card.wrong .stat-value { color: #ff9999; }
+  .stat-card.progress .stat-value { color: var(--accent-blue); }
+  .stat-card.isian .stat-value { color: #c5a8ff; }
+  .stat-card.essay .stat-value { color: #ffc5a8; }
+  
+  .question-card {
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 18px;
+    transition: all 0.3s;
+  }
+  
+  .question-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .question-card.correct {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.1);
+  }
+  
+  .question-card.wrong {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.1);
+  }
+  
+  .question-card .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .question-card .q-num {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  
+  .question-card .q-score {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-left: auto;
+  }
+  
+  .question-card .q-score.correct {
+    background: rgba(90, 157, 111, 0.2);
+    color: #8fd19f;
+  }
+  
+  .question-card .q-score.wrong {
+    background: rgba(201, 74, 74, 0.2);
+    color: #ff9999;
+  }
+  
+  .question-card .q-type {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+  }
+  
+  .q-type.pg { background: rgba(74, 144, 201, 0.15); color: #a8c5ff; }
+  .q-type.isian { background: rgba(142, 94, 162, 0.15); color: #c5a8ff; }
+  .q-type.essay { background: rgba(217, 118, 56, 0.15); color: #ffc5a8; }
+  
+  .question-card .question {
+    color: var(--cream);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .option {
+    padding: 12px 16px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  
+  .option:hover:not(.disabled) {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  .option.selected {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold-light);
+  }
+  
+  .option.correct-answer {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.15);
+    color: #8fd19f;
+  }
+  
+  .option.wrong-answer {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.15);
+    color: #ff9999;
+    text-decoration: line-through;
+  }
+  
+  .option.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  
+  .option .letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  
+  .option.correct-answer .letter {
+    background: var(--accent-green);
+    color: var(--white);
+  }
+  
+  .option.wrong-answer .letter {
+    background: var(--accent-red);
+    color: var(--white);
+  }
+  
+  /* Isian Input */
+  .isian-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(142, 94, 162, 0.3);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+  }
+  
+  .isian-input:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+    background: rgba(10, 22, 40, 0.7);
+  }
+  
+  .isian-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+  
+  /* Essay Input */
+  .essay-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px 18px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(217, 118, 56, 0.3);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: all 0.3s;
+  }
+  
+  .essay-input:focus {
+    outline: none;
+    border-color: var(--accent-orange);
+    background: rgba(10, 22, 40, 0.7);
+  }
+  
+  .essay-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .word-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 5px;
+  }
+  
+  /* Feedback */
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .feedback.correct {
+    background: rgba(90, 157, 111, 0.1);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    color: #8fd19f;
+    display: block;
+  }
+  
+  .feedback.wrong {
+    background: rgba(201, 74, 74, 0.1);
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    color: #ff9999;
+    display: block;
+  }
+  
+  .feedback strong { color: inherit; }
+  
+  /* Action Buttons */
+  .quiz-actions {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  
+  .btn-action {
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  .btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5);
+  }
+  
+  .btn-reset {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  
+  .btn-reset:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .btn-toggle-answer {
+    background: rgba(100, 149, 237, 0.15);
+    color: #a8c5ff;
+    border: 1px solid rgba(100, 149, 237, 0.3);
+  }
+  
+  .btn-toggle-answer:hover {
+    background: rgba(100, 149, 237, 0.25);
+  }
+  
+  /* Result Panel */
+  .result-panel {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 35px;
+    margin: 30px 0;
+    text-align: center;
+    display: none;
+    animation: slideIn 0.5s ease;
+  }
+  
+  .result-panel.show { display: block; }
+  
+  .result-panel .result-icon { font-size: 4rem; margin-bottom: 15px; }
+  
+  .result-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  
+  .result-panel .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0;
+  }
+  
+  .result-panel .score-detail {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  
+  .result-panel .score-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+    text-align: left;
+  }
+  
+  .breakdown-item {
+    padding: 15px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 10px;
+    border-left: 3px solid var(--gold);
+  }
+  
+  .breakdown-item .b-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .breakdown-item .b-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  
+  .breakdown-item.pg { border-left-color: var(--accent-blue); }
+  .breakdown-item.isian { border-left-color: var(--accent-purple); }
+  .breakdown-item.essay { border-left-color: var(--accent-orange); }
+  
+  .result-panel .grade {
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    margin-top: 10px;
+  }
+  
+  .grade.excellent {
+    background: rgba(90, 157, 111, 0.2);
+    color: #8fd19f;
+    border: 1px solid var(--accent-green);
+  }
+  
+  .grade.good {
+    background: rgba(74, 144, 201, 0.2);
+    color: #a8c5ff;
+    border: 1px solid var(--accent-blue);
+  }
+  
+  .grade.pass {
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+  }
+  
+  .grade.fail {
+    background: rgba(201, 74, 74, 0.2);
+    color: #ff9999;
+    border: 1px solid var(--accent-red);
+  }
+  
+  /* Answer Key */
+  .answer-key {
+    margin-top: 40px;
+    padding: 25px 30px;
+    background: rgba(90, 157, 111, 0.08);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .answer-key.show { display: block; }
+  
+  .answer-key h4 {
+    color: #8fd19f;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .answer-key .answers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .answer-item {
+    padding: 8px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(90, 157, 111, 0.2);
+  }
+  
+  .answer-item .no {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 2px;
+  }
+  
+  .answer-item .val {
+    color: #8fd19f;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  
+  /* Essay Rubric */
+  .essay-rubric {
+    margin-top: 30px;
+    padding: 25px 30px;
+    background: rgba(217, 118, 56, 0.08);
+    border: 1px solid rgba(217, 118, 56, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .essay-rubric.show { display: block; }
+  
+  .essay-rubric h4 {
+    color: #ffc5a8;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .rubric-item {
+    padding: 18px 20px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--accent-orange);
+  }
+  
+  .rubric-item .rubric-q {
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  
+  .rubric-item .rubric-a {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  
+  .rubric-item .rubric-a strong { color: #ffc5a8; }
+  
+  .rubric-item .rubric-points {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(217, 118, 56, 0.3);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  
+  /* Chapter Navigation */
+  .chapter-nav {
+    padding: 60px 50px;
+    background: rgba(5, 11, 20, 0.6);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .chapter-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  
+  .nav-card {
+    padding: 25px 30px;
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .nav-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .nav-card.next {
+    flex-direction: row-reverse;
+    text-align: right;
+    grid-column: 2;
+  }
+  
+  .nav-card .arrow {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  
+  .nav-card:hover .arrow {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-card .nav-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .nav-card .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Footer */
+  footer {
+    padding: 40px 50px;
+    text-align: center;
+    background: rgba(5, 11, 20, 0.8);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  footer p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+  }
+  
+  footer .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    margin: 15px 0;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .top-nav { padding: 15px 20px; }
+    .nav-brand .chapter-label { display: none; }
+    .nav-btn { padding: 8px 15px; font-size: 0.75rem; }
+    .chapter-hero { padding: 120px 20px 60px; }
+    .chapter-hero h1 { font-size: 2.5rem; }
+    .chapter-hero .arabic { font-size: 1.5rem; }
+    .chapter-meta { gap: 20px; }
+    .meetings-nav { padding: 15px 20px; top: 60px; }
+    .meeting-tab { min-width: 100%; }
+    .content-section { padding: 60px 20px; }
+    .section-header h2 { font-size: 2rem; }
+    .content-block { padding: 25px 20px; }
+    .chapter-nav { padding: 40px 20px; }
+    .chapter-nav-inner { grid-template-columns: 1fr; }
+    .nav-card.next { grid-column: 1; flex-direction: row; text-align: left; }
+    .quiz-header { flex-direction: column; align-items: flex-start; }
+    .quiz-timer { width: 100%; }
+    .result-panel .score-display { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    <span>ILMU TAFSIR</span>
+    <span class="divider"></span>
+    <span class="chapter-label">PAS GENAP · BAB 06-09</span>
+  </div>
+  <div class="nav-actions">
+    <a href="index.html" target="_blank" class="nav-btn outline">← Beranda</a>
+    <a href="index.html" target="_blank" class="nav-btn filled">Selesai →</a>
+  </div>
+</nav>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="chapter-hero">
+  <div class="hero-content">
+    <div class="chapter-badge">
+      <span class="num">10</span>
+      <span>PENILAIAN AKHIR SEMESTER</span>
+    </div>
+    <h1>PAS<br>Semester Genap</h1>
+    <p class="arabic">اِخْتِبَارُ النِّصْفِ الثَّانِي مِنَ الدَّرْسِ</p>
+    <p class="subtitle">Ujian komprehensif mencakup seluruh materi Bab 6-9: Muhkam & Mutasyabih, 'Am & Khas, Mutlaq & Muqayyad, dan Amtsalul Qur'an.</p>
+    
+    <div class="chapter-meta">
+      <div class="meta-item">
+        <div class="label">Total Soal</div>
+        <div class="value">50 Soal</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Waktu</div>
+        <div class="value">120 Menit</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Materi</div>
+        <div class="value">Bab 6-9</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Kelas</div>
+        <div class="value">XI MA</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">KKM</div>
+        <div class="value">75</div>
+      </div>
+    </div>
+    
+    <div class="exam-info">
+      <div class="info-card">
+        <div class="info-icon">✏️</div>
+        <div class="info-label">Pilihan Ganda</div>
+        <div class="info-value">35 Soal</div>
+        <div class="info-detail">5 Opsi · Bobot 35%</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📝</div>
+        <div class="info-label">Isian Singkat</div>
+        <div class="info-value">10 Soal</div>
+        <div class="info-detail">Jawaban Singkat · Bobot 20%</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📄</div>
+        <div class="info-label">Essay</div>
+        <div class="info-value">5 Soal</div>
+        <div class="info-detail">Uraian · Bobot 45%</div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">⏱️</div>
+        <div class="info-label">Durasi</div>
+        <div class="info-value">120 Menit</div>
+        <div class="info-detail">Auto-submit saat habis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEETINGS NAVIGATION -->
+<div class="meetings-nav">
+  <div class="meetings-nav-inner">
+    <a href="#pg-section" class="meeting-tab pg" data-section="pg-section">
+      <div class="tab-num">A</div>
+      <div class="tab-text">
+        <div class="small">Bagian A</div>
+        <div>Pilihan Ganda (35)</div>
+      </div>
+    </a>
+    <a href="#isian-section" class="meeting-tab isian" data-section="isian-section">
+      <div class="tab-num">B</div>
+      <div class="tab-text">
+        <div class="small">Bagian B</div>
+        <div>Isian Singkat (10)</div>
+      </div>
+    </a>
+    <a href="#essay-section" class="meeting-tab essay" data-section="essay-section">
+      <div class="tab-num">C</div>
+      <div class="tab-text">
+        <div class="small">Bagian C</div>
+        <div>Essay (5)</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<section class="content-section quiz-section" id="quiz-section">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Penilaian Akhir Semester Genap</div>
+      <h2>Ujian Komprehensif Bab 6-9</h2>
+      <p class="section-desc">Kerjakan seluruh soal dengan jujur dan teliti. Waktu: 120 menit.</p>
+    </div>
+    
+    <div class="quiz-header">
+      <div class="quiz-icon">📝</div>
+      <div class="quiz-info">
+        <h3>PAS Genap · Ilmu Tafsir Kelas XI</h3>
+        <p>35 PG + 10 Isian + 5 Essay · Materi Bab 6-9</p>
+      </div>
+      <div class="quiz-timer" id="quizTimer">
+        <span>⏱️</span>
+        <span id="timerDisplay">120:00</span>
+      </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="quiz-stats">
+      <div class="stat-card progress">
+        <div class="stat-label">Dijawab</div>
+        <div class="stat-value" id="answeredCount">0/50</div>
+      </div>
+      <div class="stat-card correct">
+        <div class="stat-label">PG Benar</div>
+        <div class="stat-value" id="correctCount">0</div>
+      </div>
+      <div class="stat-card wrong">
+        <div class="stat-label">PG Salah</div>
+        <div class="stat-value" id="wrongCount">0</div>
+      </div>
+      <div class="stat-card isian">
+        <div class="stat-label">Isian Benar</div>
+        <div class="stat-value" id="isianCorrect">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Skor Total</div>
+        <div class="stat-value" id="totalScore">0</div>
+      </div>
+    </div>
+    
+    <!-- ============================================ -->
+    <!-- BAGIAN A: PILIHAN GANDA (35 SOAL) -->
+    <!-- ============================================ -->
+    <div id="pg-section">
+    <div class="content-block">
+      <h3><span class="icon">✏️</span>Bagian A: Pilihan Ganda (35 Soal × 1 Poin)</h3>
+      <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px; font-size: 0.9rem;">Pilihlah satu jawaban yang paling tepat dari lima opsi yang tersedia!</p>
+      
+      <!-- SOAL 1-9: BAB 6 MUHKAM & MUTASYABIH -->
+      <div class="question-card" data-q="1" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 01</span>
+          <span class="q-type pg">PG · Bab 6</span>
+        </div>
+        <p class="question">Ayat yang menjadi dasar pembagian ayat menjadi muhkam dan mutasyabih adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>QS. Ali 'Imran: 7</div>
+          <div class="option" data-value="B"><span class="letter">B</span>QS. Al-Baqarah: 2</div>
+          <div class="option" data-value="C"><span class="letter">C</span>QS. Al-Ikhlas: 1</div>
+          <div class="option" data-value="D"><span class="letter">D</span>QS. Al-Fatihah: 1</div>
+          <div class="option" data-value="E"><span class="letter">E</span>QS. An-Nisa': 1</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="2" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 02</span>
+          <span class="q-type pg">PG · Bab 6</span>
+        </div>
+        <p class="question">Ayat muhkam adalah ayat yang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Maknanya samar dan memerlukan takwil</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Maknanya jelas dan tegas, tidak memerlukan takwil</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Hanya Allah yang mengetahui maknanya</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak dapat dipahami oleh manusia</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Berlaku khusus untuk nabi saja</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="3" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 03</span>
+          <span class="q-type pg">PG · Bab 6</span>
+        </div>
+        <p class="question">Berikut yang merupakan contoh ayat muhkam adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Huruf fawatih (الم, طه)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Ayat tentang sifat Allah (yadullah)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Ayat tentang hukum halal-haram</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Ayat tentang waktu kiamat</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Ayat tentang kisah Ashabul Kahfi</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="4" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 04</span>
+          <span class="q-type pg">PG · Bab 6</span>
+        </div>
+        <p class="question">Pendapat ulama salaf tentang ayat mutasyabih adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Harus ditakwil dengan makna lain</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Diserahkan kepada Allah (tafwidh)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Dipahami secara zhahir tanpa syarat</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak perlu dipelajari sama sekali</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Diamalkan tanpa pemahaman</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="5" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 05</span>
+          <span class="q-type pg">PG · Bab 6</span>
+        </div>
+        <p class="question">Dalam memahami ayat mutasyabih, kita harus mengembalikannya kepada...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Ayat-ayat muhkam</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Opini pribadi</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Tradisi masyarakat</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Kitab-kitab tafsir modern saja</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Pendapat orang awam</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="6" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 06</span>
+          <span class="q-type pg">PG · Bab 6</span>
+        </div>
+        <p class="question">Berikut yang BUKAN merupakan ciri ayat muhkam adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Maknanya jelas dan tegas</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Menjadi dasar hukum</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Memerlukan takwil mendalam</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak ada kemungkinan makna lain</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Langsung dapat dipahami</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="7" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 07</span>
+          <span class="q-type pg">PG · Bab 6</span>
+        </div>
+        <p class="question">QS. Al-Baqarah: 173 tentang larangan bangkai, darah, dan daging babi termasuk ayat...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Mutasyabih</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Muhkam</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Makiyah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Madaniyah saja</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Mutasyabih dan Muhkam</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="8" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 08</span>
+          <span class="q-type pg">PG · Bab 6</span>
+        </div>
+        <p class="question">Huruf-huruf fawatih (الم, طه, يس) termasuk contoh ayat...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Muhkam</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mutasyabih</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Makiyah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Madaniyah</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Mutasyabih dan Muhkam</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="9" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 09</span>
+          <span class="q-type pg">PG · Bab 6</span>
+        </div>
+        <p class="question">Faedah mempelajari muhkam dan mutasyabih adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Menghindari shalat</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Membuat hafalan lebih cepat</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Tidak ada faedah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Menghindari penafsiran yang keliru</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Menghilangkan kewajiban belajar</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <!-- SOAL 10-18: BAB 7 'AM DAN KHAS -->
+      <div class="question-card" data-q="10" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 10</span>
+          <span class="q-type pg">PG · Bab 7</span>
+        </div>
+        <p class="question">Lafazh 'Am adalah lafazh yang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Terbatas pada satuan tertentu</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mencakup semua satuan tanpa pembatasan</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Hanya Allah yang mengetahui maknanya</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak dapat dipahami oleh manusia</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Berlaku khusus untuk nabi saja</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="11" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 11</span>
+          <span class="q-type pg">PG · Bab 7</span>
+        </div>
+        <p class="question">Berikut yang merupakan contoh lafazh 'Am adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>"Zaid" (nama orang tertentu)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>"Dia" (kata ganti)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>"الْمُؤْمِنُونَ" (orang-orang mukmin)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>"Ini" (kata isyarah)</div>
+          <div class="option" data-value="E"><span class="letter">E</span>"Itu" (kata tunjuk)</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="12" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 12</span>
+          <span class="q-type pg">PG · Bab 7</span>
+        </div>
+        <p class="question">Takhsis adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Mengeluarkan sebagian dari cakupan lafazh 'am dengan dalil</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Menambahkan makna baru pada lafazh</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Menghapus seluruh makna lafazh</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Mengganti lafazh dengan lafazh lain</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Menafsirkan lafazh secara bebas</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="13" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 13</span>
+          <span class="q-type pg">PG · Bab 7</span>
+        </div>
+        <p class="question">Takhsis Muttashil adalah takhsis yang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Dalilnya terpisah dari lafazh 'am</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Dalilnya bersatu dengan lafazh 'am dalam satu ayat</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Dalilnya dari hadits saja</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Dalilnya dari ijma' saja</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Dalilnya dari qiyas saja</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="14" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 14</span>
+          <span class="q-type pg">PG · Bab 7</span>
+        </div>
+        <p class="question">Berikut yang BUKAN merupakan shighat 'Am adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Jamak dengan Al</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Kullun (semua)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Man/Maa (siapa/apa)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Dhamir (kata ganti)</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Ayyun (mana saja)</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="15" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 15</span>
+          <span class="q-type pg">PG · Bab 7</span>
+        </div>
+        <p class="question">Lafazh Khas adalah lafazh yang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Mencakup semua satuan</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Dapat ditakhsis oleh lafazh lain</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Terbatas pada satuan tertentu saja</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Berlaku umum untuk semua</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Tidak memiliki makna tertentu</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="16" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 16</span>
+          <span class="q-type pg">PG · Bab 7</span>
+        </div>
+        <p class="question">Takhsis yang dalilnya dari hadits Nabi ﷺ disebut...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Takhsis bis Sunnah</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Takhsis bil Qur'an</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Takhsis bil Qiyas</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Takhsis bil Ijma'</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Takhsis bil 'Aql</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="17" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 17</span>
+          <span class="q-type pg">PG · Bab 7</span>
+        </div>
+        <p class="question">Kaidah "al-ashlu fil 'ami al-'amal bihi" berarti...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Lafazh 'am tidak boleh diamalkan</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Hukum asal lafazh 'am adalah diamalkan sesuai keumumannya</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Lafazh 'am selalu ditakhsis</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Lafazh 'am tidak memiliki hukum</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Lafazh 'am harus diabaikan</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="18" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 18</span>
+          <span class="q-type pg">PG · Bab 7</span>
+        </div>
+        <p class="question">Contoh takhsis munfashil bil Qur'an adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Takhsis dalam satu ayat</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Takhsis dalam satu kalimat</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Takhsis dari hadits</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Takhsis dari ayat lain dalam Al-Qur'an</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Takhsis dari ijma'</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <!-- SOAL 19-27: BAB 8 MUTLAQ DAN MUQAYYAD -->
+      <div class="question-card" data-q="19" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 19</span>
+          <span class="q-type pg">PG · Bab 8</span>
+        </div>
+        <p class="question">Lafazh Mutlak adalah lafazh yang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Terikat dengan batasan (qayd)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Tidak terikat dengan batasan (qayd)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Hanya Allah yang mengetahui maknanya</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak dapat dipahami oleh manusia</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Berlaku khusus untuk nabi saja</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="20" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 20</span>
+          <span class="q-type pg">PG · Bab 8</span>
+        </div>
+        <p class="question">Lafazh Muqayyad adalah lafazh yang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Berlaku mutlak tanpa batasan</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mencakup semua satuan</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Terikat dengan batasan (qayd) tertentu</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Hanya berlaku untuk satu kasus</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Tidak memiliki makna tertentu</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="21" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 21</span>
+          <span class="q-type pg">PG · Bab 8</span>
+        </div>
+        <p class="question">Berikut yang merupakan contoh lafazh Mutlak dalam Al-Qur'an adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>"رَقَبَةٌ" (budak) dalam QS. Al-Mujadilah: 3</div>
+          <div class="option" data-value="B"><span class="letter">B</span>"رَقَبَةٌ مُّؤْمِنَةٌ" (budak mukmin) dalam QS. An-Nisa': 92</div>
+          <div class="option" data-value="C"><span class="letter">C</span>"ثَلَاثَةِ أَيَّامَاتٍ تَابِعَاتٍ" (tiga hari berturut-turut)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>"يَدَيْهِ إِلَى الْمَرَافِقِ" (tangan sampai siku)</div>
+          <div class="option" data-value="E"><span class="letter">E</span>"مِّثْلُ مَا يُنْفِقُ" (seperti yang dinafkahkan)</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="22" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 22</span>
+          <span class="q-type pg">PG · Bab 8</span>
+        </div>
+        <p class="question">Kaidah "al-ashlu fil mutlaqi hamluhu 'ala itlaqihi" berarti...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Lafazh mutlak harus dibawa ke muqayyad</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Hukum asal lafazh mutlak adalah dibawa pada kemutlakannya</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Lafazh mutlak tidak boleh diamalkan</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Lafazh mutlak selalu ditakhsis</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Lafazh mutlak harus diabaikan</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="23" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 23</span>
+          <span class="q-type pg">PG · Bab 8</span>
+        </div>
+        <p class="question">Jika ada lafazh mutlak dan muqayyad yang membahas hukum yang sama, maka...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Lafazh mutlak didahulukan</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Lafazh muqayyad diabaikan</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Keduanya diamalkan secara terpisah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Lafazh mutlak dibawa kepada batasan yang ada pada lafazh muqayyad</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Lafazh muqayyad dibawa ke mutlak</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="24" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 24</span>
+          <span class="q-type pg">PG · Bab 8</span>
+        </div>
+        <p class="question">Perbedaan utama antara Mutlaq-Muqayyad dengan 'Am-Khas adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Tidak ada perbedaan</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mutlaq-Muqayyad untuk lafazh jamak, 'Am-Khas untuk lafazh tunggal</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Mutlaq-Muqayyad untuk lafazh tunggal, 'Am-Khas untuk lafazh yang mencakup banyak satuan</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Keduanya sama-sama untuk lafazh tunggal</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Mutlaq-Muqayyad untuk lafazh jamak, 'Am-Khas untuk lafazh jamak</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="25" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 25</span>
+          <span class="q-type pg">PG · Bab 8</span>
+        </div>
+        <p class="question">QS. An-Nisa': 92 menyebutkan "رَقَبَةٍ مُّؤْمِنَةٍ". Lafazh ini termasuk...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Muqayyad</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Mutlak</div>
+          <div class="option" data-value="C"><span class="letter">C</span>'Am</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Khas</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Mutasyabih</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="26" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 26</span>
+          <span class="q-type pg">PG · Bab 8</span>
+        </div>
+        <p class="question">Berikut yang BUKAN merupakan contoh qayd (batasan) adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Qayd sifat (مُؤْمِنَةٌ)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Qayd lafazh (lafazh tambahan)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Qayd waktu (ثَلَاثَةَ أَيَّامٍ)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Qayd tempat (فِي الْحَرَمِ)</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Qayd jumlah (عَشَرَةِ مَسَاكِينَ)</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="27" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 27</span>
+          <span class="q-type pg">PG · Bab 8</span>
+        </div>
+        <p class="question">Faedah mempelajari Mutlaq dan Muqayyad adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Menghindari shalat</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Membuat hafalan lebih cepat</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Tidak ada faedah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Memahami hukum syara' secara tepat dan menghindari kesalahan istinbath</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Menghilangkan kewajiban belajar</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <!-- SOAL 28-35: BAB 9 AMTSALUL QUR'AN -->
+      <div class="question-card" data-q="28" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 28</span>
+          <span class="q-type pg">PG · Bab 9</span>
+        </div>
+        <p class="question">Kata "Amtsal" (أَمْثَال) adalah bentuk jamak dari...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Matsil (مَثِيل)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Matsal (مَثَل)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Mitsl (مِثْل)</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Mitsal (مِثَال)</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Matsul (مَثُل)</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="29" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 29</span>
+          <span class="q-type pg">PG · Bab 9</span>
+        </div>
+        <p class="question">Menurut Imam Az-Zarkashi, Amtsalul Qur'an adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Semua ayat yang mengandung hukum</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Semua ayat yang mengandung kisah</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Segala sesuatu yang dijadikan Allah sebagai perumpamaan untuk mendekatkan makna</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Semua ayat yang mengandung perintah</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Semua ayat yang mengandung larangan</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="30" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 30</span>
+          <span class="q-type pg">PG · Bab 9</span>
+        </div>
+        <p class="question">Amsal yang disebutkan secara eksplisit dengan kata "matsal" atau "kamatsal" disebut...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Amsal Musharrahah</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Amsal Kaminah</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Amsal Mursalah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Amsal Muhkam</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Amsal Mutasyabih</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="31" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 31</span>
+          <span class="q-type pg">PG · Bab 9</span>
+        </div>
+        <p class="question">QS. Al-Baqarah: 261 berisi perumpamaan tentang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Orang-orang munafik</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Orang yang menafkahkan hartanya di jalan Allah</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Kehidupan dunia</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Orang-orang kafir</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Orang-orang beriman</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="32" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 32</span>
+          <span class="q-type pg">PG · Bab 9</span>
+        </div>
+        <p class="question">Dalam QS. Al-Hujurat: 12, ghibah diumpamakan seperti...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Memakan daging sendiri</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Meminum racun</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Mencuri harta</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Memakan daging saudara yang sudah mati</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Menfitnah orang lain</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="33" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 33</span>
+          <span class="q-type pg">PG · Bab 9</span>
+        </div>
+        <p class="question">QS. Al-'Ankabut: 41 berisi perumpamaan orang yang berwali selain Allah seperti...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Laba-laba</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Sarang burung</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Rumah laba-laba yang paling rapuh</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Sarang lebah</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Sarang semut</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="34" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 34</span>
+          <span class="q-type pg">PG · Bab 9</span>
+        </div>
+        <p class="question">Salah satu tujuan Allah menggunakan amsal dalam Al-Qur'an adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Untuk mendapat pelajaran (at-tadzakkur)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Untuk memperbanyak jumlah ayat</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Untuk membingungkan manusia</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Untuk menghias Al-Qur'an</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Untuk menambah kesulitan</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="35" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 35</span>
+          <span class="q-type pg">PG · Bab 9</span>
+        </div>
+        <p class="question">Faedah mempelajari Amtsalul Qur'an adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Menghindari shalat</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Membuat hafalan lebih cepat</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Memahami keindahan Al-Qur'an dan memudahkan pemahaman makna</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak ada faedah</div>
+          <div class="option" data-value="E"><span class="letter">E</span>Menghilangkan kewajiban belajar</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div>
+    </div>
+    
+    <!-- ============================================ -->
+    <!-- BAGIAN B: ISIAN SINGKAT (10 SOAL) -->
+    <!-- ============================================ -->
+    <div id="isian-section">
+    <div class="content-block">
+      <h3><span class="icon">📝</span>Bagian B: Isian Singkat (10 Soal × 2 Poin)</h3>
+      <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px; font-size: 0.9rem;">Isilah titik-titik di bawah ini dengan jawaban yang tepat dan singkat!</p>
+      
+      <div class="question-card isian-q" data-q="36" data-keywords="ali imran,7,ali 'imran 7">
+        <div class="q-header">
+          <span class="q-num">Soal 36</span>
+          <span class="q-type isian">Isian · Bab 6</span>
+        </div>
+        <p class="question">Ayat yang menjadi dasar pembagian ayat menjadi muhkam dan mutasyabih adalah QS. .... ayat 7.</p>
+        <input type="text" class="isian-input" data-isian="36" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card isian-q" data-q="37" data-keywords="muhkam">
+        <div class="q-header">
+          <span class="q-num">Soal 37</span>
+          <span class="q-type isian">Isian · Bab 6</span>
+        </div>
+        <p class="question">Ayat yang maknanya jelas dan tegas, tidak memerlukan takwil disebut ayat ....</p>
+        <input type="text" class="isian-input" data-isian="37" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card isian-q" data-q="38" data-keywords="tafwidh,menyerahkan">
+        <div class="q-header">
+          <span class="q-num">Soal 38</span>
+          <span class="q-type isian">Isian · Bab 6</span>
+        </div>
+        <p class="question">Pendapat ulama salaf tentang ayat mutasyabih adalah menyerahkan maknanya kepada Allah, yang disebut ....</p>
+        <input type="text" class="isian-input" data-isian="38" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card isian-q" data-q="39" data-keywords="takhsis">
+        <div class="q-header">
+          <span class="q-num">Soal 39</span>
+          <span class="q-type isian">Isian · Bab 7</span>
+        </div>
+        <p class="question">Proses membatasi cakupan lafazh 'am dengan dalil yang menunjukkan kekhususan disebut ....</p>
+        <input type="text" class="isian-input" data-isian="39" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card isian-q" data-q="40" data-keywords="muttashil,bersambung">
+        <div class="q-header">
+          <span class="q-num">Soal 40</span>
+          <span class="q-type isian">Isian · Bab 7</span>
+        </div>
+        <p class="question">Takhsis yang dalilnya bersatu dengan lafazh 'am dalam satu ayat disebut takhsis ....</p>
+        <input type="text" class="isian-input" data-isian="40" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card isian-q" data-q="41" data-keywords="khas,terbatas,khusus">
+        <div class="q-header">
+          <span class="q-num">Soal 41</span>
+          <span class="q-type isian">Isian · Bab 7</span>
+        </div>
+        <p class="question">Lafazh yang maknanya terbatas pada satuan tertentu saja disebut lafazh ....</p>
+        <input type="text" class="isian-input" data-isian="41" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card isian-q" data-q="42" data-keywords="mutlak,tanpa batasan">
+        <div class="q-header">
+          <span class="q-num">Soal 42</span>
+          <span class="q-type isian">Isian · Bab 8</span>
+        </div>
+        <p class="question">Lafazh yang tidak terikat dengan batasan (qayd) disebut lafazh ....</p>
+        <input type="text" class="isian-input" data-isian="42" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card isian-q" data-q="43" data-keywords="muqayyad,terikat,batasan">
+        <div class="q-header">
+          <span class="q-num">Soal 43</span>
+          <span class="q-type isian">Isian · Bab 8</span>
+        </div>
+        <p class="question">Lafazh yang terikat dengan batasan (qayd) tertentu disebut lafazh ....</p>
+        <input type="text" class="isian-input" data-isian="43" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card isian-q" data-q="44" data-keywords="matsal,perumpamaan">
+        <div class="q-header">
+          <span class="q-num">Soal 44</span>
+          <span class="q-type isian">Isian · Bab 9</span>
+        </div>
+        <p class="question">Kata "Amtsal" (أَمْثَال) adalah bentuk jamak dari kata .... yang berarti perumpamaan.</p>
+        <input type="text" class="isian-input" data-isian="44" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card isian-q" data-q="45" data-keywords="musharrahah,eksplisit,jelas">
+        <div class="q-header">
+          <span class="q-num">Soal 45</span>
+          <span class="q-type isian">Isian · Bab 9</span>
+        </div>
+        <p class="question">Amsal yang disebutkan secara eksplisit dengan kata "matsal" atau "kamatsal" disebut amsal ....</p>
+        <input type="text" class="isian-input" data-isian="45" placeholder="Ketik jawaban Anda...">
+        <div class="feedback"></div>
+      </div>
+    </div>
+    </div>
+    
+    <!-- ============================================ -->
+    <!-- BAGIAN C: ESSAY (5 SOAL) -->
+    <!-- ============================================ -->
+    <div id="essay-section">
+    <div class="content-block">
+      <h3><span class="icon">📄</span>Bagian C: Essay (5 Soal × 9 Poin)</h3>
+      <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px; font-size: 0.9rem;">Jawablah pertanyaan berikut dengan jelas dan lengkap!</p>
+      
+      <div class="question-card essay-q" data-q="46">
+        <div class="q-header">
+          <span class="q-num">Soal 46</span>
+          <span class="q-type essay">Essay · Bab 6</span>
+        </div>
+        <p class="question">Jelaskan perbedaan antara ayat muhkam dan mutasyabih dalam 5 aspek, serta sebutkan 3 contoh masing-masing!</p>
+        <textarea class="essay-input" data-essay="46" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-46">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="47">
+        <div class="q-header">
+          <span class="q-num">Soal 47</span>
+          <span class="q-type essay">Essay · Bab 7</span>
+        </div>
+        <p class="question">Jelaskan pengertian takhsis dan sebutkan 2 macam takhsis beserta contohnya dalam fiqih!</p>
+        <textarea class="essay-input" data-essay="47" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-47">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="48">
+        <div class="q-header">
+          <span class="q-num">Soal 48</span>
+          <span class="q-type essay">Essay · Bab 8</span>
+        </div>
+        <p class="question">Jelaskan kaidah "al-mutlaqu yuhmalu 'alal muqayyad idza ittahadal hukum" dan berikan 2 contohnya dalam Al-Qur'an!</p>
+        <textarea class="essay-input" data-essay="48" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-48">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="49">
+        <div class="q-header">
+          <span class="q-num">Soal 49</span>
+          <span class="q-type essay">Essay · Bab 9</span>
+        </div>
+        <p class="question">Sebutkan 3 macam amsal dalam Al-Qur'an beserta contohnya masing-masing, dan jelaskan tujuan Allah menggunakan amsal!</p>
+        <textarea class="essay-input" data-essay="49" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-49">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="50">
+        <div class="q-header">
+          <span class="q-num">Soal 50</span>
+          <span class="q-type essay">Essay · Integrasi</span>
+        </div>
+        <p class="question">Jelaskan hubungan antara ilmu Muhkam-Mutasyabih, 'Am-Khas, Mutlaq-Muqayyad, dan Amtsalul Qur'an dalam studi tafsir Al-Qur'an! Bagaimana keempat ilmu ini saling melengkapi dalam memahami makna Al-Qur'an secara utuh?</p>
+        <textarea class="essay-input" data-essay="50" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-50">0</span> kata</div>
+      </div>
+    </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="quiz-actions">
+      <button class="btn-action btn-submit" id="submitQuiz">✓ Kumpulkan Jawaban</button>
+      <button class="btn-action btn-reset" id="resetQuiz">↻ Reset</button>
+      <button class="btn-action btn-toggle-answer" id="toggleAnswer">🔑 Tampilkan Kunci Jawaban</button>
+    </div>
+    
+    <!-- Result Panel -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-icon" id="resultIcon">🎯</div>
+      <h3 id="resultTitle">Hasil Penilaian</h3>
+      <div class="score-display" id="scoreDisplay">0</div>
+      <div class="score-detail" id="scoreDetail">
+        Skor Total dari 100
+      </div>
+      
+      <div class="score-breakdown">
+        <div class="breakdown-item pg">
+          <div class="b-label">Pilihan Ganda</div>
+          <div class="b-value" id="pgScoreDetail">0/35</div>
+        </div>
+        <div class="breakdown-item isian">
+          <div class="b-label">Isian Singkat</div>
+          <div class="b-value" id="isianScoreDetail">0/20</div>
+        </div>
+        <div class="breakdown-item essay">
+          <div class="b-label">Essay</div>
+          <div class="b-value" id="essayScoreDetail">0/45</div>
+        </div>
+      </div>
+      
+      <div class="grade" id="gradeDisplay">—</div>
+    </div>
+    
+    <!-- Answer Key -->
+    <div class="answer-key" id="answerKey">
+      <h4>🔑 Kunci Jawaban Pilihan Ganda (35 Soal)</h4>
+      <div class="answers">
+        <div class="answer-item"><div class="no">01</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">02</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">03</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">04</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">05</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">06</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">07</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">08</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">09</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">10</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">11</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">12</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">13</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">14</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">15</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">16</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">17</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">18</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">19</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">20</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">21</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">22</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">23</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">24</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">25</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">26</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">27</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">28</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">29</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">30</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">31</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">32</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">33</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">34</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">35</div><div class="val">C</div></div>
+      </div>
+      
+      <h4 style="margin-top: 25px;">📝 Kunci Jawaban Isian Singkat (10 Soal)</h4>
+      <div class="answers">
+        <div class="answer-item"><div class="no">36</div><div class="val">Ali 'Imran</div></div>
+        <div class="answer-item"><div class="no">37</div><div class="val">Muhkam</div></div>
+        <div class="answer-item"><div class="no">38</div><div class="val">Tafwidh</div></div>
+        <div class="answer-item"><div class="no">39</div><div class="val">Takhsis</div></div>
+        <div class="answer-item"><div class="no">40</div><div class="val">Muttashil</div></div>
+        <div class="answer-item"><div class="no">41</div><div class="val">Khas</div></div>
+        <div class="answer-item"><div class="no">42</div><div class="val">Mutlak</div></div>
+        <div class="answer-item"><div class="no">43</div><div class="val">Muqayyad</div></div>
+        <div class="answer-item"><div class="no">44</div><div class="val">Matsal</div></div>
+        <div class="answer-item"><div class="no">45</div><div class="val">Musharrahah</div></div>
+      </div>
+      
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 20px;">
+        <strong style="color: #8fd19f;">Pedoman Penilaian:</strong><br>
+        • Pilihan Ganda: 35 soal × 1 poin = <strong>35 poin (35%)</strong><br>
+        • Isian Singkat: 10 soal × 2 poin = <strong>20 poin (20%)</strong><br>
+        • Essay: 5 soal × 9 poin = <strong>45 poin (45%)</strong> · dinilai manual oleh guru<br>
+        • Total skor maksimal: <strong>100 poin</strong><br>
+        • Kriteria Ketuntasan Minimal (KKM): <strong>75</strong>
+      </p>
+    </div>
+    
+    <!-- Essay Rubric -->
+    <div class="essay-rubric" id="essayRubric">
+      <h4>📋 Rubrik Penilaian Essay</h4>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 46: Perbedaan Muhkam & Mutasyabih (9 poin)</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> <strong>5 Perbedaan:</strong> (1) Kejelasan makna: Muhkam jelas, Mutasyabih samar; (2) Kemungkinan takwil: Muhkam tidak ada, Mutasyabih ada; (3) Dasar hukum: Muhkam langsung menjadi dasar, Mutasyabih tidak langsung; (4) Memerlukan ijtihad: Muhkam tidak, Mutasyabih ya; (5) Kedudukan: Muhkam sebagai ummul kitab, Mutasyabih sebagai ujian keimanan. <strong>3 Contoh Muhkam:</strong> QS. Al-Baqarah: 173 (larangan bangkai), QS. An-Nisa': 11 (hukum waris), QS. Al-Ikhlas: 1 (tauhid). <strong>3 Contoh Mutasyabih:</strong> Huruf fawatih (الم), QS. Thaha: 5 (istawa), QS. Al-A'raf: 187 (waktu kiamat).
+          <div class="rubric-points">Poin kunci: 5 perbedaan + 3 contoh muhkam + 3 contoh mutasyabih. Skor maksimal: 9</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 47: Pengertian Takhsis + 2 Macam (9 poin)</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> <strong>Pengertian:</strong> Takhsis adalah mengeluarkan sebagian dari cakupan lafazh 'am dengan dalil yang menunjukkan kekhususan. <strong>2 Macam:</strong> (1) <strong>Takhsis Muttashil (Bersambung):</strong> dalilnya bersatu dengan lafazh 'am dalam satu ayat — contoh: QS. Al-Baqarah: 196 tentang puasa ditakhsis oleh kata "haji" dalam ayat yang sama; (2) <strong>Takhsis Munfashil (Terpisah):</strong> dalilnya terpisah dari lafazh 'am — contoh: QS. An-Nisa': 11 tentang waris ditakhsis oleh hadits "tidak ada warisan bagi pembunuh".
+          <div class="rubric-points">Poin kunci: Pengertian + 2 macam + contoh masing-masing. Skor maksimal: 9</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 48: Kaidah al-Mutlaqu Yuhmalu + 2 Contoh (9 poin)</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> <strong>Kaidah:</strong> "Lafazh mutlak dibawa kepada lafazh muqayyad apabila hukumnya sama." Artinya, jika ada dua lafazh yang membahas hukum yang sama, salah satunya mutlak dan yang lainnya muqayyad, maka lafazh mutlak harus dibawa kepada batasan yang ada pada lafazh muqayyad. <strong>2 Contoh:</strong> (1) Lafazh "رَقَبَةٌ" (budak) dalam kaffarah sumpah (QS. Al-Ma'idah: 89) dan zhihar (QS. Al-Mujadilah: 3) bersifat mutlak, tetapi dibawa kepada "رَقَبَةٌ مُّؤْمِنَةٌ" (budak mukmin) dalam kaffarah pembunuhan (QS. An-Nisa': 92) karena hukumnya sama (kaffarah); (2) Lafazh "السَّارِقُ" (pencuri) dalam QS. Al-Ma'idah: 38 bersifat mutlak, tetapi dibatasi oleh hadits tentang nishab (batas minimal pencurian).
+          <div class="rubric-points">Poin kunci: Penjelasan kaidah + 2 contoh dalam Al-Qur'an. Skor maksimal: 9</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 49: 3 Macam Amsal + Tujuan (9 poin)</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> <strong>3 Macam Amsal:</strong> (1) <strong>Amsal Musharrahah (Eksplisit):</strong> Disebutkan dengan kata "matsal" atau "kamatsal" — contoh: QS. Al-Baqarah: 261 tentang infak seperti biji yang tumbuh; (2) <strong>Amsal Kaminah (Implisit):</strong> Tanpa kata "matsal" tetapi mengandung perumpamaan — contoh: QS. Al-Hujurat: 12 tentang ghibah seperti makan daging saudara yang mati; (3) <strong>Amsal Mursalah (Bebas):</strong> Perumpamaan bebas tanpa eksplisit — contoh: QS. Al-'Asr tentang waktu dan kerugian. <strong>Tujuan Allah menggunakan amsal:</strong> (1) Untuk mendapat pelajaran (at-tadzakkur); (2) Untuk memahami dengan akal (al-'aql); (3) Sebagai ujian (al-fitnah); (4) Untuk menyesatkan orang zalim dan memberi petunjuk orang beriman.
+          <div class="rubric-points">Poin kunci: 3 macam amsal + contoh + tujuan. Skor maksimal: 9</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 50: Hubungan 4 Ilmu dalam Studi Tafsir (9 poin)</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> Keempat ilmu saling melengkapi dalam studi tafsir: <strong>(1) Muhkam-Mutasyabih:</strong> Membantu memahami tingkat kejelasan ayat, mana yang tegas maknanya dan mana yang memerlukan takwil; <strong>(2) 'Am-Khas:</strong> Membantu memahami cakupan lafazh, mana yang berlaku umum dan mana yang khusus; <strong>(3) Mutlaq-Muqayyad:</strong> Membantu memahami batasan lafazh, mana yang tanpa qayd dan mana yang terikat qayd; <strong>(4) Amtsalul Qur'an:</strong> Membantu memahami perumpamaan dalam Al-Qur'an yang menjadikan makna abstrak menjadi konkret. <strong>Integrasi:</strong> Seorang mufassir harus menguasai keempatnya untuk memahami Al-Qur'an secara utuh — dari tingkat kejelasan, cakupan, batasan, hingga perumpamaan yang digunakan.
+          <div class="rubric-points">Poin kunci: Penjelasan 4 ilmu + hubungan integratif + contoh. Skor maksimal: 9</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER NAVIGATION -->
+<div class="chapter-nav">
+  <div class="chapter-nav-inner">
+    <a href="9.html" target="_blank" class="nav-card">
+      <div class="arrow">←</div>
+      <div>
+        <div class="nav-label">Materi Sebelumnya</div>
+        <div class="nav-title">Bab 09 · Amtsalul Qur'an</div>
+      </div>
+    </a>
+    <a href="index.html" target="_blank" class="nav-card next">
+      <div class="arrow">→</div>
+      <div>
+        <div class="nav-label">Kembali ke</div>
+        <div class="nav-title">Beranda</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="quote">"Dan Kami turunkan kepadamu Al-Qur'an agar engkau menerangkan kepada umat manusia apa yang telah diturunkan kepada mereka."</p>
+  <p>QS. An-Nahl: 44</p>
+  <p style="margin-top: 20px;">
+    <strong style="color: var(--gold);">Ilmu Tafsir MA Kelas XI</strong><br>
+    Penilaian Akhir Semester (PAS) Genap · Bab 6-9<br>
+    <span style="font-size: 0.8rem;">Oleh: Drs. Damsri, Dt. Maharajo NS · MAS TI Koto Tinggi, Pandai Sikek</span>
+  </p>
+  <p style="margin-top: 15px; font-size: 0.75rem;">© 2026 · All Rights Reserved</p>
+</footer>
+
+<script>
+  // ===== PROGRESS BAR =====
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+  
+  // ===== MEETINGS TAB ACTIVE =====
+  const meetingTabs = document.querySelectorAll('.meeting-tab');
+  const sections = ['pg-section', 'isian-section', 'essay-section'];
+  
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const section = document.getElementById(id);
+      if (section) {
+        const sectionTop = section.offsetTop - 200;
+        if (window.scrollY >= sectionTop) {
+          current = id;
+        }
+      }
+    });
+    
+    meetingTabs.forEach(tab => {
+      tab.classList.remove('active');
+      if (tab.getAttribute('data-section') === current) {
+        tab.classList.add('active');
+      }
+    });
+  });
+  
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 140;
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+  
+  // ===== QUIZ LOGIC =====
+  let quizSubmitted = false;
+  let timeLeft = 120 * 60; // 120 minutes
+  let timerInterval;
+  
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timerDisplay').textContent = 
+        `${minutes.toString().padStart(3, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      if (timeLeft <= 600) { // 10 minutes warning
+        document.getElementById('quizTimer').classList.add('warning');
+      }
+      
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitQuiz();
+      }
+    }, 1000);
+  }
+  
+  startTimer();
+  
+  // PG Question Selection
+  const pgQuestions = document.querySelectorAll('.question-card[data-answer]');
+  
+  pgQuestions.forEach(card => {
+    const options = card.querySelectorAll('.option');
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        if (quizSubmitted) return;
+        options.forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        updateStats();
+      });
+    });
+  });
+  
+  // Isian & Essay Word Count
+  const isianInputs = document.querySelectorAll('.isian-input');
+  const essayInputs = document.querySelectorAll('.essay-input');
+  
+  isianInputs.forEach(input => {
+    input.addEventListener('input', updateStats);
+  });
+  
+  essayInputs.forEach(input => {
+    input.addEventListener('input', () => {
+      const num = input.getAttribute('data-essay');
+      const words = input.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      document.querySelector(`.wc-${num}`).textContent = words;
+      updateStats();
+    });
+  });
+  
+  // Update Stats
+  function updateStats() {
+    const answeredPG = document.querySelectorAll('.question-card[data-answer] .option.selected').length;
+    const answeredIsian = Array.from(isianInputs).filter(i => i.value.trim().length > 0).length;
+    const answeredEssay = Array.from(essayInputs).filter(i => i.value.trim().length > 0).length;
+    const totalAnswered = answeredPG + answeredIsian + answeredEssay;
+    
+    document.getElementById('answeredCount').textContent = `${totalAnswered}/50`;
+  }
+  
+  // Submit Quiz
+  document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+  
+  function submitQuiz() {
+    if (quizSubmitted) return;
+    quizSubmitted = true;
+    clearInterval(timerInterval);
+    
+    let pgCorrect = 0;
+    let pgWrong = 0;
+    
+    // Check PG
+    pgQuestions.forEach(card => {
+      const correctAnswer = card.getAttribute('data-answer');
+      const selected = card.querySelector('.option.selected');
+      const feedback = card.querySelector('.feedback');
+      const options = card.querySelectorAll('.option');
+      
+      options.forEach(o => o.classList.add('disabled'));
+      
+      if (selected) {
+        const selectedValue = selected.getAttribute('data-value');
+        if (selectedValue === correctAnswer) {
+          pgCorrect++;
+          selected.classList.add('correct-answer');
+          card.classList.add('correct');
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = `<strong>✓ Benar!</strong>`;
+        } else {
+          pgWrong++;
+          selected.classList.add('wrong-answer');
+          card.classList.add('wrong');
+          options.forEach(o => {
+            if (o.getAttribute('data-value') === correctAnswer) {
+              o.classList.add('correct-answer');
+            }
+          });
+          feedback.className = 'feedback wrong';
+          feedback.innerHTML = `<strong>✗ Salah.</strong> Jawaban: <strong>${correctAnswer}</strong>`;
+        }
+      } else {
+        options.forEach(o => {
+          if (o.getAttribute('data-value') === correctAnswer) {
+            o.classList.add('correct-answer');
+          }
+        });
+        feedback.className = 'feedback wrong';
+        feedback.innerHTML = `<strong>— Kosong.</strong> Jawaban: <strong>${correctAnswer}</strong>`;
+      }
+    });
+    
+    // Check Isian (keyword matching)
+    let isianCorrect = 0;
+    const isianQuestions = document.querySelectorAll('.isian-q');
+    
+    isianQuestions.forEach(card => {
+      const keywords = card.getAttribute('data-keywords').split(',');
+      const input = card.querySelector('.isian-input');
+      const feedback = card.querySelector('.feedback');
+      const userAnswer = input.value.trim().toLowerCase();
+      
+      if (userAnswer.length === 0) {
+        feedback.className = 'feedback wrong';
+        feedback.innerHTML = `<strong>— Kosong.</strong>`;
+        return;
+      }
+      
+      const isCorrect = keywords.some(kw => userAnswer.includes(kw.toLowerCase()));
+      
+      if (isCorrect) {
+        isianCorrect++;
+        card.classList.add('correct');
+        feedback.className = 'feedback correct';
+        feedback.innerHTML = `<strong>✓ Benar!</strong>`;
+      } else {
+        card.classList.add('wrong');
+        feedback.className = 'feedback wrong';
+        feedback.innerHTML = `<strong>✗ Kurang tepat.</strong> Jawaban ideal mengandung: <strong>${keywords[0]}</strong>`;
+      }
+    });
+    
+    // Calculate Scores
+    const pgScore = pgCorrect; // 35 max
+    const isianScore = isianCorrect * 2; // 20 max
+    const essayScore = 0; // Manual grading
+    
+    const totalScore = pgScore + isianScore + essayScore;
+    
+    // Update Stats
+    document.getElementById('correctCount').textContent = pgCorrect;
+    document.getElementById('wrongCount').textContent = pgWrong;
+    document.getElementById('isianCorrect').textContent = isianCorrect;
+    document.getElementById('totalScore').textContent = totalScore;
+    
+    // Show Result Panel
+    const resultPanel = document.getElementById('resultPanel');
+    resultPanel.classList.add('show');
+    
+    document.getElementById('pgScoreDetail').textContent = `${pgScore}/35`;
+    document.getElementById('isianScoreDetail').textContent = `${isianScore}/20`;
+    document.getElementById('essayScoreDetail').textContent = `${essayScore}/45 (manual)`;
+    document.getElementById('scoreDisplay').textContent = totalScore;
+    
+    // Grade (berdasarkan skor otomatis PG + Isian = 55 max)
+    const gradeDisplay = document.getElementById('gradeDisplay');
+    const resultIcon = document.getElementById('resultIcon');
+    const resultTitle = document.getElementById('resultTitle');
+    
+    // Estimasi total dengan asumsi essay mendapat proporsional
+    const autoMaxScore = 55; // PG 35 + Isian 20
+    const percentage = (totalScore / autoMaxScore) * 100;
+    
+    if (percentage >= 90) {
+      gradeDisplay.className = 'grade excellent';
+      gradeDisplay.textContent = 'ISTIMEWA';
+      resultIcon.textContent = '🏆';
+      resultTitle.textContent = 'Luar Biasa!';
+    } else if (percentage >= 75) {
+      gradeDisplay.className = 'grade good';
+      gradeDisplay.textContent = 'BAIK';
+      resultIcon.textContent = '🎯';
+      resultTitle.textContent = 'Hasil yang Baik';
+    } else if (percentage >= 60) {
+      gradeDisplay.className = 'grade pass';
+      gradeDisplay.textContent = 'CUKUP';
+      resultIcon.textContent = '📚';
+      resultTitle.textContent = 'Terus Belajar';
+    } else {
+      gradeDisplay.className = 'grade fail';
+      gradeDisplay.textContent = 'PERLU BELAJAR LAGI';
+      resultIcon.textContent = '💪';
+      resultTitle.textContent = 'Jangan Menyerah';
+    }
+    
+    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  
+  // Reset Quiz
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    if (!confirm('Yakin ingin mereset jawaban? Semua jawaban akan dihapus.')) return;
+    location.reload();
+  });
+  
+  // Toggle Answer Key
+  document.getElementById('toggleAnswer').addEventListener('click', () => {
+    const answerKey = document.getElementById('answerKey');
+    const essayRubric = document.getElementById('essayRubric');
+    const btn = document.getElementById('toggleAnswer');
+    
+    answerKey.classList.toggle('show');
+    essayRubric.classList.toggle('show');
+    
+    if (answerKey.classList.contains('show')) {
+      btn.textContent = '🔑 Sembunyikan Kunci Jawaban';
+    } else {
+      btn.textContent = '🔑 Tampilkan Kunci Jawaban';
+    }
+  });
+</script>
+
+</body>
+</html>

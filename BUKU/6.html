@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab 6 · Muhkam dan Mutasyabih | Ilmu Tafsir MA Kelas XI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f4d35e;
+    --gold-dark: #b8941f;
+    --navy: #0a1628;
+    --navy-light: #1a2942;
+    --cream: #f5e6c8;
+    --white: #fefefe;
+    --accent-red: #c94a4a;
+    --accent-green: #5a9d6f;
+    --accent-blue: #4a90c9;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Top Navigation */
+  .top-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 18px 50px;
+    background: rgba(10, 22, 40, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .nav-brand .divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(212, 175, 55, 0.4);
+  }
+  
+  .nav-brand .chapter-label {
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+  
+  .nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .nav-btn {
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+  }
+  
+  .nav-btn.outline {
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: transparent;
+  }
+  
+  .nav-btn.outline:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+  }
+  
+  .nav-btn.filled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  /* Progress Bar */
+  .progress-bar {
+    position: fixed;
+    top: 70px;
+    left: 0; right: 0;
+    height: 3px;
+    background: rgba(212, 175, 55, 0.1);
+    z-index: 999;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  }
+  
+  /* Hero Section */
+  .chapter-hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 50px 80px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hero-content {
+    max-width: 1100px;
+    text-align: center;
+  }
+  
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 25px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  
+  .chapter-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  
+  .chapter-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .chapter-hero .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    color: var(--cream);
+    margin-bottom: 25px;
+    direction: rtl;
+    opacity: 0.9;
+  }
+  
+  .chapter-hero .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+  
+  .chapter-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-top: 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  .meta-item {
+    text-align: center;
+  }
+  
+  .meta-item .label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .meta-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Meetings Navigation */
+  .meetings-nav {
+    position: sticky;
+    top: 73px;
+    background: rgba(10, 22, 40, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    padding: 20px 50px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  
+  .meetings-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .meeting-tab {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px 20px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  
+  .meeting-tab:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  
+  .meeting-tab.active {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+  }
+  
+  .meeting-tab .tab-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  
+  .meeting-tab.exam .tab-num {
+    background: linear-gradient(135deg, #ff9999, var(--accent-red));
+  }
+  
+  .meeting-tab .tab-text {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+  
+  .meeting-tab .tab-text .small {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  
+  /* Content Sections */
+  .content-section {
+    padding: 90px 50px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .content-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .section-header {
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  
+  .section-number::before, .section-number::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  
+  .section-header .section-desc {
+    color: rgba(255, 255, 255, 0.65);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+  }
+  
+  /* Content Blocks */
+  .content-block {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.4), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .content-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .content-block h3 .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(212, 175, 55, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  
+  .content-block p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    text-align: justify;
+  }
+  
+  .content-block ul, .content-block ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+  }
+  
+  .content-block li {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 10px;
+    padding-left: 5px;
+  }
+  
+  .content-block li::marker {
+    color: var(--gold);
+  }
+  
+  .content-block strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Arabic Quote */
+  .arabic-quote {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.03));
+    border-left: 3px solid var(--gold);
+    padding: 25px 30px;
+    margin: 25px 0;
+    border-radius: 0 12px 12px 0;
+    text-align: center;
+  }
+  
+  .arabic-quote .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    direction: rtl;
+    line-height: 2;
+    margin-bottom: 12px;
+  }
+  
+  .arabic-quote .translation {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.05rem;
+  }
+  
+  .arabic-quote .source {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+  
+  /* Comparison Table */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .comparison-table th {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+    color: var(--gold-light);
+    padding: 18px 20px;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  
+  .comparison-table td {
+    padding: 16px 20px;
+    color: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    vertical-align: top;
+  }
+  
+  .comparison-table tr:last-child td { border-bottom: none; }
+  
+  .comparison-table tr:hover {
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  /* Highlight Box */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin: 25px 0;
+    position: relative;
+  }
+  
+  .highlight-box::before {
+    content: '✦';
+    position: absolute;
+    top: -12px;
+    left: 25px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 0 10px;
+    font-size: 1.2rem;
+  }
+  
+  .highlight-box .title {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  
+  .highlight-box p, .highlight-box li {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+  }
+  
+  /* Verse Card */
+  .verse-card {
+    background: linear-gradient(135deg, rgba(26, 41, 66, 0.5), rgba(10, 22, 40, 0.7));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    padding: 25px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .verse-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+  }
+  
+  .verse-card.muhkam::before {
+    background: linear-gradient(180deg, #8fd19f, var(--accent-green));
+  }
+  
+  .verse-card.mutasyabih::before {
+    background: linear-gradient(180deg, #a8c5ff, var(--accent-blue));
+  }
+  
+  .verse-card .verse-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  
+  .verse-card.muhkam .verse-badge {
+    background: rgba(90, 157, 111, 0.15);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    color: #8fd19f;
+  }
+  
+  .verse-card.mutasyabih .verse-badge {
+    background: rgba(74, 144, 201, 0.15);
+    border: 1px solid rgba(74, 144, 201, 0.3);
+    color: #a8c5ff;
+  }
+  
+  .verse-card .verse-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  
+  .verse-card .verse-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    direction: rtl;
+    text-align: right;
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 10px;
+    line-height: 2;
+  }
+  
+  .verse-card .verse-meaning {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin-top: 15px;
+  }
+  
+  .verse-card .verse-meaning strong {
+    color: var(--gold-light);
+  }
+  
+  /* Quiz Section */
+  .quiz-section {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.05), rgba(10, 22, 40, 0.6));
+    border: 1px solid rgba(201, 74, 74, 0.2);
+  }
+  
+  .quiz-header {
+    background: linear-gradient(135deg, rgba(201, 74, 74, 0.15), rgba(201, 74, 74, 0.05));
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    border-radius: 14px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .quiz-header .quiz-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9999, var(--accent-red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  
+  .quiz-header .quiz-info {
+    flex: 1;
+    min-width: 200px;
+  }
+  
+  .quiz-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #ff9999;
+    margin-bottom: 5px;
+  }
+  
+  .quiz-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+  
+  .quiz-timer {
+    padding: 12px 20px;
+    background: rgba(10, 22, 40, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    min-width: 140px;
+    justify-content: center;
+  }
+  
+  .quiz-timer.warning {
+    border-color: var(--accent-red);
+    color: #ff9999;
+    animation: pulse 1s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  
+  .quiz-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  
+  .stat-card {
+    padding: 18px 20px;
+    background: rgba(26, 41, 66, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    text-align: center;
+  }
+  
+  .stat-card .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .stat-card .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  
+  .stat-card.correct .stat-value { color: #8fd19f; }
+  .stat-card.wrong .stat-value { color: #ff9999; }
+  .stat-card.progress .stat-value { color: var(--accent-blue); }
+  
+  .question-card {
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  
+  .question-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .question-card.correct {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.1);
+  }
+  
+  .question-card.wrong {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.1);
+  }
+  
+  .question-card .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .question-card .q-num {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(212, 175, 55, 0.15);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  
+  .question-card .q-type {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(90, 157, 111, 0.15);
+    color: #8fd19f;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+  
+  .question-card .q-type.essay {
+    background: rgba(100, 149, 237, 0.15);
+    color: #a8c5ff;
+  }
+  
+  .question-card .question {
+    color: var(--cream);
+    font-size: 1.05rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .option {
+    padding: 14px 18px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  
+  .option:hover:not(.disabled) {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  .option.selected {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold-light);
+  }
+  
+  .option.correct-answer {
+    border-color: var(--accent-green);
+    background: rgba(90, 157, 111, 0.15);
+    color: #8fd19f;
+  }
+  
+  .option.wrong-answer {
+    border-color: var(--accent-red);
+    background: rgba(201, 74, 74, 0.15);
+    color: #ff9999;
+    text-decoration: line-through;
+  }
+  
+  .option.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  
+  .option .letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  
+  .option.correct-answer .letter {
+    background: var(--accent-green);
+    color: var(--white);
+  }
+  
+  .option.wrong-answer .letter {
+    background: var(--accent-red);
+    color: var(--white);
+  }
+  
+  .feedback {
+    margin-top: 15px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: none;
+    animation: slideIn 0.3s ease;
+  }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .feedback.correct {
+    background: rgba(90, 157, 111, 0.1);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    color: #8fd19f;
+    display: block;
+  }
+  
+  .feedback.wrong {
+    background: rgba(201, 74, 74, 0.1);
+    border: 1px solid rgba(201, 74, 74, 0.3);
+    color: #ff9999;
+    display: block;
+  }
+  
+  .feedback strong {
+    color: inherit;
+  }
+  
+  /* Essay Input */
+  .essay-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px 18px;
+    background: rgba(10, 22, 40, 0.5);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: all 0.3s;
+  }
+  
+  .essay-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(10, 22, 40, 0.7);
+  }
+  
+  .essay-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .word-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 5px;
+  }
+  
+  /* Action Buttons */
+  .quiz-actions {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  
+  .btn-action {
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--navy);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+  }
+  
+  .btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5);
+  }
+  
+  .btn-reset {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  
+  .btn-reset:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .btn-toggle-answer {
+    background: rgba(100, 149, 237, 0.15);
+    color: #a8c5ff;
+    border: 1px solid rgba(100, 149, 237, 0.3);
+  }
+  
+  .btn-toggle-answer:hover {
+    background: rgba(100, 149, 237, 0.25);
+  }
+  
+  /* Result Panel */
+  .result-panel {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 35px;
+    margin: 30px 0;
+    text-align: center;
+    display: none;
+    animation: slideIn 0.5s ease;
+  }
+  
+  .result-panel.show {
+    display: block;
+  }
+  
+  .result-panel .result-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+  }
+  
+  .result-panel h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  
+  .result-panel .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0;
+  }
+  
+  .result-panel .score-detail {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  
+  .result-panel .grade {
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    margin-top: 10px;
+  }
+  
+  .grade.excellent {
+    background: rgba(90, 157, 111, 0.2);
+    color: #8fd19f;
+    border: 1px solid var(--accent-green);
+  }
+  
+  .grade.good {
+    background: rgba(74, 144, 201, 0.2);
+    color: #a8c5ff;
+    border: 1px solid var(--accent-blue);
+  }
+  
+  .grade.pass {
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+  }
+  
+  .grade.fail {
+    background: rgba(201, 74, 74, 0.2);
+    color: #ff9999;
+    border: 1px solid var(--accent-red);
+  }
+  
+  /* Answer Key */
+  .answer-key {
+    margin-top: 40px;
+    padding: 25px 30px;
+    background: rgba(90, 157, 111, 0.08);
+    border: 1px solid rgba(90, 157, 111, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .answer-key.show {
+    display: block;
+  }
+  
+  .answer-key h4 {
+    color: #8fd19f;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .answer-key .answers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .answer-item {
+    padding: 10px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(90, 157, 111, 0.2);
+  }
+  
+  .answer-item .no {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 3px;
+  }
+  
+  .answer-item .val {
+    color: #8fd19f;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  
+  /* Essay Rubric */
+  .essay-rubric {
+    margin-top: 30px;
+    padding: 25px 30px;
+    background: rgba(100, 149, 237, 0.08);
+    border: 1px solid rgba(100, 149, 237, 0.3);
+    border-radius: 14px;
+    display: none;
+  }
+  
+  .essay-rubric.show {
+    display: block;
+  }
+  
+  .essay-rubric h4 {
+    color: #a8c5ff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .rubric-item {
+    padding: 18px 20px;
+    background: rgba(10, 22, 40, 0.5);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--accent-blue);
+  }
+  
+  .rubric-item .rubric-q {
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  
+  .rubric-item .rubric-a {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  
+  .rubric-item .rubric-a strong {
+    color: #a8c5ff;
+  }
+  
+  .rubric-item .rubric-points {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(100, 149, 237, 0.3);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  
+  /* Chapter Navigation */
+  .chapter-nav {
+    padding: 60px 50px;
+    background: rgba(5, 11, 20, 0.6);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .chapter-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  
+  .nav-card {
+    padding: 25px 30px;
+    background: rgba(26, 41, 66, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .nav-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .nav-card.next {
+    flex-direction: row-reverse;
+    text-align: right;
+    grid-column: 2;
+  }
+  
+  .nav-card .arrow {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  
+  .nav-card:hover .arrow {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  
+  .nav-card .nav-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  
+  .nav-card .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  
+  /* Footer */
+  footer {
+    padding: 40px 50px;
+    text-align: center;
+    background: rgba(5, 11, 20, 0.8);
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    z-index: 1;
+  }
+  
+  footer p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+  }
+  
+  footer .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1.05rem;
+    margin: 15px 0;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .top-nav { padding: 15px 20px; }
+    .nav-brand .chapter-label { display: none; }
+    .nav-btn { padding: 8px 15px; font-size: 0.75rem; }
+    .chapter-hero { padding: 120px 20px 60px; }
+    .chapter-hero h1 { font-size: 2.8rem; }
+    .chapter-hero .arabic { font-size: 1.5rem; }
+    .chapter-meta { gap: 20px; }
+    .meetings-nav { padding: 15px 20px; top: 60px; }
+    .meeting-tab { min-width: 100%; }
+    .content-section { padding: 60px 20px; }
+    .section-header h2 { font-size: 2rem; }
+    .content-block { padding: 25px 20px; }
+    .comparison-table { font-size: 0.85rem; }
+    .comparison-table th, .comparison-table td { padding: 12px 10px; }
+    .chapter-nav { padding: 40px 20px; }
+    .chapter-nav-inner { grid-template-columns: 1fr; }
+    .nav-card.next { grid-column: 1; flex-direction: row; text-align: left; }
+    .arabic-quote .arabic { font-size: 1.4rem; }
+    .quiz-header { flex-direction: column; align-items: flex-start; }
+    .quiz-timer { width: 100%; }
+    .result-panel .score-display { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav">
+  <div class="nav-brand">
+    <span>ILMU TAFSIR</span>
+    <span class="divider"></span>
+    <span class="chapter-label">BAB 06 · MUHKAM & MUTASYABIH</span>
+  </div>
+  <div class="nav-actions">
+    <a href="index.html" target="_blank" class="nav-btn outline">← Beranda</a>
+    <a href="7.html" target="_blank" class="nav-btn filled">Bab Berikutnya →</a>
+  </div>
+</nav>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="chapter-hero">
+  <div class="hero-content">
+    <div class="chapter-badge">
+      <span class="num">06</span>
+      <span>BAB KEENAM</span>
+    </div>
+    <h1>Muhkam &<br>Mutasyabih</h1>
+    <p class="arabic">المُحْكَمُ وَالمُتَشَابِهُ</p>
+    <p class="subtitle">Membedah ayat-ayat yang tegas maknanya (muhkam) dan ayat-ayat yang memerlukan takwil (mutasyabih) sebagai bagian dari keagungan Al-Qur'an.</p>
+    
+    <div class="chapter-meta">
+      <div class="meta-item">
+        <div class="label">Pertemuan</div>
+        <div class="value">4 Kali</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Kelas</div>
+        <div class="value">XI MA</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Semester</div>
+        <div class="value">Genap</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Penulis</div>
+        <div class="value">Drs. Damsri</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEETINGS NAVIGATION -->
+<div class="meetings-nav">
+  <div class="meetings-nav-inner">
+    <a href="#pertemuan1" class="meeting-tab" data-meeting="1">
+      <div class="tab-num">1</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Pertama</div>
+        <div>Pengertian Muhkam & Mutasyabih</div>
+      </div>
+    </a>
+    <a href="#pertemuan2" class="meeting-tab" data-meeting="2">
+      <div class="tab-num">2</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Kedua</div>
+        <div>Contoh & Perbedaan Keduanya</div>
+      </div>
+    </a>
+    <a href="#pertemuan3" class="meeting-tab" data-meeting="3">
+      <div class="tab-num">3</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Ketiga</div>
+        <div>Pendapat Ulama & Faedah</div>
+      </div>
+    </a>
+    <a href="#pertemuan4" class="meeting-tab exam" data-meeting="4">
+      <div class="tab-num">4</div>
+      <div class="tab-text">
+        <div class="small">Pertemuan Keempat</div>
+        <div>Penilaian Harian</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- PERTEMUAN 1 -->
+<section class="content-section" id="pertemuan1">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Pertama</div>
+      <h2>Pengertian Muhkam & Mutasyabih</h2>
+      <p class="section-desc">Memahami fondasi konsep ayat muhkam dan mutasyabih dalam Ulumul Qur'an.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📖</span>Definisi Muhkam dan Mutasyabih</h3>
+      <p>Dalam kajian <strong>Ulumul Qur'an</strong>, ayat-ayat Al-Qur'an dibagi menjadi dua kelompok berdasarkan kejelasan maknanya, yaitu <strong>Muhkam</strong> (مُحْكَم) dan <strong>Mutasyabih</strong> (مُتَشَابِه). Pembagian ini didasarkan pada QS. Ali 'Imran ayat 7 yang menjadi landasan utama pembahasan ini.</p>
+      
+      <div class="arabic-quote">
+        <div class="arabic">هُوَ الَّذِي أَنزَلَ عَلَيْكَ الْكِتَابَ مِنْهُ آيَاتٌ مُّحْكَمَاتٌ هُنَّ أُمُّ الْكِتَابِ وَأُخَرُ مُتَشَابِهَاتٌ</div>
+        <div class="translation">"Dialah yang menurunkan Al-Kitab (Al-Qur'an) kepadamu. Di antaranya ada ayat-ayat yang muhkamat, itulah pokok-pokok isi Al-Qur'an; dan yang lain ayat-ayat mutasyabihat."</div>
+        <div class="source">QS. Ali 'Imran [3]: 7</div>
+      </div>
+      
+      <p>Para ulama memberikan definisi yang beragam tentang kedua istilah ini:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Definisi Muhkam</div>
+        <ol>
+          <li><strong>Imam Az-Zarkashi:</strong> "Ayat muhkam adalah ayat yang maknanya jelas, tidak menerima takwil, dan tidak ada kemungkinan lain selain makna yang zhahir."</li>
+          <li><strong>Imam As-Suyuthi:</strong> "Ayat muhkam adalah ayat yang maknanya dapat dipahami dengan jelas tanpa memerlukan penjelasan lebih lanjut, baik dari sisi lafazh maupun makna."</li>
+          <li><strong>Imam Al-Qurthubi:</strong> "Ayat muhkam adalah ayat-ayat yang mengandung hukum-hukum yang tegas, seperti halal, haram, wajib, dan sunnah, yang tidak ada keraguan di dalamnya."</li>
+          <li><strong>Ibnul Jazari:</strong> "Ayat muhkam adalah ayat yang tidak mengandung kemungkinan takwil, dan maknanya langsung dapat dipahami oleh setiap orang yang memahami bahasa Arab."</li>
+        </ol>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Definisi Mutasyabih</div>
+        <ol>
+          <li><strong>Imam Az-Zarkashi:</strong> "Ayat mutasyabih adalah ayat yang maknanya samar, memerlukan takwil, dan memiliki beberapa kemungkinan makna."</li>
+          <li><strong>Imam As-Suyuthi:</strong> "Ayat mutasyabih adalah ayat yang maknanya tidak dapat dipahami secara pasti, baik karena lafazhnya yang musytarak (memiliki banyak makna) atau karena maknanya yang berkaitan dengan hal-hal ghaib."</li>
+          <li><strong>Imam Al-Qurthubi:</strong> "Ayat mutasyabih adalah ayat-ayat yang hanya Allah yang mengetahui maknanya secara pasti, seperti huruf-huruf fawatihus suwar (الم, طه, dll) dan ayat-ayat tentang sifat-sifat Allah."</li>
+          <li><strong>Ibnul Jazari:</strong> "Ayat mutasyabih adalah ayat yang mengandung kemungkinan takwil, sehingga memerlukan ijtihad mendalam untuk memahami maknanya."</li>
+        </ol>
+      </div>
+      
+      <p>Dari berbagai definisi di atas, dapat disimpulkan bahwa <strong>Muhkam</strong> adalah ayat yang maknanya jelas dan tegas, sedangkan <strong>Mutasyabih</strong> adalah ayat yang maknanya samar dan memerlukan takwil atau ijtihad mendalam.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🏛️</span>Dasar Hukum Pembagian Muhkam-Mutasyabih</h3>
+      <p>Pembagian ayat menjadi muhkam dan mutasyabih didasarkan pada beberapa dalil dari Al-Qur'an dan Hadits:</p>
+      
+      <div class="highlight-box">
+        <div class="title">1. QS. Ali 'Imran [3]: 7</div>
+        <p>Ayat ini merupakan dalil utama yang secara eksplisit membagi ayat Al-Qur'an menjadi muhkamat dan mutasyabihat. Ayat ini juga menjadi peringatan bagi orang-orang yang mengikuti ayat mutasyabih untuk mencari fitnah dan takwil yang sesat.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">2. QS. Hud [11]: 1</div>
+        <p><em>"Alif Lam Ra. Inilah ayat-ayat Al-Kitab (Al-Qur'an) yang muhkam..."</em> — Ayat ini menegaskan bahwa Al-Qur'an memiliki ayat-ayat muhkam yang menjadi dasar hukum.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">3. QS. Az-Zumar [39]: 23</div>
+        <p><em>"Allah telah menurunkan perkataan yang paling baik (yaitu) Al-Qur'an yang serupa (mutasyabih) ayat-ayat-Nya..."</em> — Ayat ini menunjukkan bahwa seluruh Al-Qur'an memiliki keserasian (mutasyabih) dalam kualitas dan keindahan.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">4. Hadits dari Aisyah r.a.</div>
+        <p>Rasulullah ﷺ pernah membaca QS. Ali 'Imran: 7 dan bersabda: <em>"Jika kamu melihat orang-orang mengikuti ayat mutasyabih, maka mereka adalah orang-orang yang dimaksud oleh Allah dalam ayat ini, maka berhati-hatilah terhadap mereka."</em> (HR. Ahmad)</p>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🔍</span>Macam-macam Ayat Mutasyabih</h3>
+      <p>Para ulama membagi ayat mutasyabih menjadi beberapa kategori berdasarkan tingkat kesamaran maknanya:</p>
+      
+      <ol>
+        <li><strong>Mutasyabih yang hanya Allah yang mengetahui maknanya:</strong> Seperti huruf-huruf fawatihus suwar (الم, طه, يس, dll), kisah Ashabul Kahfi, dan waktu pasti hari kiamat. Para ulama salaf berpendapat bahwa makna ayat-ayat ini hanya Allah yang mengetahui.</li>
+        
+        <li><strong>Mutasyabih yang dapat diketahui maknanya melalui ijtihad:</strong> Seperti ayat-ayat tentang sifat-sifat Allah (yadullah, wajhullah, dll), yang dapat dipahami melalui takwil yang sesuai dengan kaidah bahasa Arab dan aqidah yang shahih.</li>
+        
+        <li><strong>Mutasyabih yang berkaitan dengan hukum:</strong> Seperti ayat-ayat yang mengandung lafazh musytarak (memiliki banyak makna), yang memerlukan ijtihad untuk menentukan makna yang dimaksud.</li>
+        
+        <li><strong>Mutasyabih yang berkaitan dengan kisah:</strong> Seperti kisah-kisah para nabi yang tidak disebutkan secara detail dalam Al-Qur'an, sehingga memerlukan penjelasan dari hadits atau riwayat yang shahih.</li>
+      </ol>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">⚖️</span>Kedudukan Ayat Muhkam dan Mutasyabih</h3>
+      <p>Ayat muhkam dan mutasyabih memiliki kedudukan yang berbeda dalam studi tafsir dan istinbath hukum:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Kedudukan Ayat Muhkam</div>
+        <ul>
+          <li><strong>Ummul Kitab (Pokok Al-Qur'an):</strong> Ayat muhkam disebut sebagai "ummul kitab" karena menjadi dasar dan pokok isi Al-Qur'an.</li>
+          <li><strong>Dasar Hukum:</strong> Ayat muhkam menjadi sumber utama dalam istinbath hukum syara'.</li>
+          <li><strong>Rujukan Utama:</strong> Dalam kasus perbedaan pemahaman, ayat muhkam menjadi rujukan untuk menyelesaikan perbedaan.</li>
+          <li><strong>Jelas dan Tegas:</strong> Tidak memerlukan takwil atau ijtihad mendalam untuk memahaminya.</li>
+        </ul>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Kedudukan Ayat Mutasyabih</div>
+        <ul>
+          <li><strong>Mengembalikan ke Muhkam:</strong> Ayat mutasyabih harus dikembalikan kepada ayat muhkam untuk memahami maknanya.</li>
+          <li><strong>Tidak untuk Istinbath Hukum:</strong> Ayat mutasyabih tidak dapat dijadikan dasar hukum secara langsung.</li>
+          <li><strong>Memerlukan Ijtihad:</strong> Memerlukan ijtihad mendalam dari ulama yang kompeten untuk memahaminya.</li>
+          <li><strong>Ujian Keimanan:</strong> Menjadi ujian bagi keimanan seseorang, apakah mengikuti yang zhahir atau mencari takwil yang sesat.</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="arabic-quote">
+      <div class="arabic">فَأَمَّا الَّذِينَ فِي قُلُوبِهِمْ زَيْغٌ فَيَتَّبِعُونَ مَا تَشَابَهَ مِنْهُ ابْتِغَاءَ الْفِتْنَةِ وَابْتِغَاءَ تَأْوِيلِهِ</div>
+      <div class="translation">"Adapun orang-orang yang dalam hatinya ada kecenderungan untuk menyimpang, maka mereka mengikuti ayat-ayat yang mutasyabihat untuk mencari fitnah dan mencari-cari takwilnya."</div>
+      <div class="source">QS. Ali 'Imran [3]: 7</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 2 -->
+<section class="content-section" id="pertemuan2">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Kedua</div>
+      <h2>Contoh & Perbedaan Keduanya</h2>
+      <p class="section-desc">Mengenal contoh-contoh ayat muhkam dan mutasyabih serta perbedaan di antara keduanya.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">✅</span>Contoh-contoh Ayat Muhkam</h3>
+      <p>Berikut adalah contoh-contoh ayat muhkam yang maknanya jelas dan tegas:</p>
+      
+      <div class="verse-card muhkam">
+        <div class="verse-badge">Ayat Muhkam · Hukum Halal-Haram</div>
+        <div class="verse-title">QS. Al-Baqarah [2]: 173</div>
+        <div class="verse-arabic">إِنَّمَا حَرَّمَ عَلَيْكُمُ الْمَيْتَةَ وَالدَّمَ وَلَحْمَ الْخِنزِيرِ</div>
+        <div class="verse-meaning">
+          <strong>Makna:</strong> Ayat ini dengan tegas menyebutkan tiga hal yang diharamkan: bangkai, darah, dan daging babi. Maknanya jelas, tidak memerlukan takwil, dan menjadi dasar hukum dalam fiqih.
+          <br><br>
+          <strong>Kenapa Muhkam:</strong> Lafazhnya jelas, maknanya tunggal, tidak ada kemungkinan takwil, dan langsung dapat dipahami sebagai larangan.
+        </div>
+      </div>
+      
+      <div class="verse-card muhkam">
+        <div class="verse-badge">Ayat Muhkam · Hukum Waris</div>
+        <div class="verse-title">QS. An-Nisa' [4]: 11</div>
+        <div class="verse-arabic">يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ</div>
+        <div class="verse-meaning">
+          <strong>Makna:</strong> Ayat ini menjelaskan hukum waris secara rinci, dengan pembagian yang jelas antara laki-laki dan perempuan. Maknanya tegas dan menjadi dasar hukum faraidh.
+          <br><br>
+          <strong>Kenapa Muhkam:</strong> Angka dan pembagian sudah jelas, tidak ada keraguan dalam pemahaman, dan menjadi rujukan utama dalam hukum waris Islam.
+        </div>
+      </div>
+      
+      <div class="verse-card muhkam">
+        <div class="verse-badge">Ayat Muhkam · Kewajiban Shalat</div>
+        <div class="verse-title">QS. Al-Baqarah [2]: 43</div>
+        <div class="verse-arabic">وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ</div>
+        <div class="verse-meaning">
+          <strong>Makna:</strong> Perintah untuk mendirikan shalat, menunaikan zakat, dan rukuk bersama orang-orang yang rukuk. Perintah ini jelas dan menjadi dasar kewajiban ibadah.
+          <br><br>
+          <strong>Kenapa Muhkam:</strong> Kata "aqimu" (dirikanlah) bermakna perintah wajib, tidak ada kemungkinan makna lain, dan menjadi dasar hukum shalat.
+        </div>
+      </div>
+      
+      <div class="verse-card muhkam">
+        <div class="verse-badge">Ayat Muhkam · Tauhid</div>
+        <div class="verse-title">QS. Al-Ikhlas [112]: 1</div>
+        <div class="verse-arabic">قُلْ هُوَ اللَّهُ أَحَدٌ</div>
+        <div class="verse-meaning">
+          <strong>Makna:</strong> Perintah untuk menyatakan bahwa Allah adalah Maha Esa. Maknanya jelas dan menjadi dasar tauhid.
+          <br><br>
+          <strong>Kenapa Muhkam:</strong> Kata "ahad" (Maha Esa) memiliki makna tunggal, tidak ada keraguan, dan menjadi fondasi aqidah Islam.
+        </div>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">❓</span>Contoh-contoh Ayat Mutasyabih</h3>
+      <p>Berikut adalah contoh-contoh ayat mutasyabih yang maknanya memerlukan takwil atau ijtihad:</p>
+      
+      <div class="verse-card mutasyabih">
+        <div class="verse-badge">Ayat Mutasyabih · Huruf Fawatih</div>
+        <div class="verse-title">QS. Al-Baqarah [2]: 1</div>
+        <div class="verse-arabic">الم</div>
+        <div class="verse-meaning">
+          <strong>Makna:</strong> Huruf-huruf terputus (fawatihus suwar) yang terdapat di awal beberapa surat. Maknanya diperselisihkan oleh para ulama.
+          <br><br>
+          <strong>Kenapa Mutasyabih:</strong> Ada yang mengatakan ini adalah singkatan dari nama-nama Allah, ada yang mengatakan sebagai tantangan bagi orang Arab, ada yang mengatakan hanya Allah yang mengetahui. Maknanya tidak jelas dan memerlukan takwil.
+        </div>
+      </div>
+      
+      <div class="verse-card mutasyabih">
+        <div class="verse-badge">Ayat Mutasyabih · Sifat Allah</div>
+        <div class="verse-title">QS. Thaha [20]: 5</div>
+        <div class="verse-arabic">الرَّحْمَٰنُ عَلَى الْعَرْشِ اسْتَوَىٰ</div>
+        <div class="verse-meaning">
+          <strong>Makna:</strong> "Ar-Rahman bersemayam di atas 'Arsy." Kata "istawa" (bersemayam) memiliki beberapa kemungkinan makna.
+          <br><br>
+          <strong>Kenapa Mutasyabih:</strong> Para ulama berbeda pendapat tentang makna "istawa". Ada yang menafsirkan dengan "berkuasa", ada yang mengatakan "tinggi", ada yang mengatakan "menetap". Maknanya memerlukan takwil yang sesuai dengan aqidah.
+        </div>
+      </div>
+      
+      <div class="verse-card mutasyabih">
+        <div class="verse-badge">Ayat Mutasyabih · Ghaib</div>
+        <div class="verse-title">QS. Al-A'raf [7]: 187</div>
+        <div class="verse-arabic">يَسْأَلُونَكَ عَنِ السَّاعَةِ أَيَّانَ مُرْسَاهَا</div>
+        <div class="verse-meaning">
+          <strong>Makna:</strong> "Mereka bertanya kepadamu tentang hari kiamat, bilakah terjadinya?" Allah tidak menyebutkan waktu pastinya.
+          <br><br>
+          <strong>Kenapa Mutasyabih:</strong> Waktu hari kiamat hanya Allah yang mengetahui. Ayat ini tidak memberikan informasi pasti tentang waktunya, sehingga menjadi mutasyabih dari sisi maknanya yang ghaib.
+        </div>
+      </div>
+      
+      <div class="verse-card mutasyabih">
+        <div class="verse-badge">Ayat Mutasyabih · Kisah</div>
+        <div class="verse-title">QS. Al-Kahfi [18]: 9-26</div>
+        <div class="verse-arabic">أَمْ حَسِبْتَ أَنَّ أَصْحَابَ الْكَهْفِ وَالرَّقِيمِ كَانُوا مِنْ آيَاتِنَا عَجَبًا</div>
+        <div class="verse-meaning">
+          <strong>Makna:</strong> Kisah Ashabul Kahfi (penghuni gua) yang tidur selama 309 tahun. Banyak detail kisah yang tidak disebutkan secara lengkap.
+          <br><br>
+          <strong>Kenapa Mutasyabih:</strong> Banyak aspek kisah yang tidak jelas, seperti identitas mereka, lokasi gua, dan detail lainnya. Memerlukan ijtihad dan riwayat untuk memahaminya.
+        </div>
+      </div>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">📊</span>Tabel Perbedaan Muhkam dan Mutasyabih</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Muhkam</th>
+            <th>Mutasyabih</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kejelasan Makna</strong></td>
+            <td>Jelas dan tegas</td>
+            <td>Samar dan memerlukan takwil</td>
+          </tr>
+          <tr>
+            <td><strong>Kemungkinan Takwil</strong></td>
+            <td>Tidak ada</td>
+            <td>Ada beberapa kemungkinan</td>
+          </tr>
+          <tr>
+            <td><strong>Dasar Hukum</strong></td>
+            <td>Langsung menjadi dasar hukum</td>
+            <td>Tidak langsung menjadi dasar hukum</td>
+          </tr>
+          <tr>
+            <td><strong>Memerlukan Ijtihad</strong></td>
+            <td>Tidak memerlukan</td>
+            <td>Memerlukan ijtihad mendalam</td>
+          </tr>
+          <tr>
+            <td><strong>Kedudukan</strong></td>
+            <td>Ummul Kitab (pokok Al-Qur'an)</td>
+            <td>Pelengkap dan ujian keimanan</td>
+          </tr>
+          <tr>
+            <td><strong>Contoh</strong></td>
+            <td>Ayat hukum halal-haram, waris</td>
+            <td>Huruf fawatih, sifat Allah, kisah ghaib</td>
+          </tr>
+          <tr>
+            <td><strong>Bahasa</strong></td>
+            <td>Lafazh tunggal makna</td>
+            <td>Lafazh musytarak (banyak makna)</td>
+          </tr>
+          <tr>
+            <td><strong>Tujuan</strong></td>
+            <td>Menetapkan hukum dan ajaran</td>
+            <td>Menguji keimanan dan kedalaman ilmu</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🔗</span>Hubungan antara Muhkam dan Mutasyabih</h3>
+      <p>Meskipun berbeda, ayat muhkam dan mutasyabih memiliki hubungan yang erat:</p>
+      
+      <ol>
+        <li><strong>Mutasyabih dikembalikan kepada Muhkam:</strong> Dalam memahami ayat mutasyabih, para ulama mengembalikan pemahamannya kepada ayat-ayat muhkam yang jelas. Ini adalah kaidah penting dalam tafsir.</li>
+        
+        <li><strong>Kesatuan Tema:</strong> Meskipun berbeda tingkat kejelasan, seluruh ayat Al-Qur'an memiliki kesatuan tema dan tidak ada pertentangan di antara keduanya.</li>
+        
+        <li><strong>Saling Melengkapi:</strong> Ayat muhkam memberikan dasar hukum yang tegas, sedangkan ayat mutasyabih memberikan kedalaman makna dan kekayaan tafsir.</li>
+        
+        <li><strong>Ujian Keimanan:</strong> Keberadaan ayat mutasyabih menjadi ujian bagi keimanan seseorang, apakah ia bersabar dengan yang samar atau mencari takwil yang sesat.</li>
+      </ol>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">💡</span>Kaidah dalam Memahami Ayat Mutasyabih</h3>
+      <p>Para ulama menetapkan beberapa kaidah penting dalam memahami ayat mutasyabih:</p>
+      
+      <ul>
+        <li><strong>Kaidah 1:</strong> Ayat mutasyabih harus dikembalikan kepada ayat muhkam, bukan sebaliknya.</li>
+        <li><strong>Kaidah 2:</strong> Tidak boleh menafsirkan ayat mutasyabih tanpa ilmu yang memadai dan ijtihad yang mendalam.</li>
+        <li><strong>Kaidah 3:</strong> Takwil harus sesuai dengan kaidah bahasa Arab dan tidak bertentangan dengan ayat muhkam.</li>
+        <li><strong>Kaidah 4:</strong> Dalam hal-hal yang hanya Allah yang mengetahui (seperti waktu kiamat), kita harus menyerahkan pengetahuannya kepada Allah (tafwidh).</li>
+        <li><strong>Kaidah 5:</strong> Tidak boleh mengikuti ayat mutasyabih untuk mencari fitnah atau membuat-buat takwil yang sesat.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 3 -->
+<section class="content-section" id="pertemuan3">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Ketiga</div>
+      <h2>Pendapat Ulama & Faedah Mempelajari</h2>
+      <p class="section-desc">Mengenal pandangan para ulama tentang ayat mutasyabih dan faedah mempelajarinya.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">👥</span>Pendapat Ulama tentang Ayat Mutasyabih</h3>
+      <p>Para ulama berbeda pendapat dalam menyikapi ayat mutasyabih. Terdapat beberapa pandangan utama:</p>
+      
+      <div class="highlight-box">
+        <div class="title">Pandangan Pertama: Tafwidh (Menyerahkan kepada Allah)</div>
+        <p>Ini adalah pendapat <strong>mayoritas ulama salaf</strong>, di antaranya <strong>Imam Malik, Imam Ahmad, Imam Asy-Syafi'i, dan Imam Abu Hanifah</strong>. Mereka berpendapat bahwa makna ayat mutasyabih hanya Allah yang mengetahui, sehingga kita harus menyerahkan pengetahuannya kepada Allah tanpa berusaha menafsirkannya.</p>
+        <p><strong>Dalil:</strong> QS. Ali 'Imran: 7 yang menyatakan <em>"Dan tidak ada yang mengetahui takwilnya kecuali Allah"</em> (menurut qira'at tertentu).</p>
+        <p><strong>Contoh:</strong> Dalam masalah huruf fawatih (الم, طه, dll), Imam Malik berkata: <em>"Alif lam mim sudah diketahui maknanya (sebagai huruf), tetapi caranya (hukumnya) tidak diketahui."</em></p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Pandangan Kedua: Ta'wil (Menafsirkan dengan Makna Lain)</div>
+        <p>Ini adalah pendapat <strong>ulama khalaf</strong>, di antaranya <strong>Imam Al-Qurthubi, Imam Ar-Razi, dan sebagian ulama muta'akhkhirin</strong>. Mereka berpendapat bahwa ayat mutasyabih boleh ditafsirkan dengan takwil yang sesuai dengan kaidah bahasa Arab dan aqidah yang shahih.</p>
+        <p><strong>Syarat Ta'wil:</strong> (1) Sesuai dengan kaidah bahasa Arab; (2) Tidak bertentangan dengan ayat muhkam; (3) Memiliki dalil yang mendukung; (4) Dilakukan oleh ulama yang kompeten.</p>
+        <p><strong>Contoh:</strong> Kata "yadullah" (tangan Allah) ditakwilkan dengan "kekuasaan Allah" atau "nikmat Allah", bukan tangan dalam makna fisik.</p>
+      </div>
+      
+      <div class="highlight-box">
+        <div class="title">Pandangan Ketiga: Imtitsal (Mengamalkan yang Zhahir)</div>
+        <p>Ini adalah pendapat <strong>sebagian ulama Ahlus Sunnah</strong>, di antaranya <strong>Ibnu Taimiyah dan Ibnu Qayyim</strong>. Mereka berpendapat bahwa ayat mutasyabih tentang sifat Allah harus diterima sebagaimana zhahirnya tanpa takwil, tanpa tasybih (menyerupakan dengan makhluk), dan tanpa tafwidh (menyerahkan makna).</p>
+        <p><strong>Prinsip:</strong> "Menetapkan sifat Allah sebagaimana yang layak bagi-Nya, tanpa menyerupakan dengan makhluk, dan tanpa menafsirkan dengan makna lain."</p>
+        <p><strong>Contoh:</strong> Kata "wajhullah" (wajah Allah) diterima sebagai sifat Allah yang sempurna, tanpa menyerupakan dengan wajah makhluk, dan tanpa menafsirkan dengan "dzat Allah".</p>
+      </div>
+      
+      <p>Pendapat yang paling moderat dan banyak diikuti oleh ulama kontemporer adalah <strong>pandangan kedua</strong>, dengan syarat takwil yang ketat dan dilakukan oleh ulama yang kompeten. Namun, dalam hal-hal yang hanya Allah yang mengetahui (seperti waktu kiamat), pendapat pertama (tafwidh) lebih tepat.</p>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">💎</span>Faedah Mempelajari Muhkam dan Mutasyabih</h3>
+      <p>Mempelajari konsep muhkam dan mutasyabih memiliki banyak faedah yang penting:</p>
+      
+      <ol>
+        <li><strong>Memahami struktur Al-Qur'an:</strong> Kita dapat memahami bahwa Al-Qur'an memiliki ayat-ayat yang jelas sebagai dasar hukum, dan ayat-ayat yang samar sebagai ujian keimanan.</li>
+        
+        <li><strong>Menghindari penafsiran yang keliru:</strong> Dengan mengetahui perbedaan muhkam dan mutasyabih, kita tidak akan menafsirkan ayat mutasyabih secara sembarangan atau menjadikannya dasar hukum yang keliru.</li>
+        
+        <li><strong>Memperdalam pemahaman tafsir:</strong> Memahami ayat mutasyabih memerlukan ijtihad mendalam, sehingga membuka dimensi baru dalam memahami makna Al-Qur'an.</li>
+        
+        <li><strong>Menjaga aqidah dari kesesatan:</strong> Banyak aliran sesat yang menggunakan ayat mutasyabih untuk mendukung keyakinan mereka. Dengan memahami konsep ini, kita dapat menghindari kesesatan tersebut.</li>
+        
+        <li><strong>Meneladani para ulama:</strong> Mengikuti jejak para ulama besar dalam menyikapi ayat mutasyabih, baik dengan tafwidh, ta'wil, atau imtitsal.</li>
+        
+        <li><strong>Menguatkan keimanan:</strong> Menyadari bahwa ada hal-hal yang hanya Allah yang mengetahui menjadi ujian keimanan dan meningkatkan tawadhu' (kerendahan hati) di hadapan Allah.</li>
+        
+        <li><strong>Memahami hikmah tasyri':</strong> Kita dapat memahami mengapa Allah menurunkan ayat muhkam dan mutasyabih, dan bagaimana keduanya saling melengkapi dalam memberikan petunjuk.</li>
+      </ol>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🎯</span>Implementasi dalam Kehidupan</h3>
+      <p>Pemahaman tentang muhkam dan mutasyabih memiliki implikasi praktis dalam kehidupan sehari-hari:</p>
+      
+      <ul>
+        <li><strong>Dalam membaca Al-Qur'an:</strong> Kita dapat membedakan antara ayat yang jelas maknanya dan ayat yang memerlukan pemahaman lebih dalam, sehingga tidak tergesa-gesa dalam menafsirkan.</li>
+        <li><strong>Dalam berdiskusi:</strong> Ketika menghadapi perbedaan pemahaman tentang ayat mutasyabih, kita dapat bersikap toleran dan tidak menyalahkan orang lain yang memiliki pendapat berbeda.</li>
+        <li><strong>Dalam berdakwah:</strong> Kita dapat menyampaikan pesan Al-Qur'an dengan bijak, mendahulukan ayat muhkam yang jelas sebelum membahas ayat mutasyabih yang kompleks.</li>
+        <li><strong>Dalam pendidikan:</strong> Mengajarkan Al-Qur'an dengan pendekatan yang sistematis, dimulai dari ayat muhkam sebelum masuk ke ayat mutasyabih.</li>
+        <li><strong>Dalam beribadah:</strong> Memahami bahwa ibadah didasarkan pada ayat muhkam yang jelas, bukan pada takwil ayat mutasyabih yang masih diperselisihkan.</li>
+      </ul>
+    </div>
+    
+    <div class="content-block">
+      <h3><span class="icon">🌟</span>Keutamaan Mempelajari Muhkam-Mutasyabih</h3>
+      <p>Mempelajari konsep muhkam dan mutasyabih memiliki banyak keutamaan:</p>
+      
+      <ol>
+        <li><strong>Termasuk ilmu yang mulia:</strong> Karena berkaitan dengan pemahaman Al-Qur'an yang merupakan kalamullah.</li>
+        <li><strong>Menjaga dari kesesatan:</strong> Banyak orang tersesat karena tidak memahami perbedaan muhkam dan mutasyabih.</li>
+        <li><strong>Meningkatkan kualitas tafsir:</strong> Seorang mufassir yang memahami konsep ini akan menghasilkan tafsir yang lebih berkualitas dan akurat.</li>
+        <li><strong>Meneladani Rasulullah ﷺ:</strong> Nabi ﷺ mengajarkan perbedaan ini kepada para sahabat, sehingga menjadi sunnah dalam memahami Al-Qur'an.</li>
+        <li><strong>Memperkuat hujjah:</strong> Dalam diskusi dan debat, pemahaman ini menjadi hujjah yang kuat dalam membela kebenaran.</li>
+      </ol>
+    </div>
+    
+    <div class="arabic-quote">
+      <div class="arabic">وَمَا يَعْلَمُ تَأْوِيلَهُ إِلَّا اللَّهُ ۗ وَالرَّاسِخُونَ فِي الْعِلْمِ يَقُولُونَ آمَنَّا بِهِ كُلٌّ مِّنْ عِندِ رَبِّنَا</div>
+      <div class="translation">"Padahal tidak ada yang mengetahui takwilnya kecuali Allah. Dan orang-orang yang ilmuan berkata: 'Kami beriman kepadanya, semuanya dari sisi Tuhan kami.'"</div>
+      <div class="source">QS. Ali 'Imran [3]: 7</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERTEMUAN 4 - PENILAIAN HARIAN -->
+<section class="content-section quiz-section" id="pertemuan4">
+  <div class="content-container">
+    <div class="section-header">
+      <div class="section-number">Pertemuan Keempat</div>
+      <h2>Penilaian Harian Bab 6</h2>
+      <p class="section-desc">Uji pemahaman Anda tentang materi Muhkam dan Mutasyabih. Kerjakan dengan jujur dan teliti.</p>
+    </div>
+    
+    <div class="quiz-header">
+      <div class="quiz-icon">📝</div>
+      <div class="quiz-info">
+        <h3>Penilaian Harian Interaktif</h3>
+        <p>10 Soal Pilihan Ganda + 5 Soal Essay · Waktu: 60 Menit</p>
+      </div>
+      <div class="quiz-timer" id="quizTimer">
+        <span>⏱️</span>
+        <span id="timerDisplay">60:00</span>
+      </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="quiz-stats">
+      <div class="stat-card progress">
+        <div class="stat-label">Dijawab</div>
+        <div class="stat-value" id="answeredCount">0/15</div>
+      </div>
+      <div class="stat-card correct">
+        <div class="stat-label">Benar (PG)</div>
+        <div class="stat-value" id="correctCount">0</div>
+      </div>
+      <div class="stat-card wrong">
+        <div class="stat-label">Salah (PG)</div>
+        <div class="stat-value" id="wrongCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Skor PG</div>
+        <div class="stat-value" id="pgScore">0</div>
+      </div>
+    </div>
+    
+    <!-- SOAL PILIHAN GANDA -->
+    <div class="content-block">
+      <h3><span class="icon">✏️</span>Bagian A: Pilihan Ganda (10 Soal)</h3>
+      
+      <div class="question-card" data-q="1" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 01</span>
+        </div>
+        <p class="question">Ayat yang menjadi dasar pembagian ayat menjadi muhkam dan mutasyabih adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>QS. Ali 'Imran: 7</div>
+          <div class="option" data-value="B"><span class="letter">B</span>QS. Al-Baqarah: 2</div>
+          <div class="option" data-value="C"><span class="letter">C</span>QS. Al-Ikhlas: 1</div>
+          <div class="option" data-value="D"><span class="letter">D</span>QS. Al-Fatihah: 1</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="2" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 02</span>
+        </div>
+        <p class="question">Ayat muhkam adalah ayat yang...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Maknanya samar dan memerlukan takwil</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Maknanya jelas dan tegas, tidak memerlukan takwil</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Hanya Allah yang mengetahui maknanya</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak dapat dipahami oleh manusia</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="3" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 03</span>
+        </div>
+        <p class="question">Berikut yang merupakan contoh ayat muhkam adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Huruf fawatih (الم, طه)</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Ayat tentang sifat Allah (yadullah)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Ayat tentang hukum halal-haram</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Ayat tentang waktu kiamat</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="4" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 04</span>
+        </div>
+        <p class="question">Ayat mutasyabih disebut juga sebagai...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Ummul Kitab</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Dasar hukum utama</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Ayat yang jelas maknanya</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Ayat yang maknanya samar dan memerlukan takwil</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="5" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 05</span>
+        </div>
+        <p class="question">Pendapat ulama salaf tentang ayat mutasyabih adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Harus ditakwil dengan makna lain</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Diserahkan kepada Allah (tafwidh)</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Dipahami secara zhahir tanpa syarat</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak perlu dipelajari sama sekali</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="6" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 06</span>
+        </div>
+        <p class="question">Dalam memahami ayat mutasyabih, kita harus mengembalikannya kepada...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Ayat-ayat muhkam</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Opini pribadi</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Tradisi masyarakat</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Kitab-kitab tafsir modern saja</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="7" data-answer="C">
+        <div class="q-header">
+          <span class="q-num">Soal 07</span>
+        </div>
+        <p class="question">Berikut yang BUKAN merupakan ciri ayat muhkam adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Maknanya jelas dan tegas</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Menjadi dasar hukum</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Memerlukan takwil mendalam</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Tidak ada kemungkinan makna lain</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="8" data-answer="B">
+        <div class="q-header">
+          <span class="q-num">Soal 08</span>
+        </div>
+        <p class="question">QS. Al-Baqarah: 173 tentang larangan bangkai, darah, dan daging babi termasuk ayat...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Mutasyabih</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Muhkam</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Makiyah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Madaniyah saja</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="9" data-answer="D">
+        <div class="q-header">
+          <span class="q-num">Soal 09</span>
+        </div>
+        <p class="question">Faedah mempelajari muhkam dan mutasyabih adalah...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Menghindari shalat</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Membuat hafalan lebih cepat</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Tidak ada faedah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Menghindari penafsiran yang keliru</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      
+      <div class="question-card" data-q="10" data-answer="A">
+        <div class="q-header">
+          <span class="q-num">Soal 10</span>
+        </div>
+        <p class="question">Huruf-huruf fawatih (الم, طه, يس) termasuk contoh ayat...</p>
+        <div class="options">
+          <div class="option" data-value="A"><span class="letter">A</span>Mutasyabih</div>
+          <div class="option" data-value="B"><span class="letter">B</span>Muhkam</div>
+          <div class="option" data-value="C"><span class="letter">C</span>Makiyah</div>
+          <div class="option" data-value="D"><span class="letter">D</span>Madaniyah</div>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </div>
+    
+    <!-- SOAL ESSAY -->
+    <div class="content-block">
+      <h3><span class="icon">📝</span>Bagian B: Essay (5 Soal)</h3>
+      
+      <div class="question-card essay-q" data-q="11">
+        <div class="q-header">
+          <span class="q-num">Soal 11</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan pengertian ayat muhkam dan mutasyabih menurut Imam Az-Zarkashi dan Imam As-Suyuthi!</p>
+        <textarea class="essay-input" data-essay="11" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-11">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="12">
+        <div class="q-header">
+          <span class="q-num">Soal 12</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Sebutkan 3 contoh ayat muhkam dan 3 contoh ayat mutasyabih beserta penjelasannya!</p>
+        <textarea class="essay-input" data-essay="12" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-12">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="13">
+        <div class="q-header">
+          <span class="q-num">Soal 13</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan perbedaan antara ayat muhkam dan mutasyabih dalam 5 aspek!</p>
+        <textarea class="essay-input" data-essay="13" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-13">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="14">
+        <div class="q-header">
+          <span class="q-num">Soal 14</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Sebutkan dan jelaskan 3 pendapat ulama tentang cara menyikapi ayat mutasyabih!</p>
+        <textarea class="essay-input" data-essay="14" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-14">0</span> kata</div>
+      </div>
+      
+      <div class="question-card essay-q" data-q="15">
+        <div class="q-header">
+          <span class="q-num">Soal 15</span>
+          <span class="q-type essay">Essay</span>
+        </div>
+        <p class="question">Jelaskan 5 faedah mempelajari muhkam dan mutasyabih dan kaitkan dengan kehidupan seorang muslim saat ini!</p>
+        <textarea class="essay-input" data-essay="15" placeholder="Tulis jawaban Anda di sini..."></textarea>
+        <div class="word-count"><span class="wc-15">0</span> kata</div>
+      </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="quiz-actions">
+      <button class="btn-action btn-submit" id="submitQuiz">✓ Kumpulkan Jawaban</button>
+      <button class="btn-action btn-reset" id="resetQuiz">↻ Reset</button>
+      <button class="btn-action btn-toggle-answer" id="toggleAnswer">🔑 Tampilkan Kunci Jawaban</button>
+    </div>
+    
+    <!-- Result Panel -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-icon" id="resultIcon">🎯</div>
+      <h3 id="resultTitle">Hasil Penilaian</h3>
+      <div class="score-display" id="scoreDisplay">0</div>
+      <div class="score-detail" id="scoreDetail">
+        Benar: <span id="finalCorrect">0</span> · Salah: <span id="finalWrong">0</span> · Kosong: <span id="finalEmpty">0</span>
+      </div>
+      <div class="grade" id="gradeDisplay">—</div>
+    </div>
+    
+    <!-- Answer Key -->
+    <div class="answer-key" id="answerKey">
+      <h4>🔑 Kunci Jawaban Pilihan Ganda</h4>
+      <div class="answers">
+        <div class="answer-item"><div class="no">01</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">02</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">03</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">04</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">05</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">06</div><div class="val">A</div></div>
+        <div class="answer-item"><div class="no">07</div><div class="val">C</div></div>
+        <div class="answer-item"><div class="no">08</div><div class="val">B</div></div>
+        <div class="answer-item"><div class="no">09</div><div class="val">D</div></div>
+        <div class="answer-item"><div class="no">10</div><div class="val">A</div></div>
+      </div>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-top: 15px;">
+        <strong style="color: #8fd19f;">Pedoman Penilaian:</strong> Pilihan Ganda (bobot 40%), Essay (bobot 60%). 
+        Total skor maksimal 100. Kriteria Ketuntasan Minimal (KKM): 75.
+      </p>
+    </div>
+    
+    <!-- Essay Rubric -->
+    <div class="essay-rubric" id="essayRubric">
+      <h4>📋 Rubrik Penilaian Essay</h4>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 11: Pengertian Muhkam & Mutasyabih</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> Menurut <strong>Imam Az-Zarkashi</strong>: Muhkam adalah ayat yang maknanya jelas, tidak menerima takwil, dan tidak ada kemungkinan lain selain makna zhahir. Mutasyabih adalah ayat yang maknanya samar, memerlukan takwil, dan memiliki beberapa kemungkinan makna. Menurut <strong>Imam As-Suyuthi</strong>: Muhkam adalah ayat yang maknanya dapat dipahami dengan jelas tanpa memerlukan penjelasan lebih lanjut. Mutasyabih adalah ayat yang maknanya tidak dapat dipahami secara pasti, baik karena lafazhnya yang musytarak atau karena berkaitan dengan hal ghaib.
+          <div class="rubric-points">Poin kunci: Definisi Az-Zarkashi + Definisi As-Suyuthi untuk muhkam & mutasyabih. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 12: 3 Contoh Muhkam & 3 Contoh Mutasyabih</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> <strong>Muhkam:</strong> (1) QS. Al-Baqarah: 173 tentang larangan bangkai, darah, babi — jelas dan tegas; (2) QS. An-Nisa': 11 tentang hukum waris — angka dan pembagian jelas; (3) QS. Al-Ikhlas: 1 tentang tauhid — makna tunggal. <strong>Mutasyabih:</strong> (1) QS. Al-Baqarah: 1 (الم) — huruf fawatih, makna diperselisihkan; (2) QS. Thaha: 5 (istawa) — sifat Allah, memerlukan takwil; (3) QS. Al-A'raf: 187 tentang waktu kiamat — hanya Allah yang mengetahui.
+          <div class="rubric-points">Poin kunci: 3 contoh muhkam + 3 contoh mutasyabih + penjelasan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 13: 5 Perbedaan Muhkam & Mutasyabih</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) <strong>Kejelasan makna:</strong> Muhkam jelas, mutasyabih samar; (2) <strong>Kemungkinan takwil:</strong> Muhkam tidak ada, mutasyabih ada; (3) <strong>Dasar hukum:</strong> Muhkam langsung menjadi dasar, mutasyabih tidak langsung; (4) <strong>Memerlukan ijtihad:</strong> Muhkam tidak, mutasyabih ya; (5) <strong>Kedudukan:</strong> Muhkam sebagai ummul kitab, mutasyabih sebagai ujian keimanan.
+          <div class="rubric-points">Poin kunci: Minimal 5 perbedaan dengan penjelasan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 14: 3 Pendapat Ulama tentang Mutasyabih</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) <strong>Tafwidh (menyerahkan kepada Allah):</strong> Pendapat ulama salaf (Imam Malik, Ahmad, Asy-Syafi'i, Abu Hanifah) — makna hanya Allah yang mengetahui; (2) <strong>Ta'wil (menafsirkan dengan makna lain):</strong> Pendapat ulama khalaf (Al-Qurthubi, Ar-Razi) — boleh ditakwil dengan syarat ketat; (3) <strong>Imtitsal (mengamalkan zhahir):</strong> Pendapat Ibnu Taimiyah & Ibnu Qayyim — diterima zhahirnya tanpa tasybih dan tafwidh.
+          <div class="rubric-points">Poin kunci: 3 pendapat + tokoh + penjelasan. Skor maksimal: 20</div>
+        </div>
+      </div>
+      
+      <div class="rubric-item">
+        <div class="rubric-q">Soal 15: 5 Faedah Mempelajari</div>
+        <div class="rubric-a">
+          <strong>Jawaban ideal:</strong> (1) Memahami struktur Al-Qur'an; (2) Menghindari penafsiran keliru; (3) Memperdalam pemahaman tafsir; (4) Menjaga aqidah dari kesesatan; (5) Meneladani para ulama; (6) Menguatkan keimanan; (7) Memahami hikmah tasyri'. <strong>Kaitan dengan kehidupan:</strong> Dapat diterapkan dalam membaca Al-Qur'an, berdiskusi, berdakwah, pendidikan, dan beribadah.
+          <div class="rubric-points">Poin kunci: Minimal 5 faedah + kaitan dengan kehidupan. Skor maksimal: 20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER NAVIGATION -->
+<div class="chapter-nav">
+  <div class="chapter-nav-inner">
+    <a href="5.html" target="_blank" class="nav-card">
+      <div class="arrow">←</div>
+      <div>
+        <div class="nav-label">Bab Sebelumnya</div>
+        <div class="nav-title">Bab 05 · PAS Ganjil</div>
+      </div>
+    </a>
+    <a href="7.html" target="_blank" class="nav-card next">
+      <div class="arrow">→</div>
+      <div>
+        <div class="nav-label">Bab Selanjutnya</div>
+        <div class="nav-title">Bab 07 · 'Am dan Khas</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="quote">"Dialah yang menurunkan Al-Kitab kepadamu. Di antaranya ada ayat-ayat muhkamat, itulah pokok-pokok isi Al-Qur'an; dan yang lain ayat-ayat mutasyabihat."</p>
+  <p>QS. Ali 'Imran: 7</p>
+  <p style="margin-top: 20px;">
+    <strong style="color: var(--gold);">Ilmu Tafsir MA Kelas XI</strong><br>
+    Bab 6 · Muhkam dan Mutasyabih<br>
+    <span style="font-size: 0.8rem;">Oleh: Drs. Damsri, Dt. Maharajo NS · MAS TI Koto Tinggi, Pandai Sikek</span>
+  </p>
+  <p style="margin-top: 15px; font-size: 0.75rem;">© 2026 · All Rights Reserved</p>
+</footer>
+
+<script>
+  // ===== PROGRESS BAR =====
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+  
+  // ===== MEETINGS TAB ACTIVE =====
+  const meetingTabs = document.querySelectorAll('.meeting-tab');
+  const sections = document.querySelectorAll('.content-section');
+  
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 200;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    
+    meetingTabs.forEach(tab => {
+      tab.classList.remove('active');
+      if (tab.getAttribute('href') === '#' + current) {
+        tab.classList.add('active');
+      }
+    });
+  });
+  
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) {
+        const offset = 140;
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+  
+  // ===== QUIZ LOGIC =====
+  let quizSubmitted = false;
+  let timeLeft = 60 * 60; // 60 minutes in seconds
+  let timerInterval;
+  
+  // Start timer
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timerDisplay').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      // Warning when < 5 minutes
+      if (timeLeft <= 300) {
+        document.getElementById('quizTimer').classList.add('warning');
+      }
+      
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitQuiz();
+      }
+    }, 1000);
+  }
+  
+  startTimer();
+  
+  // PG Question Selection
+  const pgQuestions = document.querySelectorAll('.question-card[data-answer]');
+  
+  pgQuestions.forEach(card => {
+    const options = card.querySelectorAll('.option');
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        if (quizSubmitted) return;
+        
+        // Deselect other options
+        options.forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        
+        updateStats();
+      });
+    });
+  });
+  
+  // Essay Word Count
+  const essayInputs = document.querySelectorAll('.essay-input');
+  essayInputs.forEach(input => {
+    input.addEventListener('input', () => {
+      const num = input.getAttribute('data-essay');
+      const words = input.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      document.querySelector(`.wc-${num}`).textContent = words;
+      updateStats();
+    });
+  });
+  
+  // Update Stats
+  function updateStats() {
+    const answeredPG = document.querySelectorAll('.question-card[data-answer] .option.selected').length;
+    const answeredEssay = Array.from(essayInputs).filter(i => i.value.trim().length > 0).length;
+    const totalAnswered = answeredPG + answeredEssay;
+    
+    document.getElementById('answeredCount').textContent = `${totalAnswered}/15`;
+  }
+  
+  // Submit Quiz
+  document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+  
+  function submitQuiz() {
+    if (quizSubmitted) return;
+    quizSubmitted = true;
+    clearInterval(timerInterval);
+    
+    let correct = 0;
+    let wrong = 0;
+    
+    // Check PG
+    pgQuestions.forEach(card => {
+      const correctAnswer = card.getAttribute('data-answer');
+      const selected = card.querySelector('.option.selected');
+      const feedback = card.querySelector('.feedback');
+      const options = card.querySelectorAll('.option');
+      
+      options.forEach(o => o.classList.add('disabled'));
+      
+      if (selected) {
+        const selectedValue = selected.getAttribute('data-value');
+        if (selectedValue === correctAnswer) {
+          correct++;
+          selected.classList.add('correct-answer');
+          card.classList.add('correct');
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = `<strong>✓ Benar!</strong> Jawaban Anda tepat.`;
+        } else {
+          wrong++;
+          selected.classList.add('wrong-answer');
+          card.classList.add('wrong');
+          // Show correct answer
+          options.forEach(o => {
+            if (o.getAttribute('data-value') === correctAnswer) {
+              o.classList.add('correct-answer');
+            }
+          });
+          feedback.className = 'feedback wrong';
+          feedback.innerHTML = `<strong>✗ Salah.</strong> Jawaban yang benar adalah <strong>${correctAnswer}</strong>.`;
+        }
+      } else {
+        // Not answered
+        options.forEach(o => {
+          if (o.getAttribute('data-value') === correctAnswer) {
+            o.classList.add('correct-answer');
+          }
+        });
+        feedback.className = 'feedback wrong';
+        feedback.innerHTML = `<strong>— Tidak dijawab.</strong> Jawaban yang benar adalah <strong>${correctAnswer}</strong>.`;
+      }
+    });
+    
+    // Calculate Score
+    const pgScore = Math.round((correct / 10) * 40); // PG bobot 40%
+    
+    // Update Stats
+    document.getElementById('correctCount').textContent = correct;
+    document.getElementById('wrongCount').textContent = wrong;
+    document.getElementById('pgScore').textContent = pgScore;
+    
+    // Show Result Panel
+    const resultPanel = document.getElementById('resultPanel');
+    resultPanel.classList.add('show');
+    
+    const totalPG = correct;
+    const totalWrong = wrong;
+    const totalEmpty = 10 - correct - wrong;
+    
+    document.getElementById('finalCorrect').textContent = totalPG;
+    document.getElementById('finalWrong').textContent = totalWrong;
+    document.getElementById('finalEmpty').textContent = totalEmpty;
+    document.getElementById('scoreDisplay').textContent = pgScore;
+    
+    // Grade
+    const gradeDisplay = document.getElementById('gradeDisplay');
+    const resultIcon = document.getElementById('resultIcon');
+    const resultTitle = document.getElementById('resultTitle');
+    
+    if (pgScore >= 36) { // 90% dari 40 = 36
+      gradeDisplay.className = 'grade excellent';
+      gradeDisplay.textContent = 'ISTIMEWA';
+      resultIcon.textContent = '🏆';
+      resultTitle.textContent = 'Luar Biasa!';
+    } else if (pgScore >= 30) { // 75% dari 40 = 30
+      gradeDisplay.className = 'grade good';
+      gradeDisplay.textContent = 'BAIK';
+      resultIcon.textContent = '🎯';
+      resultTitle.textContent = 'Hasil yang Baik';
+    } else if (pgScore >= 24) { // 60% dari 40 = 24
+      gradeDisplay.className = 'grade pass';
+      gradeDisplay.textContent = 'CUKUP';
+      resultIcon.textContent = '📚';
+      resultTitle.textContent = 'Terus Belajar';
+    } else {
+      gradeDisplay.className = 'grade fail';
+      gradeDisplay.textContent = 'PERLU BELAJAR LAGI';
+      resultIcon.textContent = '💪';
+      resultTitle.textContent = 'Jangan Menyerah';
+    }
+    
+    // Scroll to result
+    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  
+  // Reset Quiz
+  document.getElementById('resetQuiz').addEventListener('click', () => {
+    if (!confirm('Yakin ingin mereset jawaban? Semua jawaban akan dihapus.')) return;
+    location.reload();
+  });
+  
+  // Toggle Answer Key
+  document.getElementById('toggleAnswer').addEventListener('click', () => {
+    const answerKey = document.getElementById('answerKey');
+    const essayRubric = document.getElementById('essayRubric');
+    const btn = document.getElementById('toggleAnswer');
+    
+    answerKey.classList.toggle('show');
+    essayRubric.classList.toggle('show');
+    
+    if (answerKey.classList.contains('show')) {
+      btn.textContent = '🔑 Sembunyikan Kunci Jawaban';
+    } else {
+      btn.textContent = '🔑 Tampilkan Kunci Jawaban';
+    }
+  });
+</script>
+
+</body>
+</html>
